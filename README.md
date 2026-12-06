@@ -10,6 +10,7 @@ stylesheet.css          shared styles (match the main site)
 bio111/
   index.html            BIO 111: list of exam quizzes
   exam-4/index.html     Exam 4 practice quiz (Ch 8–10)
+  lab-final/index.html  Final lab practical practice (station-style, drawn figures)
 chm151/
   index.html            CHM 151: list of exam quizzes
   exam-3/index.html     Exam 3 practice quiz (Ch 6–9)
