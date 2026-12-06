@@ -10,6 +10,9 @@ stylesheet.css          shared styles (match the main site)
 bio111/
   index.html            BIO 111: list of exam quizzes
   exam-4/index.html     Exam 4 practice quiz (Ch 8–10)
+chm151/
+  index.html            CHM 151: list of exam quizzes
+  exam-3/index.html     Exam 3 practice quiz (Ch 6–9)
 ```
 
 ## Adding a new exam
@@ -20,4 +23,4 @@ bio111/
 ## Adding a new course
 
 1. Copy the `bio111/` folder to a new folder, e.g. `chm151/`, and change its title and exam list.
-2. Add a line for it in the top-level `index.html`, under its subject heading (e.g. Biology). For a new subject, copy the commented-out Chemistry block there.
+2. Add a line for it in the top-level `index.html`, under its subject heading (e.g. Biology). For a new subject, copy an existing heading and its list.
