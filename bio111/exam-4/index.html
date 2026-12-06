@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO 111 Exam 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, focused study tool; clear feedback, no fluff.
+   IDEA: a stained microscope slide — hematoxylin purple and eosin pink on clean glass.
+   PICTURE: the working quiz card, with drawn cells and pedigrees for "name that phase" questions.
+   COLOUR and TYPE: white glass, deep hematoxylin purple ground band, eosin pink accent; Familjen Grotesk + Source Sans 3.
+   LAYOUT: modest header band, quiz card left, progress meters right; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c1f);--ink:light-dark(#1b1530,#efeaf8);--mute:light-dark(#5d5675,#b3a9c9);
+--band:light-dark(#3b2470,#24163f);--bandInk:#f5f0ff;
+--card:light-dark(#faf8ff,#1b1430);--line:light-dark(#e3ddf0,#352a52);
+--mat:light-dark(#e0457b,#ff6f9c);--pat:light-dark(#5b3bb0,#a98bff);
+--acc:light-dark(#e0457b,#ff6f9c);
+--ok:light-dark(#127a4a,#5ad69a);--okBg:light-dark(#e6f6ee,#123526);
+--no:light-dark(#b3261e,#ff8a80);--noBg:light-dark(#fdecea,#3d1a1a);
+--cyto:light-dark(#fdf3f7,#24183a);--mem:light-dark(#c9b8e8,#5a4785);--spin:light-dark(#b6aacd,#6c5d8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+header.band{background:var(--band);color:var(--bandInk);padding-bottom:clamp(56px,7vw,84px)}
+header h1{font-size:clamp(32px,5vw,46px)}
+header p{margin:.5em 0 0;max-width:62ch;opacity:.85}
+.crumbs{font-size:15px;margin-bottom:14px;opacity:.85}.crumbs a{color:var(--bandInk);display:inline-block;padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--bandInk);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bandInk);color:#3b2470;border-color:var(--bandInk)}
+.chip:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:-56px auto 0;padding:0 max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 10px 30px -18px rgba(40,20,90,.45)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.tag{font-weight:700;color:var(--pat)}.star{color:var(--acc);font-weight:700}
+.meta .n{margin-left:auto;font-variant-numeric:tabular-nums}
+.q{font-size:clamp(19px,2.2vw,22px);font-weight:600;margin:14px 0 18px;line-height:1.4}
+.fig{margin:0 0 18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{display:block;width:100%;max-width:420px;height:auto;margin:auto}
+.fig .key{font-size:13px;color:var(--mute);text-align:center;margin:4px 0 0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pat)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--noBg)}.opt.no b{background:var(--no);color:#fff}
+.exp{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--pat)}
+.exp strong{display:block;margin-bottom:2px}
+.exp.good strong{color:var(--ok)}.exp.bad strong{color:var(--no)}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--pat);border-color:var(--pat);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+aside .card{padding:22px}
+aside h2{font-size:20px;margin-bottom:4px}
+.big{font:700 clamp(40px,5vw,52px)/1 "Familjen Grotesk",sans-serif;color:var(--pat);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+.meter{margin-top:14px}.meter div:first-child{display:flex;justify-content:space-between;font-size:14px}
+.meter span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:5px;display:flex}
+.track i{display:block;height:100%}
+.track .g{background:var(--ok)}.track .r{background:var(--no)}
+aside .row{margin-top:18px}aside .btn{flex:1 1 120px}
+.views{display:flex;gap:0;margin-bottom:18px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.views button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--pat);color:#fff}
+.rev{border-top:1px solid var(--line);padding:18px 0}.rev:first-of-type{border-top:0;padding-top:0}
+.rev .q{font-size:18px;margin:6px 0 8px}
+.rev .ans{color:var(--ok);font-weight:700}
+.rev p{margin:.3em 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card.in{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <nav class="crumbs"><a href="../../">Practice Hub</a> / <a href="../">BIO 111</a> / Exam 4</nav>
+  <h1>BIO 111 · Exam 4 practice</h1>
+  <p>Questions built from your learning objectives for Ch 8 (cell cycle), Ch 9 (meiosis) and Ch 10 (inheritance). Starred ones match the Exam 4 “Top Topics” list.</p>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <section>
+    <div class="views" id="views"><button data-v="quiz" aria-pressed="true">Quiz me</button><button data-v="review" aria-pressed="false">Review all answers</button></div>
+    <div id="stage"></div>
+  </section>
+  <aside><div class="card" id="side"></div></aside>
+</main>
+<script>
+{
+const M=(c,t,q,o,e,f)=>({c,t,q,o,e,f}), F=(c,t,q,r,f)=>({c,t,q,r,f,fr:1});
+/* o[0] is always the correct answer; options are shuffled on screen */
+const Q=[
+// ---------- Chapter 8 ----------
+M(8,0,"In an interphase cell, DNA is spread loosely through the nucleus, wrapped around proteins. What is this DNA–protein material called?",["Chromatin","Chromosome","Centromere","Spindle"],"Chromatin is the uncondensed DNA–protein complex. It condenses into compact chromosomes when the cell divides."),
+M(8,0,"Which term means an organism's complete set of genetic information?",["Genome","Karyotype","Chromatin","Allele"],"The genome is all of the DNA/genetic information. A karyotype is a picture of the chromosomes."),
+M(8,0,"Which of these is a somatic cell?",["A liver cell","A sperm cell","An egg cell","Any haploid cell"],"Somatic cells are all body cells except gametes (sperm and eggs). In humans they are diploid."),
+M(8,0,"Mitotic cell division does all of the following in a multicellular organism EXCEPT:",["Produce gametes for sexual reproduction","Repair a wound","Let a seedling grow","Replace worn-out cells"],"Mitosis is for growth, repair and (in some organisms) asexual reproduction. Gametes are made by meiosis."),
+M(8,0,"Which shows the correct order of the cell cycle?",["G1 → S → G2 → mitosis → cytokinesis","S → G1 → G2 → mitosis → cytokinesis","G1 → G2 → S → mitosis → cytokinesis","Mitosis → S → G1 → G2 → cytokinesis"],"Interphase (G1, S, G2) comes first, then the mitotic phase (mitosis and cytokinesis)."),
+M(8,1,"In which phase of the cell cycle is DNA replicated?",["S phase","G1","G2","Mitosis"],"S stands for synthesis: each chromosome is copied into two sister chromatids."),
+M(8,0,"A cell has finished copying its DNA and is now making the proteins and organelles it needs to divide. Which phase is it in?",["G2","G1","S","Prophase"],"G2 is the second growth phase, after DNA replication (S) and before mitosis."),
+M(8,0,"Most of a typical cell's life is spent in:",["Interphase","Prophase","Metaphase","Cytokinesis"],"Interphase (G1 + S + G2) is by far the longest part of the cell cycle."),
+M(8,1,"Which is the correct order of the phases of mitosis?",["Prophase → prometaphase → metaphase → anaphase → telophase","Prophase → metaphase → prometaphase → telophase → anaphase","Metaphase → prophase → anaphase → telophase → prometaphase","Prometaphase → prophase → anaphase → metaphase → telophase"],"Memory aid: PMAT (with prometaphase between prophase and metaphase)."),
+M(8,1,"At what stage does chromatin first condense into visible chromosomes?",["Prophase","Metaphase","Anaphase","S phase"],"Chromosomes condense and become visible in prophase. In S phase the DNA is copied but still loose chromatin."),
+M(8,1,"The nuclear envelope breaks apart and spindle fibers attach to the kinetochores of each chromosome. Which stage?",["Prometaphase","Metaphase","Anaphase","Telophase"],"Prometaphase (some instructors fold it into late prophase): envelope gone, spindle grabs kinetochores."),
+M(8,1,"Duplicated chromosomes line up single file across the middle of the cell, each attached to spindle fibers from both poles. Which stage?",["Metaphase (mitosis)","Metaphase I","Anaphase","Prophase"],"Single file at the metaphase plate = mitotic metaphase. In metaphase I, homologous chromosomes line up in pairs."),
+M(8,1,"Sister chromatids separate and are pulled toward opposite poles. Which stage of mitosis?",["Anaphase","Metaphase","Telophase","Prometaphase"],"Anaphase: the centromeres split and each chromatid is now its own chromosome."),
+M(8,1,"Nuclear envelopes re-form around two sets of chromosomes, which begin to uncoil. Which stage?",["Telophase","Anaphase","Prophase","Interphase"],"Telophase is roughly prophase in reverse. Cytokinesis usually overlaps with it."),
+M(8,1,"Identify the stage shown.",["Metaphase of mitosis","Metaphase I of meiosis","Metaphase II of meiosis","Anaphase of mitosis"],"Chromosomes are single file at the plate, and the cell has both homologs of each pair (a pink and a purple of each length). That makes it mitosis. Metaphase II cells have only one of each pair.","metaMit"),
+M(8,1,"Identify the stage shown.",["Anaphase of mitosis","Anaphase I of meiosis","Metaphase of mitosis","Telophase II"],"Single, unpaired chromatids are moving to each pole, and each pole gets a full set (pink and purple of both lengths). That is mitotic anaphase.","anaMit"),
+M(8,1,"Identify the stage shown.",["Prophase of mitosis","Prophase I of meiosis","Metaphase of mitosis","Interphase"],"Chromosomes are condensed and duplicated (X-shaped) inside the nucleus, but homologs are NOT paired and there's no crossing over. That makes it mitotic prophase.","proMit"),
+M(8,0,"What is cytokinesis?",["Division of the cytoplasm into two daughter cells","Division of the nucleus","Replication of DNA","Separation of sister chromatids"],"Mitosis divides the nucleus. Cytokinesis divides the cytoplasm."),
+M(8,0,"Animal cells divide by a cleavage furrow, but plant cells build a cell plate. Why?",["Plant cells have a rigid cell wall that can't be pinched inward","Plant cells lack microtubules","Animal cells lack a Golgi apparatus","Plant cells do not undergo mitosis"],"In animal cells a ring of actin pinches the membrane in. The plant cell wall can't pinch, so Golgi vesicles build a new wall (cell plate) from the middle outward."),
+F(8,0,"Explain how cytokinesis differs between animal and plant cells.","<b>Animal:</b> a contractile ring of actin filaments pinches the plasma membrane inward, forming a cleavage furrow that splits the cell in two. <b>Plant:</b> vesicles from the Golgi carry cell-wall material to the middle, fuse into a cell plate, and grow outward until they join the existing wall. Plants do it this way because their rigid cell wall can't be pinched."),
+M(8,0,"Binary fission is the way that ______ reproduce.",["Prokaryotes such as bacteria","Flowering plants","Human skin cells","Fungi during sexual reproduction"],"Binary fission: the circular chromosome is copied, the copies move apart, and the cell splits. It is asexual reproduction in prokaryotes."),
+M(8,0,"How do growth factors influence the cell cycle?",["They are signaling proteins that bind receptors and tell a cell to pass the G1 checkpoint and divide","They are enzymes that copy DNA during S phase","They form the spindle that moves chromosomes","They trigger meiosis in germ cells"],"Growth factors are outside signals. With no growth factor, many cells stay in G1 (or G0) and don't divide."),
+M(8,0,"Why does a cell have cell-cycle checkpoints?",["To make sure each stage is finished correctly and conditions are right before moving on","To speed up the cycle so cells divide faster","To create genetic variation","To turn chromatin into chromosomes"],"Checkpoints are quality control. They stop the cycle if something like DNA damage or bad spindle attachment is found."),
+M(8,0,"Which checkpoint makes sure every chromosome is attached to the spindle before sister chromatids separate?",["M (spindle) checkpoint","G1 checkpoint","G2 checkpoint","S checkpoint"],"The M checkpoint sits between metaphase and anaphase."),
+M(8,0,"A cell with damaged DNA is stopped before it starts replicating its DNA. Which checkpoint stopped it?",["G1 checkpoint","G2 checkpoint","M checkpoint","Cytokinesis checkpoint"],"G1 checks size, nutrients, growth factors and DNA damage before S. G2 checks that replication is complete and correct before mitosis."),
+M(8,0,"A lump of abnormal cells stays in one place and does not invade nearby tissue. It is a:",["Benign tumor","Malignant tumor","Metastatic tumor","Normal tissue"],"Benign tumors stay put. Malignant tumors invade surrounding tissue and can metastasize."),
+M(8,0,"What is metastasis?",["The spread of cancer cells from the original tumor to new sites through blood or lymph","The division of a normal cell by mitosis","The first growth phase of the cell cycle","The repair of damaged DNA"],"Metastasis is what makes malignant cancers so dangerous."),
+M(8,0,"A proto-oncogene mutates into an oncogene. What is the likely effect?",["The cell divides even without normal signals, like a stuck gas pedal","The cell stops dividing permanently","The cell repairs its DNA faster","The cell is triggered to self-destruct"],"Proto-oncogenes normally promote division. An oncogene is an overactive version."),
+M(8,0,"p53 is a tumor suppressor gene. If both copies lose function, what happens?",["Cells with damaged DNA keep dividing instead of pausing or dying","Cells can no longer replicate DNA","The spindle can't form","The cell becomes haploid"],"Tumor suppressors are the brakes. Losing them, plus gaining oncogenes, lets damaged cells pile up as cancer."),
+F(8,0,"Explain the relationship between the cell cycle and cancer.","Cancer is cell division out of control. Mutations in genes that regulate the cell cycle, like oncogenes (overactive accelerators) and broken tumor suppressor genes (failed brakes), let cells ignore checkpoints and growth-factor signals. The cells keep dividing and form a tumor. If the tumor is malignant, it can invade tissue and metastasize."),
+// ---------- Chapter 9 ----------
+M(9,0,"Which statement is true of asexual reproduction?",["Offspring are genetically identical to the single parent","Two parents each contribute a gamete","It produces most genetic variation","It requires meiosis"],"Asexual reproduction (e.g., binary fission) makes clones. Sexual reproduction combines gametes from two parents."),
+M(9,0,"What is the diploid cell formed when a sperm fuses with an egg?",["Zygote","Gamete","Somatic cell","Oocyte"],"Gamete (n) + gamete (n) → zygote (2n), which then divides by mitosis."),
+M(9,1,"How many chromosomes are in a human haploid cell?",["23","46","22","92"],"Human n = 23 and 2n = 46. Gametes are haploid."),
+M(9,1,"An organism is described as 2n = 30. What does that tell you?",["Its body cells have 30 chromosomes (15 homologous pairs) and its gametes have 15","Its gametes have 30 chromosomes","Its body cells have 60 chromosomes","It has 30 pairs of chromosomes"],"2n is the diploid number (body cells). n is the haploid number (gametes), so n = 15."),
+M(9,1,"A cell from an organism with 2n = 30 finishes meiosis I. What does each new cell contain?",["15 chromosomes, each still made of two sister chromatids","30 chromosomes, each a single chromatid","15 chromosomes, each a single chromatid","30 chromosomes, each with two chromatids"],"Meiosis I separates homologs, which halves the number (now haploid), but sister chromatids stay joined until meiosis II."),
+M(9,1,"A cell from an organism with 2n = 30 divides by mitosis. How many chromosomes does each daughter cell have?",["30","15","60","45"],"Mitosis makes genetically identical cells with the same chromosome number as the parent."),
+M(9,1,"A dog's sperm cell has 39 chromosomes. How many chromosomes are in a dog's skin cell?",["78","39","40","156"],"Sperm is haploid (n = 39), so skin cells have 2n = 78."),
+M(9,1,"Which describes sister chromatids rather than homologous chromosomes?",["Identical copies made by DNA replication, joined at a centromere","One inherited from each parent","Carry the same genes but possibly different alleles","Pair up during prophase I"],"Homologs: one from mom, one from dad, same genes, maybe different alleles. Sister chromatids: identical copies of one chromosome."),
+M(9,0,"How many pairs of autosomes do humans have?",["22","23","1","44"],"22 pairs of autosomes + 1 pair of sex chromosomes (XX or XY) = 23 pairs."),
+M(9,0,"Which human cells go through meiosis?",["Diploid germ cells in the ovaries and testes","All somatic cells","Sperm and egg cells","The zygote"],"Diploid germ cells in the gonads undergo meiosis to produce haploid gametes."),
+M(9,1,"What does meiosis produce?",["Four genetically different haploid cells","Two identical diploid cells","Four identical haploid cells","Two different diploid cells"],"Meiosis = two divisions → four haploid cells, varied by crossing over and independent assortment. Mitosis = two identical diploid cells."),
+M(9,0,"From a karyotype you can determine all of the following EXCEPT:",["Which allele of a gene a person carries","The person's chromosomal sex","Whether there is an extra chromosome","The total chromosome number"],"A karyotype shows chromosome number, size and shape, not the DNA sequence of individual genes."),
+M(9,1,"In a karyotype, the two chromosomes labeled as pair #7 are:",["Homologous chromosomes","Sister chromatids","A complete chromosome set","Sex chromosomes"],"Each numbered pair is a homologous pair. Each X-shaped chromosome in it is made of two sister chromatids. One chromosome from every pair together = one complete set (n)."),
+M(9,1,"Homologous chromosomes pair up (synapsis) and swap segments by crossing over. Which phase?",["Prophase I","Metaphase I","Prophase II","Prophase of mitosis"],"Synapsis and crossing over only happen in prophase I."),
+M(9,1,"Pairs of homologous chromosomes line up side by side at the metaphase plate. Which phase?",["Metaphase I","Metaphase II","Metaphase of mitosis","Anaphase I"],"Pairs (tetrads) at the plate = metaphase I. Single file = mitosis or metaphase II."),
+M(9,1,"Homologous chromosomes separate and move to opposite poles, but sister chromatids stay attached. Which phase?",["Anaphase I","Anaphase II","Anaphase of mitosis","Telophase II"],"Anaphase I separates homologs. Anaphase II (and mitosis) separates sister chromatids."),
+M(9,1,"Sister chromatids separate in two haploid cells at the same time. Which phase?",["Anaphase II","Anaphase I","Anaphase of mitosis","Metaphase II"],"Meiosis II looks like mitosis, but it happens in haploid cells."),
+M(9,1,"Which event happens in meiosis I but never in mitosis?",["Homologous chromosomes pair and cross over","Sister chromatids separate","A spindle forms","The nuclear envelope breaks down"],"Synapsis, crossing over, tetrads at the plate and separation of homologs are all unique to meiosis I."),
+M(9,1,"At what point in meiosis do cells become haploid?",["At the end of meiosis I","At the end of meiosis II","During S phase","At fertilization"],"Once homologs separate in meiosis I, each cell has only one of each pair (n), even though chromosomes are still duplicated."),
+M(9,1,"Identify the phase shown. (Watch for the swapped colored segments.)",["Prophase I","Prophase of mitosis","Metaphase I","Prophase II"],"Homologs are paired with segments being exchanged (crossing over), which only happens in prophase I.","proI"),
+M(9,1,"Identify the phase shown.",["Metaphase I","Metaphase of mitosis","Metaphase II","Anaphase I"],"Homologous pairs sit side by side across the plate, so this is metaphase I. Notice the long pair has pink on the left while the short pair has purple on the left. That random orientation is independent assortment.","metaI"),
+M(9,1,"Identify the phase shown.",["Anaphase I","Anaphase of mitosis","Anaphase II","Telophase of mitosis"],"Whole duplicated chromosomes (still X-shaped) move to each pole, and each pole gets only one of each pair. That means homologs are separating: anaphase I.","anaI"),
+M(9,1,"Identify the phase shown.",["Anaphase II","Anaphase I","Anaphase of mitosis","Metaphase II"],"There are two cells, each with only one of each homolog, and single chromatids moving apart. That is anaphase II.","anaII"),
+M(9,0,"Independent assortment alone lets a human make about how many chromosome combinations in gametes?",["2²³ ≈ 8.4 million","23","46","2⁴⁶"],"Each of the 23 homologous pairs lines up randomly in metaphase I (random orientation): 2 × 2 × … 23 times."),
+M(9,0,"How does crossing over increase genetic variation?",["Nonsister chromatids of homologs swap segments, making new combinations of alleles on one chromosome","Sister chromatids swap identical segments","Whole chromosomes are duplicated","Gametes fuse at random"],"Crossing over produces recombinant chromosomes that neither parent had."),
+M(9,0,"Any one of millions of sperm can fertilize any one egg. This source of variation is:",["Random fertilization","Crossing over","Independent assortment","Nondisjunction"],"Random fertilization multiplies the variety: about 8.4 million × 8.4 million ≈ 70 trillion combinations for humans, before even counting crossing over."),
+M(9,0,"Failure of homologous chromosomes or sister chromatids to separate properly is called:",["Nondisjunction","Crossing over","Polyploidy","Synapsis"],"Nondisjunction produces gametes with an extra or missing chromosome (aneuploidy)."),
+M(9,0,"If nondisjunction happens in meiosis I, the resulting gametes will be:",["All abnormal: two with n+1 and two with n−1","Half normal, half abnormal","All normal","All polyploid"],"In meiosis I a whole homologous pair goes to one side, so every gamete is affected. Nondisjunction in meiosis II affects only half."),
+M(9,0,"A human cell has 47 chromosomes because of an extra chromosome 21. This is an example of:",["Aneuploidy (trisomy)","Polyploidy","Haploidy","A normal karyotype"],"Aneuploidy = an abnormal number of one chromosome. Polyploidy = extra complete sets (3n, 4n), common in plants."),
+M(9,0,"Trisomy 21 causes:",["Down syndrome","Turner syndrome","Klinefelter syndrome","Sickle cell anemia"],"Turner = XO (one X only). Klinefelter = XXY. Sickle cell is a recessive single-gene disorder, not aneuploidy."),
+M(9,0,"A female with only one X chromosome (XO) has:",["Turner syndrome","Klinefelter syndrome","Down syndrome","Huntington's disease"],"Turner syndrome (45,XO) is the only viable monosomy in humans."),
+F(9,0,"Explain how nondisjunction can lead to a trisomy.","During meiosis a homologous pair (meiosis I) or a pair of sister chromatids (meiosis II) fails to separate. One gamete gets an extra copy (n+1) and another gets none (n−1). If the n+1 gamete is fertilized by a normal gamete, the zygote has three copies of that chromosome (2n+1), which is a trisomy such as trisomy 21."),
+// ---------- Chapter 10 ----------
+M(10,1,"What is an allele?",["An alternative version of a gene","A pair of homologous chromosomes","A trait that skips generations","The physical location of a chromosome"],"Example: the gene for flower color has a purple allele (P) and a white allele (p)."),
+M(10,0,"A true-breeding (pure-breeding) plant:",["Always produces offspring with the same trait when self-fertilized, because it is homozygous","Is always heterozygous","Always shows the recessive trait","Can only reproduce asexually"],"True-breeding = homozygous (PP or pp)."),
+M(10,1,"A genotype of Bb is described as:",["Heterozygous","Homozygous dominant","Homozygous recessive","True-breeding"],"Hetero = different alleles. Homozygous = two identical alleles (BB or bb)."),
+M(10,1,"Purple flowers (P) are dominant over white (p). What is the phenotype of a Pp plant?",["Purple","White","Light purple","Purple and white spotted"],"The dominant allele (capital letter) masks the recessive one in a heterozygote."),
+M(10,1,"Which genotype is homozygous recessive?",["pp","PP","Pp","pP"],"Two lowercase (recessive) alleles."),
+M(10,1,"Which of these is a phenotype?",["Brown eyes","Bb","BB","Heterozygous"],"Phenotype = the observable trait. Genotype = the alleles (letters)."),
+M(10,0,"Mendel crossed true-breeding purple plants with true-breeding white plants. All offspring were purple. He let those self-fertilize and got 705 purple and 224 white plants. The 705 purple and 224 white plants are the:",["F2 generation","F1 generation","P generation","Testcross generation"],"P = the original true-breeding parents. F1 = their offspring (all purple). F2 = offspring of the F1."),
+M(10,0,"When is a monohybrid cross used?",["To follow the inheritance of one trait","To follow two traits at once","To find the number of chromosomes","To test for nondisjunction"],"Mono = one trait. Di = two traits."),
+M(10,1,"Two heterozygous purple plants (Pp × Pp) are crossed. What is the expected phenotypic ratio?",["3 purple : 1 white","1 purple : 1 white","1 purple : 2 white : 1 purple","All purple"],"Punnett square: PP, Pp, Pp, pp. Three show purple, one shows white."),
+M(10,1,"For the cross Pp × Pp, what is the expected genotypic ratio?",["1 PP : 2 Pp : 1 pp","3 PP : 1 pp","1 PP : 1 pp","2 Pp : 2 pp"],"Genotypic ratio counts the letters, not the appearance."),
+M(10,1,"A heterozygous purple plant (Pp) is crossed with a white plant (pp). What fraction of offspring will be white?",["1/2","1/4","3/4","0"],"Pp × pp → Pp, Pp, pp, pp, so half are white."),
+M(10,0,"Mendel's law of segregation states that:",["The two alleles for a gene separate during gamete formation, so each gamete gets only one","Genes for different traits always stay together","Dominant alleles are more common than recessive ones","Offspring are a blend of parental traits"],"Each gamete carries one allele per gene. Fertilization restores the pair."),
+M(10,0,"Which stage of meiosis physically explains the law of segregation?",["Anaphase I, when homologous chromosomes carrying the two alleles separate","Anaphase of mitosis","Prophase II","Fertilization"],"The two alleles sit on the two homologs, and homologs separate in anaphase I."),
+M(10,1,"A tall plant of unknown genotype is crossed with a short plant (tt). Half of the offspring are short. What is the tall parent's genotype?",["Tt","TT","tt","Can't be determined"],"If it were TT, all offspring would be tall (Tt). Any short offspring means the tall parent carried a t."),
+M(10,0,"In a testcross, the unknown individual is always crossed with a homozygous recessive. Why?",["Its gametes carry only the recessive allele, so the offspring's phenotypes reveal the unknown parent's alleles","Homozygous recessive individuals are more fertile","It guarantees all offspring show the dominant trait","It prevents crossing over"],"The recessive parent \"hides\" nothing, so whatever the unknown parent passes on shows up in the offspring."),
+M(10,0,"When is a dihybrid cross used instead of a monohybrid cross?",["When following two different traits at the same time","When the parents are both heterozygous","When a trait is sex-linked","When there are more than two alleles"],"Dihybrid = two genes/traits (e.g., seed color and seed shape)."),
+M(10,1,"What gametes can an AaBb individual make?",["AB, Ab, aB, ab","Aa, Bb","AB, ab only","AaBb only"],"By independent assortment, one allele of each gene goes in each gamete, in all four combinations."),
+M(10,1,"Two individuals heterozygous for both traits (AaBb × AaBb) are crossed. What phenotypic ratio is expected?",["9 : 3 : 3 : 1","3 : 1","1 : 1 : 1 : 1","1 : 2 : 1"],"9 dominant–dominant : 3 dominant–recessive : 3 recessive–dominant : 1 recessive–recessive, out of 16."),
+M(10,1,"In the cross AaBb × AaBb, what fraction of offspring will be aabb?",["1/16","1/4","3/16","9/16"],"1/4 (aa) × 1/4 (bb) = 1/16."),
+M(10,1,"In peas, yellow (Y) is dominant to green (y) and round (R) is dominant to wrinkled (r). In the cross YyRr × YyRr, what fraction of offspring will be yellow and wrinkled?",["3/16","9/16","1/16","1/4"],"Yellow = 3/4, wrinkled = 1/4, so 3/4 × 1/4 = 3/16."),
+M(10,1,"What phenotypic ratio results from a dihybrid testcross, AaBb × aabb?",["1 : 1 : 1 : 1","9 : 3 : 3 : 1","3 : 1","All dominant"],"AaBb makes four gamete types equally, and aabb adds only recessive alleles."),
+M(10,1,"In snapdragons, red (RR) × white (WW) gives all pink offspring (RW). If two pink plants are crossed, what is expected?",["1 red : 2 pink : 1 white","3 pink : 1 white","All pink","3 red : 1 white"],"Incomplete dominance: the heterozygote is intermediate, so the phenotypic ratio matches the 1:2:1 genotypic ratio."),
+M(10,1,"Blood type: a heterozygous type A parent (Iᴬi) has a child with a type B parent (Iᴮi). What is the chance the child is type O?",["1/4","0","1/2","3/4"],"Iᴬi × Iᴮi → IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B), ii (O), 1/4 each. Iᴬ and Iᴮ are codominant."),
+M(10,1,"Red–green color blindness is X-linked recessive. A carrier mother (XᴮXᵇ) and a father with normal vision (XᴮY) have children. Which is expected?",["Half of their sons will be color-blind; none of their daughters will be","All sons will be color-blind","Half of their daughters will be color-blind","No children can be color-blind"],"Sons get their X from mom: 1/2 Xᵇ. Daughters always get Dad's Xᴮ, so they are normal or carriers."),
+M(10,1,"A color-blind father (XᵇY) and a homozygous normal mother (XᴮXᴮ) have children. Which is expected?",["All daughters are carriers; all sons have normal vision","All sons are color-blind","Half the daughters are color-blind","All children are color-blind"],"Dad gives his Xᵇ to every daughter and his Y to every son. Sons get Mom's Xᴮ."),
+M(10,1,"Why are X-linked recessive disorders more common in males?",["Males have only one X, so a single recessive allele is expressed","Males have two X chromosomes","The Y chromosome carries the dominant allele","Females can't inherit X-linked alleles"],"Females need two recessive copies. Males need only one."),
+M(10,0,"In a pedigree, which symbols represent a female and an affected male?",["Circle = female; filled-in square = affected male","Square = female; filled-in circle = affected male","Triangle = female; half-shaded square = affected male","Circle = female; open square = affected male"],"Squares are males, circles are females. Filled = affected, open = unaffected (half-shaded is often used for carriers)."),
+M(10,0,"In a pedigree, what does a horizontal line directly connecting a square and a circle mean?",["The two are mates (parents of the children below)","The two are siblings","The two are grandparent and grandchild","The two are both carriers"],"Mating line goes across. A vertical line drops to a horizontal sibship line, and children hang from it as siblings. Each Roman numeral row is one generation, so grandparents are two rows above."),
+M(10,1,"Based on this pedigree, what is the most likely pattern of inheritance?",["Autosomal recessive","Autosomal dominant","X-linked recessive","Y-linked"],"Two unaffected parents have an affected child, so both parents must be carriers (recessive). The affected child is a daughter with an unaffected father, which rules out X-linked recessive.","ped"),
+M(10,1,"In the pedigree shown, what are the genotypes of the two parents in generation I? (A = normal, a = disorder)",["Both Aa","Both AA","AA and aa","Both aa"],"They're unaffected but had an affected (aa) child, so each must carry one a.","ped"),
+M(10,1,"Huntington's disease is autosomal dominant. A man who is heterozygous (Hh) has children with an unaffected woman (hh). What is the chance each child inherits the disease?",["1/2","1/4","3/4","0"],"Hh × hh → Hh, Hh, hh, hh. Only one copy of a dominant allele is needed to be affected."),
+M(10,0,"Which pedigree pattern points to a dominant disorder like Huntington's disease?",["Every affected person has at least one affected parent; it doesn't skip generations","Two unaffected parents often have affected children","Only males are ever affected","It usually skips generations"],"Recessive disorders can skip generations through carriers. Dominant ones normally appear in every generation."),
+M(10,1,"Sickle cell anemia is autosomal recessive. Two carriers (Ss × Ss) have a child. What is the chance the child has sickle cell anemia?",["1/4","1/2","3/4","0"],"Ss × Ss → SS, Ss, Ss, ss, so 1/4 is affected and 1/2 are carriers."),
+M(10,0,"What does it mean to be a genetic carrier?",["To be heterozygous for a recessive disease allele without showing the disorder","To have two copies of a dominant disease allele","To show the disorder mildly","To carry an extra chromosome"],"Carriers can pass the allele on. Two carriers can have an affected child."),
+M(10,0,"Two parents who both have an autosomal recessive disorder (aa × aa) have a child. What is the chance the child is unaffected?",["0","1/4","1/2","1"],"Both parents can only pass on a, so every child is aa."),
+F(10,0,"Explain how a testcross can be used to determine an unknown genotype.","Cross the individual showing the dominant phenotype (genotype AA or Aa) with a homozygous recessive (aa). If all offspring show the dominant trait, the unknown is most likely AA. If any offspring show the recessive trait (about half, in a 1:1 ratio), the unknown must be Aa."),
+F(10,1,"Use a Punnett square: a heterozygous tall plant (Tt) is crossed with another heterozygous tall plant. Give the genotypic and phenotypic ratios.","Gametes T and t from each parent. Squares: TT, Tt, Tt, tt. <b>Genotypic:</b> 1 TT : 2 Tt : 1 tt. <b>Phenotypic:</b> 3 tall : 1 short.")
+];
+
+/* ---------- figures ---------- */
+const MA='var(--mat)',PA='var(--pat)';
+const bar=(x,y,h,col,seg)=>`<rect x="${x-2.6}" y="${y-h/2}" width="5.2" height="${h}" rx="2.6" fill="${col}"/>`+(seg?`<rect x="${x-2.6}" y="${y+h/2-h*.38}" width="5.2" height="${h*.38}" rx="2.6" fill="${seg}"/>`:'');
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.4" fill="var(--ink)"/>`;
+const dup=(x,y,h,col,sL,sR)=>bar(x-3.2,y,h,col,sL)+bar(x+3.2,y,h,col,sR)+dot(x,y);
+const one=(x,y,h,col,s)=>bar(x,y,h,col,s)+dot(x,y);
+const ln=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--spin)" stroke-width=".9"/>`;
+const pole=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--spin)"/>`;
+const cell=(cx=100,cy=80,rx=90,ry=70)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--cyto)" stroke="var(--mem)" stroke-width="2"/>`;
+const ys=[[33,30,MA],[67,30,PA],[97,18,MA],[121,18,PA]];
+const FIG={
+ proMit:()=>cell()+`<circle cx="100" cy="80" r="52" fill="none" stroke="var(--mem)" stroke-dasharray="4 4"/>`+pole(40,40)+pole(160,120)+
+  `<g transform="rotate(25 78 62)">${dup(78,62,30,MA)}</g><g transform="rotate(-30 122 66)">${dup(122,66,30,PA)}</g><g transform="rotate(65 86 104)">${dup(86,104,18,MA)}</g><g transform="rotate(10 120 102)">${dup(120,102,18,PA)}</g>`,
+ metaMit:()=>cell()+pole(18,80)+pole(182,80)+ys.map(([y])=>ln(18,80,96.8,y)+ln(182,80,103.2,y)).join('')+ys.map(([y,h,c])=>dup(100,y,h,c)).join(''),
+ anaMit:()=>cell()+pole(18,80)+pole(182,80)+ys.map(([y,h,c])=>ln(18,80,60,y)+ln(182,80,140,y)+one(60,y,h,c)+one(140,y,h,c)).join(''),
+ proI:()=>cell()+`<circle cx="100" cy="80" r="58" fill="none" stroke="var(--mem)" stroke-dasharray="4 4"/>`+
+  dup(68,76,42,MA,null,PA)+dup(82,76,42,PA,MA,null)+`<path d="M71.4 85 L78.6 92 M78.6 85 L71.4 92" stroke="var(--ink)" stroke-width="1.2"/>`+
+  `<g transform="rotate(25 128 86)">${dup(121,86,26,MA)+dup(135,86,26,PA)}</g>`,
+ metaI:()=>cell()+pole(18,80)+pole(182,80)+`<line x1="100" y1="18" x2="100" y2="142" stroke="var(--mem)" stroke-dasharray="3 4"/>`+
+  ln(18,80,90,55)+ln(182,80,110,55)+ln(18,80,90,108)+ln(182,80,110,108)+
+  dup(90,55,38,MA,null,PA)+dup(110,55,38,PA,MA,null)+dup(90,108,22,PA)+dup(110,108,22,MA),
+ anaI:()=>cell()+pole(18,80)+pole(182,80)+ln(18,80,50,60)+ln(18,80,50,108)+ln(182,80,150,60)+ln(182,80,150,108)+
+  dup(50,60,36,MA,null,PA)+dup(50,108,22,PA)+dup(150,60,36,PA,MA,null)+dup(150,108,22,MA),
+ anaII:()=>cell(52,80,46,62)+cell(148,80,46,62)+pole(12,80)+pole(92,80)+pole(108,80)+pole(188,80)+
+  [[30,12],[74,92]].map(([x,p])=>ln(p,80,x,58)+ln(p,80,x,102)+one(x,58,34,MA,x==74?PA:null)+one(x,102,20,PA)).join('')+
+  [[126,108],[170,188]].map(([x,p])=>ln(p,80,x,58)+ln(p,80,x,102)+one(x,58,34,PA,x==126?MA:null)+one(x,102,20,MA)).join('')
+};
+const sq=(x,y,f)=>`<rect x="${x-11}" y="${y-11}" width="22" height="22" fill="${f?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`;
+const ci=(x,y,f)=>`<circle cx="${x}" cy="${y}" r="11.5" fill="${f?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`;
+const L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--ink)" stroke-width="2"/>`;
+const T=(x,y,s)=>`<text x="${x}" y="${y}" font-size="13" font-weight="700" fill="var(--mute)" font-family="Source Sans 3,sans-serif">${s}</text>`;
+function figure(k){
+ if(k==='ped') return `<div class="fig"><svg viewBox="0 0 230 130" role="img" aria-label="Pedigree: two unaffected parents with one affected daughter and two unaffected sons">${T(8,34,'I')+T(8,104,'II')+L(81,30,139,30)+L(110,30,110,66)+L(55,66,165,66)+L(55,66,55,88)+L(110,66,110,88)+L(165,66,165,88)+sq(70,30)+ci(150,30)+sq(55,99)+ci(110,99,1)+sq(165,99)}</svg><p class="key">Square = male, circle = female, filled = affected</p></div>`;
+ return `<div class="fig"><svg viewBox="0 0 200 160" role="img" aria-label="Diagram of a dividing cell">${FIG[k]()}</svg><p class="key">Pink = maternal homolog, purple = paternal homolog, dot = centromere. Long and short chromosomes are different pairs.</p></div>`;
+}
+
+/* ---------- state ---------- */
+Q.forEach((x,i)=>x.id=i);
+const CH={all:'All chapters',top:'★ Top topics',8:'Ch 8 · Cell cycle',9:'Ch 9 · Meiosis',10:'Ch 10 · Inheritance'};
+const TOPIC={8:'Ch 8 · Cell cycle & mitosis',9:'Ch 9 · Meiosis',10:'Ch 10 · Inheritance'};
+let S={f:'all',view:'quiz',pos:0,order:null,ans:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('bio111q')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('bio111q',JSON.stringify(S))}catch(e){}};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffled=(a,seed)=>{const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const inFilter=x=>S.f==='all'||(S.f==='top'?x.t:String(x.c)===String(S.f));
+function deck(){const ids=Q.filter(inFilter).map(x=>x.id);if(S.order){const o=S.order.filter(i=>ids.includes(i));if(o.length===ids.length)return o}return ids}
+const $=id=>document.getElementById(id);
+
+function chips(){$('chips').innerHTML=Object.keys(CH).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${String(S.f)===k}">${CH[k]}</button>`).join('')}
+function side(){
+ const all=Q.filter(inFilter),done=all.filter(x=>S.ans[x.id]),right=done.filter(x=>S.ans[x.id].ok);
+ const pct=done.length?Math.round(100*right.length/done.length):0;
+ const meters=[8,9,10,'top'].map(c=>{const g=Q.filter(x=>c==='top'?x.t:x.c===c),d=g.filter(x=>S.ans[x.id]),r=d.filter(x=>S.ans[x.id].ok).length;
+  return `<div class="meter"><div><b>${c==='top'?'★ Top topics':TOPIC[c]}</b><span>${r}/${g.length}</span></div><div class="track"><i class="g" style="width:${100*r/g.length}%"></i><i class="r" style="width:${100*(d.length-r)/g.length}%"></i></div></div>`}).join('');
+ $('side').innerHTML=`<h2>Your score</h2><div class="small">${CH[S.f]}</div><div class="big">${done.length?pct+'%':'–'}</div><div class="small">${right.length} correct of ${done.length} answered · ${all.length} total</div>${meters}
+ <div class="row"><button class="btn" id="shuf">Shuffle</button><button class="btn" id="miss" ${done.length-right.length?'':'disabled'}>Retry missed</button><button class="btn" id="reset">Reset</button></div>
+ <p class="note">Green = correct, red = missed. Progress is saved in this browser.</p>`;
+}
+function quiz(){
+ const d=deck();if(!d.length){$('stage').innerHTML='<div class="card">No questions here.</div>';return}
+ S.pos=Math.min(Math.max(S.pos,0),d.length-1);const x=Q[d[S.pos]],a=S.ans[x.id];
+ let body='';
+ if(x.fr){
+  body=a||S.reveal===x.id?`<div class="exp"><strong>Model answer</strong>${x.r}</div>`+(a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'Marked as got it':'Marked as missed'}</strong>Compare your wording to the key ideas above.</div>`:`<div class="row" style="margin-top:14px"><button class="btn pri" data-self="1">I got it</button><button class="btn" data-self="0">I missed it</button></div>`)
+   :`<p class="small">Say or write your answer first, then check it.</p><button class="btn pri" id="reveal">Show answer</button>`;
+ }else{
+  const order=shuffled(x.o.map((_,i)=>i),x.id*97+13);
+  body=`<div class="opts">${order.map((oi,k)=>{let c='';if(a){if(oi===0)c='ok';else if(oi===a.pick)c='no'}
+   return `<button class="opt ${c}" data-o="${oi}" ${a?'disabled':''}><b>${'ABCD'[k]}</b><span>${x.o[oi]}</span></button>`}).join('')}</div>`+
+   (a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'Correct':'Not quite. Answer: '+x.o[0]}</strong>${x.e}</div>`:'');
+ }
+ $('stage').innerHTML=`<article class="card in"><div class="meta"><span class="tag">${TOPIC[x.c]}</span>${x.t?'<span class="star">★ Top topic</span>':''}${x.fr?'<span>Short answer</span>':''}<span class="n">${S.pos+1} / ${d.length}</span></div>
+ <h2 class="q">${x.q}</h2>${x.f?figure(x.f):''}${body}
+ <div class="nav"><button class="btn" id="prev" ${S.pos?'':'disabled'}>← Previous</button><button class="btn pri" id="next" ${S.pos<d.length-1?'':'disabled'}>Next →</button></div></article>`;
+}
+function review(){
+ const d=Q.filter(inFilter);
+ $('stage').innerHTML=`<div class="card">${d.map(x=>`<div class="rev"><div class="meta"><span class="tag">${TOPIC[x.c]}</span>${x.t?'<span class="star">★ Top topic</span>':''}</div><h3 class="q">${x.q}</h3>${x.f?figure(x.f):''}${x.fr?`<p>${x.r}</p>`:`<p class="ans">${x.o[0]}</p><p>${x.e}</p>`}</div>`).join('')}</div>`;
+}
+function render(){chips();document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));(S.view==='quiz'?quiz:review)();side();save()}
+function answer(oi){const d=deck(),x=Q[d[S.pos]];if(S.ans[x.id])return;S.ans[x.id]={pick:oi,ok:oi===0};render()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.f){S.f=t.dataset.f;S.pos=0;S.order=null;S.view=S.view;render();return}
+ if(t.dataset.v){S.view=t.dataset.v;render();return}
+ if(t.dataset.o!=null){answer(+t.dataset.o);return}
+ if(t.dataset.self!=null){const x=Q[deck()[S.pos]];S.ans[x.id]={ok:t.dataset.self==='1'};render();return}
+ if(t.id==='reveal'){S.reveal=Q[deck()[S.pos]].id;render();return}
+ if(t.id==='prev'){S.pos--;render();window.scrollTo({top:$('stage').offsetTop-20})}
+ if(t.id==='next'){S.pos++;render();window.scrollTo({top:$('stage').offsetTop-20})}
+ if(t.id==='shuf'){S.order=shuffled(Q.filter(inFilter).map(x=>x.id),Date.now()%1e9);S.pos=0;S.view='quiz';render()}
+ if(t.id==='miss'){const m=Q.filter(inFilter).filter(x=>S.ans[x.id]&&!S.ans[x.id].ok).map(x=>x.id);m.forEach(i=>delete S.ans[i]);
+  const rest=Q.filter(inFilter).map(x=>x.id).filter(i=>!m.includes(i));S.order=[...m,...rest];S.pos=0;S.view='quiz';render()}
+ if(t.id==='reset'){S.ans={};S.pos=0;S.order=null;S.reveal=null;render()}
+});
+document.addEventListener('keydown',e=>{
+ if(S.view!=='quiz'||e.target.matches('input,textarea'))return;
+ const k=e.key.toUpperCase(),i='ABCD1234'.indexOf(k);
+ if(i>=0){const btns=[...document.querySelectorAll('.opt')];const b=btns[i%4];if(b&&!b.disabled)b.click()}
+ if(e.key==='ArrowRight'){const b=$('next');if(b&&!b.disabled)b.click()}
+ if(e.key==='ArrowLeft'){const b=$('prev');if(b&&!b.disabled)b.click()}
+});
+render();
+}
+</script>
+</body>
+</html>
