@@ -206,6 +206,8 @@ T('g2',"Yo ___ (conseguir / dormir / oír) los pasajes en el aeropuerto.",[["con
 
 /* ---------- helpers ---------- */
 Q.forEach((x,i)=>x.id=i);
+/* audio clip per listening question: audio/conv.mp3, audio/l2-01.mp3 ... (made with edge-tts) */
+{const n={};Q.forEach(x=>{if(!x.say)return;x.clip=x.say==='conv'?'conv':x.c+'-'+String(n[x.c]=(n[x.c]||0)+1).padStart(2,'0')})}
 const SEC={l1:'Listening 1 · Cierto o falso',l2:'Listening 2 · Best response',l3:'Listening 3 · Odd one out',g1:'Grammar 1 · Ser, estar, tener',g2:'Grammar 2 · Verbs'};
 const ORDER=['all','l1','l2','l3','g1','g2'];
 const CH={all:'All sections',l1:'Listening 1',l2:'Listening 2',l3:'Listening 3',g1:'Grammar 1',g2:'Grammar 2'};
@@ -229,6 +231,14 @@ function pickVoice(){if(!synth)return;const v=synth.getVoices().filter(v=>/^es/i
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
 function speak(text,slow){if(!synth)return false;synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=esVoice?esVoice.lang:'es-MX';if(esVoice)u.voice=esVoice;u.rate=slow?.7:.95;synth.speak(u);return true}
 const sayText=x=>x.say==='conv'?CONV.map(l=>l.replace(/^\w+: /,'')).join(' '):x.say;
+const player=new Audio();player.preload='none';
+function stopAudio(){player.pause();if(synth)synth.cancel()}
+/* play the recorded clip; if it can't load, fall back to the browser's voice, then to showing the text */
+function play(x,slow){
+ stopAudio();const rate=slow?.75:1;
+ player.src='audio/'+x.clip+'.mp3';player.defaultPlaybackRate=rate;player.playbackRate=rate;player.preservesPitch=true;
+ player.play().catch(()=>{if(!speak(sayText(x),slow)){S.show[x.say==='conv'?'conv':x.id]=1;render()}});
+}
 
 /* ---------- render ---------- */
 function chips(){$('chips').innerHTML=ORDER.map(k=>`<button class="chip" data-f="${k}" aria-pressed="${S.f===k}">${CH[k]}</button>`).join('')}
@@ -239,7 +249,7 @@ function side(){
   return `<div class="meter"><div><b>${SEC[c]}</b><span>${r}/${g.length}</span></div><div class="track"><i class="g" style="width:${100*r/g.length}%"></i><i class="r" style="width:${100*(d.length-r)/g.length}%"></i></div></div>`}).join('');
  $('side').innerHTML=`<h2>Tu puntuación</h2><div class="small">${CH[S.f]}</div><div class="big">${done.length?pct+'%':'–'}</div><div class="small">${right.length} correct of ${done.length} answered · ${all.length} total</div>${meters}
  <div class="row"><button class="btn" id="shuf">Shuffle</button><button class="btn" id="miss" ${done.length-right.length?'':'disabled'}>Retry missed</button><button class="btn" id="reset">Reset</button></div>
- <p class="note">Listening uses your browser's Spanish voice; use “Show text” if you have none. Progress is saved in this browser.</p>`;
+ <p class="note">Listening clips are recorded with natural neural voices; “Más despacio” plays them at 75% speed. Progress is saved in this browser.</p>`;
 }
 const LETTERS=['á','é','í','ó','ú','ü','ñ','¿','¡','Á','É','Í','Ó','Ú','Ñ'];
 const tray=()=>`<details class="tray" id="tray" ${S.trayOpen?'open':''}><summary>Spanish letters (á é í ó ú ñ ¿ ¡)</summary>
@@ -304,10 +314,10 @@ document.addEventListener('click',e=>{
  if(t.dataset.f){S.f=t.dataset.f;S.pos=0;S.order=null;render();return}
  if(t.dataset.v){S.view=t.dataset.v;render();return}
  if(t.dataset.o!=null){const x=Q[deck()[S.pos]];if(S.ans[x.id])return;const oi=+t.dataset.o;S.ans[x.id]={pick:oi,ok:oi===x.a};render();return}
- if(t.dataset.say!=null||t.dataset.slow!=null){const x=Q[+(t.dataset.say??t.dataset.slow)];if(!speak(sayText(x),t.dataset.slow!=null)){S.show[x.say==='conv'?'conv':x.id]=1;render()}return}
+ if(t.dataset.say!=null||t.dataset.slow!=null){play(Q[+(t.dataset.say??t.dataset.slow)],t.dataset.slow!=null);return}
  if(t.dataset.show){S.show[t.dataset.show]=!S.show[t.dataset.show];render();return}
  if(t.id==='check'){check();return}
- if(t.id==='prev'||t.id==='next'){if(synth)synth.cancel();S.pos+=t.id==='next'?1:-1;render();window.scrollTo({top:$('stage').offsetTop-20})}
+ if(t.id==='prev'||t.id==='next'){stopAudio();S.pos+=t.id==='next'?1:-1;render();window.scrollTo({top:$('stage').offsetTop-20})}
  if(t.id==='shuf'){S.order=shuffled(Q.filter(inFilter).map(x=>x.id),Date.now()%1e9);S.pos=0;S.view='quiz';render()}
  if(t.id==='miss'){const m=Q.filter(inFilter).filter(x=>S.ans[x.id]&&!S.ans[x.id].ok).map(x=>x.id);m.forEach(i=>delete S.ans[i]);
   const rest=Q.filter(inFilter).map(x=>x.id).filter(i=>!m.includes(i));S.order=[...m,...rest];S.pos=0;S.view='quiz';render()}
