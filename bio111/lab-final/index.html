@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO 111 Lab Practical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm lab-practical coach; every station shows something to identify, then explains it.
+   IDEA: the lab bench under a stained-slide palette, same family as the BIO 111 Exam 4 quiz.
+   PICTURE: station cards with drawn gels, spectra, chromatography strips, root-tip cells, tubes and blood cards.
+   COLOUR and TYPE: hematoxylin purple band, eosin pink accent; Familjen Grotesk + Source Sans 3.
+   LAYOUT: header band with section filters, station card left, score right; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c1f);--ink:light-dark(#1b1530,#efeaf8);--mute:light-dark(#5d5675,#b3a9c9);
+--band:light-dark(#3b2470,#24163f);--bandInk:#f5f0ff;
+--card:light-dark(#faf8ff,#1b1430);--line:light-dark(#e3ddf0,#352a52);
+--pat:light-dark(#5b3bb0,#a98bff);--acc:light-dark(#e0457b,#ff6f9c);
+--ok:light-dark(#127a4a,#5ad69a);--okBg:light-dark(#e6f6ee,#123526);
+--no:light-dark(#b3261e,#ff8a80);--noBg:light-dark(#fdecea,#3d1a1a);--warn:light-dark(#8a5a00,#f7c76a);
+--cyto:light-dark(#fdf3f7,#24183a);--mem:light-dark(#b9a3e3,#6a559a);--chr:light-dark(#4a2a99,#c4adff);--spin:light-dark(#c3b8d8,#5d4f7c);
+--nuc:light-dark(#efe6fb,#2d2148);--paper:light-dark(#fbfaf5,#e9e6da);--glass:light-dark(#eef3f7,#2a3140);--liq:light-dark(#f6e7a8,#8a7a3a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+header{background:var(--band);color:var(--bandInk);padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(56px,7vw,84px)}
+header h1{font-size:clamp(32px,5vw,46px)}header p{margin:.5em 0 0;max-width:64ch;opacity:.86}
+.crumbs{font-size:15px;margin-bottom:14px;opacity:.85}.crumbs a{color:var(--bandInk);display:inline-block;padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--bandInk);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bandInk);color:#3b2470;border-color:var(--bandInk)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:-56px auto 0;padding:0 max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 10px 30px -18px rgba(40,20,90,.45)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.tag{font-weight:700;color:var(--pat)}.st{font-weight:700;color:var(--acc)}.meta .n{margin-left:auto;font-variant-numeric:tabular-nums}
+.fig{margin:16px 0 4px;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:flex;justify-content:center;overflow-x:auto}
+.fig svg{max-width:100%;height:auto;display:block}
+.fig text{font-family:"Source Sans 3",sans-serif}
+.q{font-size:clamp(19px,2.2vw,22px);font-weight:600;margin:14px 0 18px;line-height:1.4}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pat)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--noBg)}.opt.no b{background:var(--no);color:#fff}
+.ti{font:600 18px "Source Sans 3",sans-serif;width:100%;max-width:420px;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ti:focus{border-color:var(--pat)}.ti.ok{border-color:var(--ok);background:var(--okBg)}.ti.no{border-color:var(--no);background:var(--noBg)}
+.warnm{color:var(--warn);font-size:15px;min-height:1.3em;margin-top:6px}
+.exp{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--pat)}
+.exp strong{display:block;margin-bottom:2px}.exp.good strong{color:var(--ok)}.exp.bad strong{color:var(--no)}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--pat);border-color:var(--pat);color:var(--bg)}.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+.small{font-size:14px;color:var(--mute)}
+aside .card{padding:22px}aside h2{font-size:20px;margin-bottom:4px}
+.big{font:700 clamp(40px,5vw,52px)/1 "Familjen Grotesk",sans-serif;color:var(--pat);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.meter{margin-top:14px}.meter div:first-child{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.meter span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:5px;display:flex}
+.track i{display:block;height:100%}.track .g{background:var(--ok)}.track .r{background:var(--no)}
+aside .row{margin-top:18px}aside .btn{flex:1 1 120px}
+.views{display:flex;margin-bottom:18px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.views button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--pat);color:var(--bg)}
+.rev{border-top:1px solid var(--line);padding:18px 0}.rev:first-child{border-top:0;padding-top:0}
+.rev .q{font-size:18px;margin:6px 0 8px}.rev .fig{max-width:460px}.ans{color:var(--ok);font-weight:700}.rev p{margin:.3em 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card.in{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="crumbs"><a href="../../">Practice Hub</a> / <a href="../">BIO 111</a> / Lab practical</nav>
+  <h1>BIO 111 · Final lab practical</h1>
+  <p>Station-style practice built from your Final Lab Practical Review objectives and the PCR &amp; electrophoresis slides. Identify what’s in each figure, type or pick your answer, then read why. Figures are simplified drawings of what you saw in lab.</p>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <section>
+    <div class="views" id="views"><button data-v="quiz" aria-pressed="true">Quiz me</button><button data-v="review" aria-pressed="false">Review all answers</button></div>
+    <div id="stage"></div>
+  </section>
+  <aside><div class="card" id="side"></div></aside>
+</main>
+<script>
+{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* ====================== figures (SVG) ====================== */
+const svg=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label}">${body}</svg>`;
+const T_=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="13" fill="var(--ink)" ${o}>${s}</text>`;
+
+/* Agarose gel: wells at the negative end (top), DNA runs toward + (bottom). Band position ~ log(size). */
+function gel({ladder,lanes,mark,ladderLabels=true}){
+ const W=70+lanes.length*62+(ladder?62:0),H=290,all=[ladder||[],...lanes.map(l=>l.b)].flat();
+ const mx=Math.max(...(ladder||all))*1.2,mn=Math.min(...(ladder||all))/1.3;
+ const y=s=>58+(Math.log10(mx)-Math.log10(s))/(Math.log10(mx)-Math.log10(mn))*200;
+ const cols=[...(ladder?[{l:'Ladder',b:ladder,lad:1}]:[]),...lanes];
+ let b=`<rect x="44" y="30" width="${W-58}" height="250" rx="8" fill="#1f2a3a"/>`+T_(W-10,54,'−','font-size="22" font-weight="700"')+T_(W-10,276,'+','font-size="22" font-weight="700"');
+ cols.forEach((c,i)=>{const x=60+i*62;
+  b+=`<rect x="${x}" y="42" width="42" height="8" rx="2" fill="#0d131d" stroke="#3b4a60"/>`;
+  b+=`<text x="${x+21}" y="20" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="600">${c.l}</text>`;
+  c.b.forEach(s=>{const yy=y(s);b+=`<rect x="${x+2}" y="${yy-3}" width="38" height="6" rx="3" fill="${c.lad?'#8fd8ff':'#bff7ff'}" opacity="${c.lad?.75:1}"/>`;
+   if(c.lad&&ladderLabels)b+=`<text x="40" y="${yy+4}" font-size="11" text-anchor="end" fill="var(--mute)">${s}</text>`;
+   if(mark&&mark.lane===i&&mark.size===s)b+=`<text x="${x+46}" y="${yy+5}" font-size="16" fill="var(--acc)" font-weight="700">★</text>`})});
+ if(ladder&&ladderLabels)b+=`<text x="40" y="${H-2}" font-size="10" text-anchor="end" fill="var(--mute)">bp</text>`;
+ return svg(W+10,H+4,b,'Agarose gel with '+cols.length+' lanes')}
+
+/* Absorption spectrum of chloroplast pigments (approximate curves) */
+function spectrum(){
+ const g=(x,m,s,a)=>a*Math.exp(-((x-m)**2)/(2*s*s));
+ const P=[['Chlorophyll a','#1f8a4c',x=>g(x,430,14,1)+g(x,662,11,.78)+g(x,615,14,.12)],['Chlorophyll b','#8fbf1f',x=>g(x,455,14,1)+g(x,643,11,.58)],['Carotenoids','#f08c1a',x=>g(x,425,14,.55)+g(x,450,13,.85)+g(x,478,13,.92)]];
+ const X=x=>50+(x-400)*1.1,Y=v=>200-v*160;let b='';
+ b+=`<defs><linearGradient id="vis" x1="0" x2="1"><stop offset="0" stop-color="#7a3cff"/><stop offset=".17" stop-color="#2d5bff"/><stop offset=".4" stop-color="#19b36b"/><stop offset=".58" stop-color="#e9e22a"/><stop offset=".72" stop-color="#ff9a1f"/><stop offset="1" stop-color="#e3261d"/></linearGradient></defs>`;
+ b+=`<line x1="50" y1="200" x2="380" y2="200" stroke="var(--mute)"/><line x1="50" y1="30" x2="50" y2="200" stroke="var(--mute)"/>`;
+ for(let w=400;w<=700;w+=50)b+=`<line x1="${X(w)}" y1="200" x2="${X(w)}" y2="205" stroke="var(--mute)"/>`+`<text x="${X(w)}" y="219" font-size="11" text-anchor="middle" fill="var(--mute)">${w}</text>`;
+ b+=`<rect x="50" y="226" width="330" height="10" fill="url(#vis)" rx="2"/>`+T_(215,252,'Wavelength (nm)','text-anchor="middle" font-size="12" fill="var(--mute)"');
+ b+=`<text x="18" y="115" font-size="12" fill="var(--mute)" transform="rotate(-90 18 115)" text-anchor="middle">Absorption</text>`;
+ P.forEach(([n,c,fn],k)=>{let d='';for(let w=400;w<=700;w+=3)d+=(w===400?'M':'L')+X(w).toFixed(1)+' '+Y(fn(w)).toFixed(1);
+  b+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="3"/>`+`<rect x="392" y="${40+k*22}" width="14" height="4" fill="${c}"/>`+T_(412,46+k*22,n,'font-size="12"')});
+ return svg(510,258,b,'Absorption spectrum of chlorophyll a, chlorophyll b and carotenoids')}
+
+/* Paper chromatography strip with lettered bands */
+function chrom(){
+ let b=`<rect x="60" y="10" width="80" height="280" rx="3" fill="var(--paper)" stroke="var(--line)"/>`;
+ b+=`<line x1="60" y1="40" x2="140" y2="40" stroke="#6a7b94" stroke-dasharray="5 4"/>`+T_(148,44,'solvent front','font-size="12" fill="var(--mute)"');
+ b+=`<line x1="60" y1="250" x2="140" y2="250" stroke="#555" stroke-width="1.5"/>`+T_(148,254,'origin (pigment spot)','font-size="12" fill="var(--mute)"');
+ b+=`<rect x="60" y="262" width="80" height="28" fill="#b9d7ee" opacity=".55"/>`+T_(148,282,'solvent','font-size="12" fill="var(--mute)"');
+ [['A',55,'#f39a1d'],['B',105,'#e7d21b'],['C',165,'#1f8f6a'],['D',205,'#9cbf2a']].forEach(([L,y,c])=>{b+=`<ellipse cx="100" cy="${y}" rx="34" ry="6" fill="${c}"/>`+T_(28,y+5,L,'font-weight="700" font-size="16"')});
+ return svg(320,300,b,'Chromatography paper with four pigment bands labeled A (top) to D (bottom)')}
+
+/* Fermentation tubes: inverted vial traps CO2 */
+function tubes(list){
+ let b='';list.forEach((t,i)=>{const x=30+i*96;
+  b+=`<path d="M${x} 20 V200 a26 26 0 0 0 52 0 V20" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>`;
+  b+=`<path d="M${x+2} 50 V200 a24 24 0 0 0 48 0 V50 Z" fill="var(--liq)" opacity=".8"/>`;
+  b+=`<rect x="${x+14}" y="70" width="24" height="140" rx="5" fill="var(--liq)" stroke="var(--mute)" stroke-width="1.5"/>`;
+  if(t.g>0)b+=`<rect x="${x+15.5}" y="71.5" width="21" height="${140*t.g-1}" rx="4" fill="#ffffff" opacity=".85"/>`;
+  b+=`<text x="${x+26}" y="250" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="600">${t.l}</text>`});
+ return svg(30+list.length*96,262,b,'Fermentation tubes: '+list.map(t=>t.l).join(', '))}
+
+/* Blood typing slide: anti-A, anti-B, anti-Rh wells; clumped = agglutination */
+function blood(a,bb,rh,seed=1){
+ const r=rng(seed);let s='';[['Anti-A',a],['Anti-B',bb],['Anti-Rh',rh]].forEach(([n,ag],i)=>{const cx=70+i*120;
+  s+=`<circle cx="${cx}" cy="70" r="44" fill="${ag?'#fbe9ea':'#d84a4f'}" stroke="var(--mute)" stroke-width="2"/>`;
+  if(ag)for(let k=0;k<14;k++){const an=r()*6.28,d=r()*30,x=cx+Math.cos(an)*d,y=70+Math.sin(an)*d;for(let j=0;j<5;j++)s+=`<circle cx="${(x+(r()-.5)*8).toFixed(1)}" cy="${(y+(r()-.5)*8).toFixed(1)}" r="${(2+r()*2).toFixed(1)}" fill="#a3161d"/>`}
+  s+=`<text x="${cx}" y="136" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="600">${n}</text>`});
+ return svg(380,146,s,'Blood typing slide with anti-A, anti-B and anti-Rh wells')}
+
+/* Onion-root-tip style cells */
+function X(x,y,rot=0){return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M-6 -7 L6 7 M6 -7 L-6 7" stroke="var(--chr)" stroke-width="4" stroke-linecap="round"/></g>`}
+function V(x,y,dir){const d=dir*8;return `<path d="M${x+d} ${y-7} L${x} ${y} L${x+d} ${y+7}" fill="none" stroke="var(--chr)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`}
+function dots(cx,cy,R,n,seed){const r=rng(seed);let s='';for(let i=0;i<n;i++){const a=r()*6.28,d=Math.sqrt(r())*R;s+=`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d).toFixed(1)}" r="1.6" fill="var(--chr)" opacity=".7"/>`}return s}
+function spindle(xs){let s='';[-1,1].forEach(side=>{const px=side<0?28:192;xs.forEach(([x,y])=>s+=`<line x1="${px}" y1="70" x2="${x}" y2="${y}" stroke="var(--spin)" stroke-width="1.2"/>`)});return s}
+function cell(stage,kind='plant',seed=3){
+ const plant=kind==='plant';let s='';
+ if(stage==='telophase'&&!plant)s+=`<path d="M110 22 C60 0 10 30 12 70 C10 110 60 140 110 118 C160 140 210 110 208 70 C210 30 160 0 110 22 Z" fill="var(--cyto)" stroke="var(--mem)" stroke-width="3"/>`;
+ else s+=plant?`<rect x="12" y="14" width="196" height="112" rx="6" fill="var(--cyto)" stroke="var(--mem)" stroke-width="5"/>`:`<ellipse cx="110" cy="70" rx="98" ry="56" fill="var(--cyto)" stroke="var(--mem)" stroke-width="3"/>`;
+ const ys=[38,51,64,77,90,103];
+ if(stage==='interphase')s+=`<circle cx="110" cy="70" r="32" fill="var(--nuc)" stroke="var(--chr)" stroke-width="2"/>`+dots(110,70,27,55,seed)+`<circle cx="118" cy="62" r="7" fill="var(--chr)"/>`;
+ if(stage==='prophase'){s+=`<circle cx="110" cy="70" r="34" fill="var(--nuc)" stroke="var(--chr)" stroke-width="2" stroke-dasharray="6 5"/>`;[[96,54,20],[122,52,-30],[108,72,70],[90,84,-15],[128,82,40],[114,94,10]].forEach(([x,y,r])=>s+=X(x,y,r))}
+ if(stage==='metaphase'){s+=spindle(ys.map(y=>[110,y]));ys.forEach(y=>s+=X(110,y,45))}
+ if(stage==='anaphase'){const L=ys.map((y,i)=>[66-(i%2)*4,y]),Rr=ys.map((y,i)=>[154+(i%2)*4,y]);s+=spindle([...L,...Rr]);L.forEach(([x,y])=>s+=V(x,y,1));Rr.forEach(([x,y])=>s+=V(x,y,-1))}
+ if(stage==='telophase'){[52,168].forEach((cx,k)=>s+=`<circle cx="${cx}" cy="70" r="24" fill="var(--nuc)" stroke="var(--chr)" stroke-width="2"/>`+dots(cx,70,19,32,seed+k));
+  if(plant)s+=`<line x1="110" y1="26" x2="110" y2="114" stroke="var(--acc)" stroke-width="3" stroke-dasharray="7 5"/>`}
+ return s}
+const cellFig=(stage,kind)=>svg(220,140,cell(stage,kind),'Cell drawing');
+const twoCells=()=>svg(470,170,`<g>${cell('telophase','plant')}</g><g transform="translate(250 0)">${cell('telophase','animal')}</g>`+T_(110,160,'Cell 1','text-anchor="middle" font-weight="700"')+T_(360,160,'Cell 2','text-anchor="middle" font-weight="700"'),'Two dividing cells');
+
+/* ====================== question bank ====================== */
+const Q=[];
+/* M(section, question, options (first is correct), explanation, figure, fixedOrder) */
+const M=(c,q,o,e,fig,fixed)=>Q.push({c,q,o,e,fig,fixed});
+/* T(section, question, accepted answers, explanation, figure, shown answer) — accepted: strings, RegExps, or {n:value,tol} */
+const T=(c,q,acc,e,fig,show)=>Q.push({c,q,acc,e,fig,show,typed:1});
+const FT=[{l:'Glucose',g:.62},{l:'Sucrose',g:.44},{l:'Starch',g:.05},{l:'Water',g:0}];
+const GMO={ladder:[1000,700,500,400,300,200,100],lanes:[{l:'Food A',b:[455]},{l:'Food B',b:[455,203]},{l:'GMO +',b:[455,203]},{l:'Non-GMO',b:[455]}]};
+
+/* --- Cellular respiration & fermentation --- */
+M('rf','What is the difference between an aerobic and an anaerobic organism?',['Aerobic organisms need O₂ to make most of their ATP; anaerobic organisms make ATP without O₂','Aerobic organisms photosynthesize; anaerobic organisms do not','Anaerobic organisms make more ATP per glucose','Aerobic organisms live only in water'],'“Aerobic” means with oxygen. Anaerobic organisms (or cells under anaerobic conditions) rely on fermentation or other pathways that don’t use O₂.');
+M('rf','Which is the summary equation for aerobic cellular respiration?',['C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ATP','6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 O₂','C₆H₁₂O₆ → 2 ethanol + 2 CO₂','C₆H₁₂O₆ + 6 CO₂ → 6 O₂ + ATP'],'Inputs: glucose and oxygen. Outputs: carbon dioxide, water and ATP (energy). The second option is photosynthesis; the third is yeast fermentation.');
+T('rf','Name the gas that is CONSUMED (used up) by aerobic respiration.',['oxygen','o2','oxygen gas','o₂'],'Oxygen is the final electron acceptor of the electron transport chain; it ends up in water.',null,'Oxygen (O₂)');
+M('rf','What are the waste products of fermentation in yeast compared with human muscle cells?',['Yeast: ethanol + CO₂. Human muscle: lactic acid (lactate), no CO₂','Yeast: lactic acid. Human muscle: ethanol + CO₂','Both make ethanol and CO₂','Both make lactic acid and O₂'],'Alcoholic fermentation (yeast) makes ethanol and carbon dioxide. Lactic acid fermentation (our muscles) makes lactate only.');
+T('rf','During strenuous exercise, what product of fermentation builds up in your muscle cells?',['lactic acid','lactate','lactic acid lactate'],'Lactic acid fermentation regenerates NAD⁺ so glycolysis can keep making ATP.',null,'Lactic acid (lactate)');
+M('rf','Why do muscle cells rely on fermentation during strenuous exercise?',['O₂ can’t be delivered fast enough, so fermentation regenerates NAD⁺ to keep glycolysis making ATP','Fermentation makes more ATP per glucose than aerobic respiration','Muscle cells have no mitochondria','Fermentation produces oxygen for the muscles'],'When O₂ demand outpaces supply, the electron transport chain backs up. Fermentation recycles NAD⁺ so glycolysis can still make 2 ATP per glucose — fast, but inefficient.');
+M('rf','About how much ATP does fermentation make per glucose compared with aerobic respiration?',['About 2 ATP vs. about 30–32 ATP','About 32 ATP vs. about 2 ATP','The same amount','About 36 ATP vs. about 38 ATP'],'Fermentation only gets the ATP from glycolysis (2 net). Aerobic respiration adds the Krebs cycle and oxidative phosphorylation.');
+T('rf','In the yeast fermentation lab, which gas collected at the top of the small inverted tube and let you measure fermentation?',['carbon dioxide','co2','co₂','carbon dioxide gas'],'Yeast fermentation releases CO₂. The trapped gas bubble (its height) shows how much fermentation happened.',tubes(FT),'Carbon dioxide (CO₂)');
+M('rf','Station: yeast was mixed with each food source and incubated. Which food source was fermented the most?',['Glucose','Sucrose','Starch','Water'],'The biggest gas bubble = the most CO₂ = the most fermentation. Glucose enters glycolysis directly; sucrose must first be split; yeast can barely use starch.',tubes(FT));
+M('rf','Station: in the same set of tubes, what was the purpose of the tube with yeast and water only?',['Negative control — shows no gas forms without a food source','Positive control — shows the most fermentation','It measures oxygen production','It keeps the yeast from fermenting the other tubes'],'With no sugar, yeast has nothing to ferment, so no bubble should form. Any bubble in the other tubes can then be credited to the food source.',tubes(FT));
+M('rf','How did the test-tube setup show whether yeast could ferment a food source?',['The inverted vial trapped CO₂; a gas bubble at its top meant fermentation occurred','The solution turned blue when glucose was used up','The tube got colder as ATP was made','Oxygen bubbles formed on the yeast cells'],'Fermentation releases CO₂, which rises and is trapped in the upside-down vial. Measure the bubble to compare food sources.');
+
+/* --- Photosynthesis --- */
+M('ps','Which correctly shows the inputs and outputs of photosynthesis?',['6 CO₂ + 6 H₂O + light energy → C₆H₁₂O₆ + 6 O₂','C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ATP','6 O₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 CO₂','CO₂ + light → O₂ + ATP only'],'Photosynthesis uses carbon dioxide, water and light to make glucose (sugar) and release oxygen — roughly the reverse of respiration.');
+T('ps','Name the gas RELEASED by photosynthesis.',['oxygen','o2','o₂','oxygen gas'],'The O₂ comes from splitting water in the light reactions.',null,'Oxygen (O₂)');
+M('ps','Station: leaf pigments were separated by paper chromatography. Which band is β-carotene?',['A','B','C','D'],'Carotene is the most soluble in the solvent and least attracted to the paper, so it travels farthest (top, orange-yellow). B = xanthophyll, C = chlorophyll a (blue-green), D = chlorophyll b (yellow-green).',chrom(),1);
+M('ps','Station: which band is chlorophyll b?',['D','C','B','A'],'Chlorophyll b is the least soluble/most attracted to the paper, so it moves the shortest distance from the origin. It looks yellow-green; chlorophyll a (C) is blue-green.',chrom(),1);
+M('ps','Why do the pigments travel different distances up the chromatography paper?',['They differ in how soluble they are in the solvent and how strongly they stick to the paper','Heavier pigments are pulled up faster by gravity','Each pigment absorbs a different amount of light','The paper has an electric charge that sorts them'],'The solvent carries pigments up by capillary action. More soluble pigments that bind the paper less move farther.');
+T('ps','A pigment band moved 4.2 cm from the origin while the solvent front moved 6.0 cm. What is its Rf value?',[{n:.7,tol:.011}],'Rf = distance moved by pigment ÷ distance moved by solvent = 4.2 ÷ 6.0 = 0.70.',null,'0.70');
+M('ps','Station: using the absorption spectrum, which range of light is absorbed LEAST by all three pigments?',['Green, about 500–600 nm','Blue-violet, about 400–480 nm','Red, about 640–680 nm','All wavelengths are absorbed equally'],'All three curves are low in the green-yellow region. That light is reflected or transmitted — which is why leaves look green.',spectrum(),1);
+M('ps','Station: which pigment absorbs red light near 660 nm most strongly?',['Chlorophyll a','Chlorophyll b','Carotenoids','None of them absorb red light'],'The chlorophyll a curve has a tall red peak near 660 nm. Chlorophyll b peaks a little shorter (~640 nm); carotenoids absorb almost no red.',spectrum());
+M('ps','Station: according to the spectrum, carotenoids mainly absorb which light?',['Blue and blue-green (about 400–500 nm)','Red (about 650–700 nm)','Green (about 520–570 nm)','Only ultraviolet'],'The orange carotenoid curve sits entirely in the blue/blue-green range. They extend the range of light the plant can use (accessory pigments).',spectrum());
+M('ps','In the photosynthesis lab, which treatment SHOULD have carried out photosynthesis?',['Plant sample kept in the light (with a CO₂ source)','Plant sample wrapped in foil (dark)','Tube with no plant, kept in the light','Plant sample boiled first, then kept in the light'],'Photosynthesis needs living chloroplasts, light and CO₂. Remove any one of those and it shouldn’t happen.');
+M('ps','Which treatment should NOT have carried out photosynthesis?',['Plant sample kept in the dark','Plant sample under a lamp','Plant sample in sunlight with extra CO₂ (bicarbonate)','Plant sample in white light'],'Without light, the light reactions can’t make the ATP and NADPH needed to fix CO₂. (A no-plant tube also shouldn’t — there are no chloroplasts.)');
+M('ps','How can you tell that photosynthesis occurred in a sample?',['Detect a product being made (O₂) or a reactant being used up (CO₂) — e.g. an indicator color change or leaf disks floating','Measure an increase in CO₂ in the tube','Check that the sample got warmer','See that the plant tissue turned brown'],'Photosynthesis takes in CO₂ and releases O₂. Lab measures look for that: O₂ bubbles or floating leaf disks, or a pH indicator showing CO₂ was removed.');
+M('ps','What is the purpose of a tube with NO plant that is kept in the light?',['Control: shows any change in the other tubes is caused by the plant, not the light or solution','It measures the most photosynthesis','It provides extra CO₂ to the plant tubes','It is the experimental group'],'If the no-plant tube changes too, something other than photosynthesis is causing the change.');
+
+/* --- PCR & gel electrophoresis --- */
+M('bt','What does PCR (polymerase chain reaction) do?',['Makes millions of copies of a specific DNA segment','Cuts DNA into fragments at specific sequences','Separates DNA fragments by size','Translates DNA into protein'],'PCR amplifies a target region marked by two primers. Gel electrophoresis (a different technique) separates the products by size.');
+M('bt','Which set lists the key ingredients (“key players”) of a PCR reaction?',['Template DNA, primers, heat-stable DNA polymerase (Taq), nucleotides (dNTPs) and buffer','Template DNA, RNA polymerase, ribosomes and amino acids','Restriction enzymes, ligase and plasmids','Agarose, buffer, loading dye and a DNA ladder'],'The thermocycler cycles the temperature; Taq polymerase builds new strands from the primers using free nucleotides.');
+T('bt','PCR step 1: the reaction is heated to about 94 °C. What is this step called?',['denaturation','denaturing','denature','denaturation step'],'High heat breaks the hydrogen bonds between the two DNA strands, separating them.',null,'Denaturation');
+T('bt','PCR step 2: the reaction is cooled (about 55–65 °C) so primers can bind. What is this step called?',['annealing','anneal','annealing step','primer annealing'],'Short primers base-pair (anneal) to each side of the target sequence.',null,'Annealing');
+T('bt','PCR step 3: at about 72 °C, Taq polymerase builds new DNA strands. What is this step called?',['extension','elongation','synthesis','extending','extension step','elongation step'],'Taq adds nucleotides to the 3′ end of each primer, copying the target. Each cycle roughly doubles the DNA.',null,'Extension (elongation)');
+M('bt','Why does PCR use Taq polymerase instead of human DNA polymerase?',['Taq comes from a hot-spring bacterium and isn’t destroyed by the 94 °C steps','Taq copies RNA instead of DNA','Taq doesn’t need primers','Taq works only at room temperature'],'Repeated heating would denature most enzymes. Taq is heat-stable, so it survives every cycle.');
+M('bt','How can PCR be used to test whether a food is genetically modified (GMO)?',['Primers target DNA sequences found only in GM crops (like the 35S promoter); a band from those primers means GMO','PCR changes the food’s DNA to remove GMO genes','A GMO food makes no DNA bands at all','PCR measures the protein content of the food'],'If the GMO-specific primers find their target, PCR amplifies it and a band appears on the gel. No target, no band.');
+M('bt','Station: DNA from two foods was amplified with plant primers (455 bp) and GMO primers (203 bp). Which food is GMO?',['Food B','Food A','Both foods','Neither food'],'Food B shows the 203 bp GMO band, matching the GMO-positive control. Food A only has the plant band, like the non-GMO control.',gel(GMO));
+M('bt','Station: what does the 455 bp band present in every food lane show?',['Plant DNA was extracted and the PCR worked — it’s a control band that should appear in all foods','The food is genetically modified','The sample was contaminated','The DNA ladder ran into the sample lanes'],'The plant-gene (e.g. photosystem II) band should show up for any plant food. If it’s missing, a “no GMO band” result can’t be trusted.',gel(GMO));
+M('bt','Why does DNA move through the gel toward the positive (+) electrode?',['DNA’s phosphate backbone is negatively charged','DNA is positively charged','Gravity pulls DNA down the gel','The loading dye drags it'],'Opposite charges attract. Load wells at the negative end so the DNA runs into the gel toward +.');
+M('bt','Which DNA fragments travel the farthest in an agarose gel?',['The smallest fragments','The largest fragments','Fragments with the most G–C pairs','All fragments travel equally'],'The gel is a mesh (like jello with tiny holes). Small pieces slip through easily; large ones get held back.');
+M('bt','Station: which sample contains the SMALLEST DNA fragment?',['Sample 3','Sample 1','Sample 2','They are all the same size'],'Sample 3’s band traveled farthest from the wells, so it is the smallest fragment.',gel({ladder:[36,24,18,10,7,2],lanes:[{l:'Sample 1',b:[24]},{l:'Sample 2',b:[18,10]},{l:'Sample 3',b:[7]}],ladderLabels:true}));
+T('bt','Station: use the ladder to estimate the size (in bp) of the band marked ★.',[{n:350,tol:45}],'The ★ band sits about halfway between the 400 bp and 300 bp ladder bands, so about 350 bp. (Any answer from about 310–390 counts.)',gel({ladder:[1000,700,500,400,300,200,100],lanes:[{l:'Sample',b:[350]}],mark:{lane:1,size:350}}),'About 350 bp');
+M('bt','What is the DNA ladder (marker) used for?',['It contains fragments of known sizes so you can estimate the sizes of unknown bands','It makes the DNA visible under UV light','It pushes DNA through the gel faster','It holds the gel together'],'Compare how far an unknown band ran with the known ladder bands to estimate its size.');
+M('bt','Where are the wells (where you load the DNA) placed?',['At the negative (−, black) end of the gel','At the positive (+, red) end of the gel','In the middle of the gel','It doesn’t matter'],'DNA is negative and runs toward +, so it must start at the − end — “run to red.”');
+
+/* --- Cell cycle & mitosis --- */
+M('mi','What is the order of the eukaryotic cell cycle?',['G₁ → S → G₂ → mitosis → cytokinesis','S → G₁ → G₂ → mitosis → cytokinesis','Mitosis → S → G₁ → G₂ → cytokinesis','G₁ → G₂ → S → cytokinesis → mitosis'],'Interphase (G₁, S, G₂) prepares the cell; the mitotic phase (mitosis + cytokinesis) divides it.');
+T('mi','In which phase of the cell cycle is DNA replicated?',['s','s phase','synthesis','synthesis phase','s-phase'],'S stands for synthesis — each chromosome is copied into two sister chromatids.',null,'S phase (synthesis)');
+T('mi','Station (onion root tip): name the stage of this cell.',['interphase'],'Intact nucleus with a visible nucleolus and grainy, uncondensed chromatin — no visible chromosomes. Most cells on the slide look like this.',cellFig('interphase'),'Interphase');
+T('mi','Station (onion root tip): name the stage of this cell.',['prophase','prometaphase','early prophase','late prophase'],'Chromosomes have condensed into visible X shapes and the nuclear envelope is breaking down, but they aren’t lined up yet.',cellFig('prophase'),'Prophase');
+T('mi','Station (onion root tip): name the stage of this cell.',['metaphase'],'Chromosomes line up in a single row across the middle (the metaphase plate), attached to spindle fibers from both poles.',cellFig('metaphase'),'Metaphase');
+T('mi','Station (onion root tip): name the stage of this cell.',['anaphase'],'Sister chromatids have separated and are being pulled to opposite poles — note the V shapes trailing behind the centromeres.',cellFig('anaphase'),'Anaphase');
+T('mi','Station (onion root tip): name the stage of this cell.',['telophase','telophase and cytokinesis','telophase cytokinesis','telophase/cytokinesis','cytokinesis'],'Two new nuclei are forming at opposite ends, chromatin is decondensing, and a cell plate (dashed) is forming between them.',cellFig('telophase'),'Telophase (with cytokinesis)');
+M('mi','What is the key event of metaphase?',['Chromosomes line up along the middle of the cell (metaphase plate)','Sister chromatids separate','The nuclear envelope re-forms','DNA is replicated'],'Spindle fibers from both poles attach at the centromeres and line the chromosomes up at the equator.');
+M('mi','What is the key event of anaphase?',['Sister chromatids separate and move to opposite poles','Chromosomes condense','The cell plate forms','Chromosomes line up in the middle'],'The cohesion holding sisters together breaks, and each chromatid becomes its own chromosome.');
+T('mi','In which stage of mitosis does the nuclear envelope re-form around each set of chromosomes?',['telophase'],'Telophase is roughly prophase in reverse: nuclear envelopes and nucleoli return, and the chromosomes uncoil.',null,'Telophase');
+M('mi','Station: how does cytokinesis differ between Cell 1 and Cell 2?',['Cell 1 (plant) builds a cell plate between the nuclei; Cell 2 (animal) pinches in with a cleavage furrow','Cell 1 forms a cleavage furrow; Cell 2 forms a cell plate','Both form a cell plate','Neither cell divides its cytoplasm'],'Plant cells have rigid walls, so vesicles build a new wall (cell plate) from the middle out. Animal cells use a ring of actin to pinch the membrane inward.',twoCells());
+M('mi','Why is the onion root tip used to observe mitosis?',['Its tip has a meristem where cells divide rapidly, so many stages are visible','Onion cells have no cell walls','Onion cells have only one chromosome','Root tips don’t undergo interphase'],'Actively growing tissue gives you many cells caught in different stages of mitosis.');
+M('mi','On a root-tip slide, why are most cells in interphase?',['Interphase takes up most of the cell cycle','Interphase cells are easier to stain','Cells in mitosis die quickly','Mitosis happens only at night'],'The fraction of cells in a stage reflects how long that stage lasts. Interphase is by far the longest.');
+
+/* --- Human genetics --- */
+M('hg','What is the difference between genotype and phenotype?',['Genotype is the alleles an organism has (e.g. Bb); phenotype is the trait you can observe (e.g. brown eyes)','Genotype is the observable trait; phenotype is the alleles','They mean the same thing','Genotype applies only to plants'],'Genotype = genetic makeup. Phenotype = physical expression, shaped by the genotype (and sometimes the environment).');
+T('hg','A genotype with two different alleles, such as Bb, is called what?',['heterozygous','heterozygote','hetero'],'Hetero = different. BB or bb (two identical alleles) would be homozygous.',null,'Heterozygous');
+M('hg','Which genotype is homozygous recessive?',['bb','BB','Bb','bB'],'Two copies of the recessive (lowercase) allele. Only this genotype shows the recessive phenotype in simple dominance.');
+T('hg','Two heterozygous parents are crossed (Bb × Bb). What fraction of the offspring will show the recessive phenotype? (A fraction or percent is fine.)',[{n:.25,tol:.001}],'Punnett square: BB, Bb, Bb, bb → 1 of 4 is bb. That’s 1/4 or 25%.',null,'1/4 (25%)');
+T('hg','In the Bb × Bb cross, what is the expected genotype ratio? (Format: BB:Bb:bb)',['1:2:1','1 : 2 : 1','1:2:1 ratio'],'1 BB : 2 Bb : 1 bb. The phenotype ratio is 3 dominant : 1 recessive.',null,'1 : 2 : 1');
+M('hg','For a dihybrid cross, what four gametes can an AaBb parent make?',['AB, Ab, aB, ab','AA, Aa, BB, Bb','Aa, Bb, aB, Ab','A, a, B, b'],'Each gamete gets one allele of each gene (independent assortment). Those four go across the top and side of a 4 × 4 Punnett square.');
+T('hg','In a dihybrid cross AaBb × AaBb, what is the expected phenotype ratio? (Format like 3:1)',['9:3:3:1','9 : 3 : 3 : 1'],'9 show both dominant traits, 3 dominant/recessive, 3 recessive/dominant, 1 both recessive — out of 16 boxes.',null,'9 : 3 : 3 : 1');
+T('hg','In the AaBb × AaBb cross, what fraction of offspring will show BOTH recessive traits (aabb)?',[{n:1/16,tol:.0005}],'Only 1 of the 16 boxes is aabb: 1/4 × 1/4 = 1/16 (6.25%).',null,'1/16');
+M('hg','Flower color shows incomplete dominance: red (RR) × white (WW). What do the offspring look like?',['All pink (RW)','All red','All white','Half red, half white'],'With incomplete dominance the heterozygote shows an intermediate blend.');
+T('hg','Two pink flowers (RW × RW) are crossed. What percent of the offspring are expected to be pink?',[{n:.5,tol:.001}],'1 RR (red) : 2 RW (pink) : 1 WW (white). Half — 50% — are pink.',null,'50%');
+M('hg','How does the blood typing test work?',['Antibodies in each antiserum bind matching antigens on red blood cells, causing visible clumping (agglutination)','Blood cells change color depending on their type','Antigens in the antiserum dissolve the red blood cells','The test measures how fast blood clots'],'Anti-A clumps cells that carry A antigen, anti-B clumps B antigen, anti-Rh clumps Rh⁺ cells. No clumping = antigen absent.');
+T('hg','Station: blood typing results are shown. What is this person’s blood type? (e.g. AB+)',['a+','apositive','apos'],'Clumping with anti-A (A antigen) and anti-Rh (Rh⁺), but not anti-B → A positive.',blood(1,0,1,4),'A+');
+T('hg','Station: what is this person’s blood type?',['o-','onegative','oneg'],'No clumping in any well: no A or B antigens, and no Rh antigen → O negative.',blood(0,0,0,5),'O−');
+T('hg','Station: what is this person’s blood type?',['ab-','abnegative','abneg'],'Clumping with anti-A and anti-B, but not anti-Rh → AB negative.',blood(1,1,0,6),'AB−');
+T('hg','Which blood type is the universal DONOR (red blood cells)?',['o-','onegative','oneg'],'O⁻ red cells carry no A, B or Rh antigens, so recipients’ antibodies have nothing to attack.',null,'O−');
+T('hg','Which blood type is the universal RECIPIENT (acceptor)?',['ab+','abpositive','abpos'],'AB⁺ blood has no anti-A or anti-B antibodies and is Rh⁺, so it can accept any type of red cells.',null,'AB+');
+M('hg','A person with type O blood can safely receive red blood cells from which type?',['Only type O','Types A, B, AB and O','Only type AB','Types A and B'],'Type O plasma has both anti-A and anti-B antibodies, which would attack A, B or AB red cells.');
+
+Q.forEach((x,i)=>x.id=i);
+
+/* ====================== app ====================== */
+const SEC={rf:'Respiration & fermentation',ps:'Photosynthesis',bt:'PCR & gel electrophoresis',mi:'Cell cycle & mitosis',hg:'Human genetics'};
+const ORDER=['all','rf','ps','bt','mi','hg'];
+const CH={all:'All stations',rf:'Fermentation',ps:'Photosynthesis',bt:'PCR & gels',mi:'Mitosis',hg:'Genetics'};
+const KEY='bio111lab';
+let S={f:'all',view:'quiz',pos:0,order:null,ans:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffled=(a,seed)=>{const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const inF=x=>S.f==='all'||x.c===S.f;
+function deck(){const ids=Q.filter(inF).map(x=>x.id);if(S.order){const o=S.order.filter(i=>ids.includes(i));if(o.length===ids.length)return o}return ids}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* typed grading: lenient on case, articles, punctuation; blood types/percents normalized */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[−–—]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/[“”"'.!?]/g,'').replace(/\s+/g,' ').trim().replace(/^(the|a|an) (?=\w{3})/,'').replace(/^type /,'').replace(/ (blood|blood type)$/,'');
+const tight=s=>norm(s).replace(/\s|\(|\)|,|\//g,'').replace(/positive$/,'+').replace(/negative$/,'-').replace(/pos$/,'+').replace(/neg$/,'-');
+function num(s){s=s.trim().replace(/\s/g,'');let m;
+ if(m=s.match(/^(-?\d*\.?\d+)%$/))return +m[1]/100;
+ if(m=s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/))return m[1]/m[2];
+ if(m=s.match(/^(?:about|~|≈)?(-?\d*\.?\d+)(bp|basepairs)?$/i))return +m[1];
+ return NaN}
+function gradeT(x,raw){if(!raw.trim())return null;
+ for(const a of x.acc){
+  if(typeof a==='object'&&'n' in a){let v=num(raw.replace(/^(about|approximately|~|≈)\s*/i,''));if(!isNaN(v)&&a.n<1&&v>1&&raw.includes('%')===false&&v<=100&&a.tol<1&&a.n*100===Math.round(a.n*100))v=v/100;if(Math.abs(v-a.n)<=a.tol)return true;continue}
+  if(norm(raw)===norm(a)||tight(raw)===tight(a))return true}
+ return false}
+
+function side(){
+ const all=Q.filter(inF),done=all.filter(x=>S.ans[x.id]),right=done.filter(x=>S.ans[x.id].ok);
+ const pct=done.length?Math.round(100*right.length/done.length):0;
+ const meters=ORDER.slice(1).map(c=>{const g=Q.filter(x=>x.c===c),d=g.filter(x=>S.ans[x.id]),r=d.filter(x=>S.ans[x.id].ok).length;
+  return `<div class="meter"><div><b>${SEC[c]}</b><span>${r}/${g.length}</span></div><div class="track"><i class="g" style="width:${100*r/g.length}%"></i><i class="r" style="width:${100*(d.length-r)/g.length}%"></i></div></div>`}).join('');
+ $('side').innerHTML=`<h2>Score</h2><div class="small">${CH[S.f]}</div><div class="big">${done.length?pct+'%':'–'}</div><div class="small">${right.length} correct of ${done.length} answered · ${all.length} total</div>${meters}
+ <div class="row"><button class="btn" id="shuf">Shuffle</button><button class="btn" id="miss" ${done.length-right.length?'':'disabled'}>Retry missed</button><button class="btn" id="reset">Reset</button></div>
+ <p class="note">Typed answers ignore capitalization and small words; spelling still matters. Progress is saved in this browser.</p>`}
+function quiz(){
+ const d=deck();if(!d.length){$('stage').innerHTML='<div class="card">No questions here.</div>';return}
+ S.pos=Math.min(Math.max(S.pos,0),d.length-1);const x=Q[d[S.pos]],a=S.ans[x.id];let body='';
+ if(x.typed){body=`<input class="ti ${a?(a.ok?'ok':'no'):''}" id="ti" autocomplete="off" spellcheck="false" aria-label="Your answer" value="${esc(a?a.val:'')}" ${a?'disabled':''} placeholder="Type your answer">`+
+  (a?'':`<div class="warnm" id="warnm"></div><div class="row" style="margin-top:8px"><button class="btn pri" id="check">Check</button><span class="small">or press Enter</span></div>`)+
+  (a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'Correct!':'Not quite. Answer: '+esc(x.show)}</strong>${a.ok&&x.show?'Answer: '+esc(x.show)+'. ':''}${esc(x.e)}</div>`:'')}
+ else{const order=x.fixed?x.o.map((_,i)=>i):shuffled(x.o.map((_,i)=>i),x.id*97+13);
+  body=`<div class="opts">${order.map((oi,k)=>{let c='';if(a){if(oi===0)c='ok';else if(oi===a.pick)c='no'}
+   return `<button class="opt ${c}" data-o="${oi}" ${a?'disabled':''}><b>${'ABCD'[k]}</b><span>${esc(x.o[oi])}</span></button>`}).join('')}</div>`+
+   (a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'Correct!':'Not quite. Answer: '+esc(x.o[0])}</strong>${esc(x.e)}</div>`:'')}
+ $('stage').innerHTML=`<article class="card in"><div class="meta"><span class="st">Station ${S.pos+1}</span><span class="tag">${SEC[x.c]}</span><span class="n">${S.pos+1} / ${d.length}</span></div>
+ ${x.fig?`<div class="fig">${x.fig}</div>`:''}<p class="q">${esc(x.q)}</p>${body}
+ <div class="nav"><button class="btn" id="prev" ${S.pos?'':'disabled'}>← Previous</button><button class="btn pri" id="next" ${S.pos<d.length-1?'':'disabled'}>Next →</button></div></article>`;
+ if(x.typed&&!a&&!matchMedia('(pointer:coarse)').matches)$('ti').focus()}
+function review(){$('stage').innerHTML=`<div class="card">${Q.filter(inF).map(x=>`<div class="rev"><div class="meta"><span class="tag">${SEC[x.c]}</span></div>${x.fig?`<div class="fig">${x.fig}</div>`:''}<p class="q">${esc(x.q)}</p><p class="ans">${esc(x.typed?x.show:x.o[0])}</p><p>${esc(x.e)}</p></div>`).join('')}</div>`}
+function render(){$('chips').innerHTML=ORDER.map(k=>`<button class="chip" data-f="${k}" aria-pressed="${S.f===k}">${CH[k]}</button>`).join('');
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));(S.view==='quiz'?quiz:review)();side();save()}
+function check(){const x=Q[deck()[S.pos]];if(!x.typed||S.ans[x.id])return;const v=$('ti').value,g=gradeT(x,v);
+ if(g===null){$('warnm').textContent='Type an answer first.';$('ti').focus();return}
+ S.ans[x.id]={val:v,ok:g};render()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.f){S.f=t.dataset.f;S.pos=0;S.order=null;render();return}
+ if(t.dataset.v){S.view=t.dataset.v;render();return}
+ if(t.dataset.o!=null){const x=Q[deck()[S.pos]];if(S.ans[x.id])return;const oi=+t.dataset.o;S.ans[x.id]={pick:oi,ok:oi===0};render();return}
+ if(t.id==='check'){check();return}
+ if(t.id==='prev'||t.id==='next'){S.pos+=t.id==='next'?1:-1;render();window.scrollTo({top:$('stage').offsetTop-20});return}
+ if(t.id==='shuf'){S.order=shuffled(Q.filter(inF).map(x=>x.id),Date.now()%1e9);S.pos=0;S.view='quiz';render()}
+ if(t.id==='miss'){const m=Q.filter(inF).filter(x=>S.ans[x.id]&&!S.ans[x.id].ok).map(x=>x.id);m.forEach(i=>delete S.ans[i]);
+  S.order=[...m,...Q.filter(inF).map(x=>x.id).filter(i=>!m.includes(i))];S.pos=0;S.view='quiz';render()}
+ if(t.id==='reset'){S.ans={};S.pos=0;S.order=null;render()}});
+document.addEventListener('keydown',e=>{if(S.view!=='quiz')return;
+ if(e.target.id==='ti'){if(e.key==='Enter'){e.preventDefault();check()}return}
+ if(e.target.matches('input,textarea'))return;
+ const x=Q[deck()[S.pos]];if(!x.typed){const i='ABCD1234'.indexOf(e.key.toUpperCase());if(i>=0){const b=[...document.querySelectorAll('.opt')][i%4];if(b&&!b.disabled)b.click()}}
+ if(e.key==='ArrowRight'){const b=$('next');if(b&&!b.disabled)b.click()}
+ if(e.key==='ArrowLeft'){const b=$('prev');if(b&&!b.disabled)b.click()}});
+render();
+window.__labTest={Q,gradeT};
+}
+</script>
+</body>
+</html>
