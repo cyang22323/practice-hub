@@ -1,0 +1,95 @@
+/* Practice Hub styles: matches the look of the main ecyang site
+   (dark background, Arial, plain headings, flat dark buttons). */
+body {
+  margin: 25px;
+  background-color: rgb(31,31,31);
+  font-family: arial, sans-serif;
+  font-size: 14px;
+  color: rgb(240,240,240);
+}
+
+h1 {
+  font-size: 35px;
+  font-weight: normal;
+  margin-top: 5px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: normal;
+}
+
+a {
+  color: rgb(240,240,240);
+}
+
+/* Top row: page title and navigation buttons */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.top h1 {
+  margin: 0 20px;
+}
+
+/* Same flat button as the main site's .menu */
+.menu {
+  min-width: 10%;
+  height: 40px;
+  padding: 0 16px;
+  background-color: rgb(40,40,40);
+  color: rgb(240,240,240);
+  border: none;
+  font-family: arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.menu:hover {
+  background-color: rgb(55,55,55);
+}
+
+.solid_divider {
+  margin: 20px 0;
+  border-radius: 3px;
+  border: none;
+  border-top: 3px solid #bbb;
+}
+
+/* List of courses or exams */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0;
+  display: grid;
+  gap: 10px;
+  max-width: 600px;
+}
+
+.list a {
+  display: block;
+  padding: 16px 18px;
+  background-color: rgb(40,40,40);
+  text-decoration: none;
+}
+
+.list a:hover {
+  background-color: rgb(55,55,55);
+}
+
+.list .sub {
+  display: block;
+  margin-top: 4px;
+  color: rgb(170,170,170);
+}
+
+.crumbs {
+  color: rgb(170,170,170);
+}
