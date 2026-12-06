@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHM 151 Exam 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, focused study tool; every calculation answer shows its setup.
+   IDEA: a lab bench: copper-sulfate blue and a flame-orange accent.
+   PICTURE: the working quiz card itself, with a formula sheet beside it.
+   COLOUR and TYPE: copper-sulfate blue band, white bench, flame orange accent; Familjen Grotesk + Source Sans 3.
+   LAYOUT: header band with filters, quiz card left, score and formula sheet right; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1623);--ink:light-dark(#12202f,#e8f0f8);--mute:light-dark(#526375,#a3b4c6);
+--band:light-dark(#14457a,#0f2a47);--bandInk:#f1f7ff;
+--card:light-dark(#f7fafd,#11202f);--line:light-dark(#dbe5ef,#24384d);
+--pri:light-dark(#14457a,#6fb2f0);--acc:light-dark(#d9600f,#ff9d52);
+--ok:light-dark(#127a4a,#5ad69a);--okBg:light-dark(#e6f6ee,#123526);
+--no:light-dark(#b3261e,#ff8a80);--noBg:light-dark(#fdecea,#3d1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+header.band{background:var(--band);color:var(--bandInk);padding-bottom:clamp(56px,7vw,84px)}
+header h1{font-size:clamp(32px,5vw,46px)}
+header p{margin:.5em 0 0;max-width:62ch;opacity:.85}
+.crumbs{font-size:15px;margin-bottom:14px;opacity:.85}.crumbs a{color:var(--bandInk);display:inline-block;padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--bandInk);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bandInk);color:#14457a;border-color:var(--bandInk)}
+.chip:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:-56px auto 0;padding:0 max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 10px 30px -18px rgba(10,40,80,.45)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.tag{font-weight:700;color:var(--pri)}.calc{color:var(--acc);font-weight:700}
+.meta .n{margin-left:auto;font-variant-numeric:tabular-nums}
+.q{font-size:clamp(19px,2.2vw,22px);font-weight:600;margin:14px 0 18px;line-height:1.4}
+.eq{display:block;margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:600;overflow-x:auto;white-space:nowrap}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--noBg)}.opt.no b{background:var(--no);color:#fff}
+.exp{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--pri)}
+.exp strong{display:block;margin-bottom:2px}
+.exp.good strong{color:var(--ok)}.exp.bad strong{color:var(--no)}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+aside{display:grid;gap:20px}
+aside .card{padding:22px}
+aside h2{font-size:20px;margin-bottom:4px}
+.big{font:700 clamp(40px,5vw,52px)/1 "Familjen Grotesk",sans-serif;color:var(--pri);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+.meter{margin-top:14px}.meter div:first-child{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.meter span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:5px;display:flex}
+.track i{display:block;height:100%}
+.track .g{background:var(--ok)}.track .r{background:var(--no)}
+aside .row{margin-top:18px}aside .btn{flex:1 1 120px}
+details summary{cursor:pointer;font:700 20px "Familjen Grotesk",sans-serif;min-height:44px;display:flex;align-items:center}
+.fs{font-size:15px}.fs p{margin:.5em 0}.fs h3{font-size:15px;margin:14px 0 4px;color:var(--pri)}
+.fs ul{margin:4px 0;padding-left:18px}
+.views{display:flex;margin-bottom:18px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.views button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--pri);color:var(--bg)}
+.rev{border-top:1px solid var(--line);padding:18px 0}.rev:first-of-type{border-top:0;padding-top:0}
+.rev .q{font-size:18px;margin:6px 0 8px}
+.rev .ans{color:var(--ok);font-weight:700}
+.rev p{margin:.3em 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card.in{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <nav class="crumbs"><a href="../../">Practice Hub</a> / <a href="../">CHM 151</a> / Exam 3</nav>
+  <h1>CHM 151 · Exam 3 practice</h1>
+  <p>New practice problems built from your Exam 3 Review Guide and the Ch 6–9 practice sets: solutions, reactions and stoichiometry, acids and bases, gases, and thermochemistry. Every calculation answer shows the setup.</p>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <section>
+    <div class="views" id="views"><button data-v="quiz" aria-pressed="true">Quiz me</button><button data-v="review" aria-pressed="false">Review all answers</button></div>
+    <div id="stage"></div>
+  </section>
+  <aside>
+    <div class="card" id="side"></div>
+    <div class="card">
+      <details>
+        <summary>Formula sheet</summary>
+        <div class="fs">
+          <h3>Stoichiometry &amp; solutions</h3>
+          <p>Percent yield = (actual ÷ theoretical) × 100%</p>
+          <p>6.022 × 10²³ particles = 1 mol</p>
+          <p>M = mol solute ÷ L solution &nbsp;·&nbsp; M₁V₁ = M₂V₂</p>
+          <h3>Gases</h3>
+          <p>P₁V₁ = P₂V₂ &nbsp;·&nbsp; V₁/T₁ = V₂/T₂ &nbsp;·&nbsp; V₁/n₁ = V₂/n₂</p>
+          <p>P₁V₁/T₁ = P₂V₂/T₂ &nbsp;·&nbsp; PV = nRT</p>
+          <p>R = 0.0821 L·atm/(mol·K) &nbsp;·&nbsp; 1 atm = 760 torr = 760 mmHg = 101,325 Pa</p>
+          <p>K = °C + 273.15</p>
+          <h3>Thermochemistry</h3>
+          <p>q = m·s·ΔT &nbsp;·&nbsp; q(system) = −q(surroundings)</p>
+          <p>ΔH = q ÷ mol</p>
+          <p>ΔH°rxn = Σ n·ΔH°f(products) − Σ n·ΔH°f(reactants)</p>
+          <h3>Acids &amp; bases</h3>
+          <p>pH = −log[H₃O⁺] &nbsp;·&nbsp; pOH = −log[OH⁻] &nbsp;·&nbsp; pH + pOH = 14</p>
+          <p>K<sub>w</sub> = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴</p>
+          <h3>Solubility rules</h3>
+          <ul>
+            <li>Always soluble: Li⁺, Na⁺, K⁺, NH₄⁺, NO₃⁻, C₂H₃O₂⁻</li>
+            <li>Cl⁻, Br⁻, I⁻ soluble, except with Ag⁺, Hg₂²⁺, Pb²⁺</li>
+            <li>SO₄²⁻ soluble, except with Ca²⁺, Sr²⁺, Ba²⁺, Pb²⁺</li>
+            <li>OH⁻, S²⁻ insoluble, except with Li⁺, Na⁺, K⁺, NH₄⁺ (S²⁻ also soluble with Ca²⁺, Sr²⁺, Ba²⁺; OH⁻ slightly soluble with them)</li>
+            <li>CO₃²⁻, PO₄³⁻ insoluble, except with Li⁺, Na⁺, K⁺, NH₄⁺</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </aside>
+</main>
+<script>
+{
+/* M(chapter, isCalc, question, [correct, ...wrong], explanation, equation?) ; F(...) = short answer */
+const M=(c,k,q,o,e,eq)=>({c,k,q,o,e,eq}), F=(c,k,q,r,eq)=>({c,k,q,r,eq,fr:1});
+const Q=[
+// ---------- Ch 6 Solutions ----------
+M('6',0,"Which compound is a strong electrolyte?",["KNO₃","CH₃OH (methanol)","HF","C₆H₁₂O₆ (glucose)"],"Soluble ionic compounds (and strong acids/bases) dissociate completely. Methanol and glucose are nonelectrolytes; HF is a weak acid, so a weak electrolyte."),
+M('6',0,"Which substance is a nonelectrolyte?",["C₂H₅OH (ethanol)","NaCl","HCl","HC₂H₃O₂ (acetic acid)"],"Ethanol dissolves as whole molecules and makes no ions. NaCl and HCl are strong electrolytes; acetic acid is weak."),
+M('6',0,"Which substance is a weak electrolyte?",["NH₃","KBr","HNO₃","C₁₂H₂₂O₁₁ (sucrose)"],"NH₃ is a weak base that only partly forms NH₄⁺ and OH⁻. KBr and HNO₃ are strong; sucrose is a nonelectrolyte."),
+M('6',0,"A solution of MgCl₂ in water contains which particles?",["Mg²⁺ ions, Cl⁻ ions and H₂O molecules","MgCl₂ molecules and H₂O molecules","Mg atoms, Cl₂ molecules and H₂O","Mg²⁺ ions and Cl₂ molecules"],"MgCl₂ is ionic and soluble, so it dissociates: MgCl₂ → Mg²⁺ + 2 Cl⁻. Water is the solvent; MgCl₂ is the solute; the mixture is homogeneous."),
+M('6',1,"How many grams of a 4.0% (m/m) NaCl solution contain 18 g of NaCl?",["450 g","72 g","4.5 g","720 g"],"4.0% (m/m) means 4.0 g NaCl per 100 g solution. 18 g × (100 g solution ÷ 4.0 g NaCl) = 450 g."),
+M('6',1,"How many grams of glucose are in 250 mL of a 5.0% (m/v) glucose solution?",["12.5 g","50 g","1.25 g","125 g"],"5.0% (m/v) = 5.0 g per 100 mL. 250 mL × (5.0 g ÷ 100 mL) = 12.5 g (13 g to 2 sig figs)."),
+M('6',1,"What is the molarity of 0.65 mol KCl dissolved in 250 mL of solution?",["2.6 M","0.16 M","0.0026 M","160 M"],"Convert mL to L first: 250 mL = 0.250 L. M = 0.65 mol ÷ 0.250 L = 2.6 M."),
+M('6',1,"What is the molarity of 29.2 g NaCl (58.44 g/mol) in 500.0 mL of solution?",["0.999 M","0.0584 M","58.4 M","0.500 M"],"29.2 g ÷ 58.44 g/mol = 0.4997 mol. 0.4997 mol ÷ 0.5000 L = 0.999 M."),
+M('6',1,"How many grams of Na₂SO₄ (142.04 g/mol) are needed for 0.500 L of 0.250 M solution?",["17.8 g","35.5 g","71.0 g","0.125 g"],"mol = M × L = 0.250 × 0.500 = 0.125 mol. 0.125 mol × 142.04 g/mol = 17.8 g."),
+M('6',1,"25.0 mL of 6.00 M HCl is diluted to 0.500 M. What is the final volume?",["300. mL","2.08 mL","75.0 mL","12.0 mL"],"M₁V₁ = M₂V₂ → V₂ = (6.00 M × 25.0 mL) ÷ 0.500 M = 300. mL."),
+M('6',1,"How would you make 2.00 L of 1.50 M NaOH from a 12.0 M stock solution?",["Measure 250. mL of stock and dilute with water to a total of 2.00 L","Measure 16.0 L of stock","Add 2.00 L of water to 250. mL of stock","Measure 1.50 L of stock and add 0.50 L of water"],"V₁ = (1.50 M × 2.00 L) ÷ 12.0 M = 0.250 L. Dilute TO a total volume of 2.00 L (not add 2.00 L of water)."),
+F('6',1,"Describe how to prepare 1.00 L of 0.200 M NaOH starting from solid NaOH (40.00 g/mol), DI water and lab glassware.","<b>Calculation:</b> 0.200 mol/L × 1.00 L = 0.200 mol; 0.200 mol × 40.00 g/mol = 8.00 g NaOH. <b>Procedure:</b> weigh 8.00 g NaOH on a balance, transfer it to a 1.00 L volumetric flask, dissolve it in some DI water (less than 1 L), then fill with DI water up to the 1.00 L line and mix well."),
+// ---------- Ch 7 Reactions & stoichiometry ----------
+M('7',0,"Balance: __ C₃H₈ + __ O₂ → __ CO₂ + __ H₂O",["1, 5, 3, 4","1, 3, 3, 4","2, 7, 6, 8","1, 5, 3, 8"],"Balance C first (3 CO₂), then H (4 H₂O), then O: 3(2) + 4(1) = 10 O atoms → 5 O₂."),
+M('7',0,"Balance: __ Al + __ O₂ → __ Al₂O₃",["4, 3, 2","2, 3, 1","4, 6, 2","2, 1, 1"],"O must be a multiple of both 2 and 3 → 6 O atoms: 3 O₂ and 2 Al₂O₃, which needs 4 Al."),
+M('7',0,"When __ C₄H₁₀ + __ O₂ → __ CO₂ + __ H₂O is balanced with whole numbers, what is the coefficient of O₂?",["13","6.5","8","10"],"C: 4 CO₂; H: 5 H₂O; O needed = 8 + 5 = 13 atoms = 6.5 O₂. Double everything: 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O."),
+M('7',0,"Classify: Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)",["Single replacement","Double replacement","Decomposition","Synthesis"],"One element (Zn) replaces another (Cu) in a compound."),
+M('7',0,"Classify: CaCO₃(s) → CaO(s) + CO₂(g)",["Decomposition","Synthesis","Combustion","Single replacement"],"One reactant breaks into two or more products."),
+M('7',0,"Classify: Pb(NO₃)₂(aq) + 2 KI(aq) → PbI₂(s) + 2 KNO₃(aq)",["Double replacement","Single replacement","Combustion","Decomposition"],"The cations swap partners (AB + CD → AD + CB), forming a precipitate."),
+M('7',0,"Classify: CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(g)",["Combustion","Synthesis","Decomposition","Double replacement"],"A fuel reacts with O₂ to make CO₂ and H₂O."),
+M('7',0,"Classify: 2 Mg(s) + O₂(g) → 2 MgO(s)",["Synthesis (combination)","Decomposition","Combustion of a hydrocarbon","Single replacement"],"Two reactants combine into one product."),
+M('7',1,"N₂ + 3 H₂ → 2 NH₃. How many moles of NH₃ form from 4.5 mol H₂ (excess N₂)?",["3.0 mol","6.8 mol","1.5 mol","9.0 mol"],"4.5 mol H₂ × (2 mol NH₃ ÷ 3 mol H₂) = 3.0 mol NH₃."),
+M('7',1,"2 H₂ + O₂ → 2 H₂O. How many grams of water form from 8.00 g O₂ (excess H₂)?",["9.01 g","4.50 g","18.0 g","2.25 g"],"8.00 g ÷ 32.00 g/mol = 0.250 mol O₂ × (2 mol H₂O ÷ 1 mol O₂) = 0.500 mol × 18.02 g/mol = 9.01 g."),
+M('7',1,"CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂. How many grams of HCl react with 10.0 g CaCO₃ (100.09 g/mol)?",["7.29 g","3.64 g","14.6 g","10.0 g"],"10.0 g ÷ 100.09 = 0.0999 mol CaCO₃ × (2 mol HCl ÷ 1 mol CaCO₃) = 0.200 mol × 36.46 g/mol = 7.29 g."),
+M('7',1,"2 Na + Cl₂ → 2 NaCl. You start with 3.0 mol Na and 2.0 mol Cl₂. Which is the limiting reactant?",["Na","Cl₂","Neither; they are in exact ratio","NaCl"],"Divide moles by coefficients: Na 3.0 ÷ 2 = 1.5; Cl₂ 2.0 ÷ 1 = 2.0. The smaller ratio (Na) runs out first."),
+M('7',1,"4 Al + 3 O₂ → 2 Al₂O₃. 5.40 g Al reacts with 6.40 g O₂. What is the theoretical yield of Al₂O₃ (101.96 g/mol)?",["10.2 g","13.6 g","20.4 g","5.10 g"],"Al: 5.40 ÷ 26.98 = 0.200 mol (÷4 = 0.0500). O₂: 6.40 ÷ 32.00 = 0.200 mol (÷3 = 0.0667). Al is limiting. 0.200 mol Al × (2 ÷ 4) = 0.100 mol Al₂O₃ × 101.96 = 10.2 g."),
+M('7',1,"Same reaction (5.40 g Al + 6.40 g O₂). How much excess reactant is left over?",["1.60 g O₂","4.80 g O₂","1.60 g Al","0 g; nothing is left over"],"O₂ needed = 0.200 mol Al × (3 ÷ 4) = 0.150 mol × 32.00 = 4.80 g. Left over: 6.40 − 4.80 = 1.60 g O₂."),
+M('7',1,"The Al + O₂ reaction above (theoretical yield 10.2 g) actually produces 8.50 g Al₂O₃. What is the percent yield?",["83.3%","120%","16.7%","8.50%"],"Percent yield = actual ÷ theoretical × 100% = 8.50 ÷ 10.2 × 100% = 83.3%."),
+M('7',1,"CH₄ + 2 O₂ → CO₂ + 2 H₂O. How many molecules of CO₂ form from 0.250 mol CH₄?",["1.51 × 10²³","3.01 × 10²³","6.02 × 10²³","2.41 × 10²⁴"],"0.250 mol CH₄ × (1 mol CO₂ ÷ 1 mol CH₄) × 6.022 × 10²³ = 1.51 × 10²³ molecules."),
+M('7',0,"Which compound is insoluble in water?",["BaSO₄","KNO₃","Na₂CO₃","NH₄Cl"],"Sulfates are soluble except with Ca²⁺, Sr²⁺, Ba²⁺, Pb²⁺. Any compound with K⁺, Na⁺, NH₄⁺ or NO₃⁻ is soluble."),
+M('7',0,"Which compound is soluble in water?",["(NH₄)₃PO₄","CaCO₃","AgCl","Fe(OH)₃"],"Phosphates are insoluble except with Li⁺, Na⁺, K⁺, NH₄⁺, so ammonium phosphate dissolves. AgCl is a chloride exception; CaCO₃ and Fe(OH)₃ are insoluble."),
+M('7',0,"BaCl₂(aq) and Na₂SO₄(aq) are mixed. Which product is the precipitate?",["BaSO₄(s)","NaCl(s)","BaCl₂(s)","No precipitate forms"],"Swap partners: BaSO₄ + 2 NaCl. NaCl is soluble (Na⁺); BaSO₄ is a sulfate exception, so it is the solid."),
+M('7',0,"Which ions are present when K₂CO₃ dissolves in water?",["2 K⁺ and CO₃²⁻","K₂²⁺ and CO₃²⁻","2 K⁺, C⁴⁺ and 3 O²⁻","None; K₂CO₃ is insoluble"],"Carbonates are soluble with K⁺. Polyatomic ions like CO₃²⁻ stay together."),
+M('7',0,"What is the net ionic equation for Pb(NO₃)₂(aq) + 2 NaI(aq) → PbI₂(s) + 2 NaNO₃(aq)?",["Pb²⁺(aq) + 2 I⁻(aq) → PbI₂(s)","Na⁺(aq) + NO₃⁻(aq) → NaNO₃(aq)","Pb(NO₃)₂ + 2 NaI → PbI₂ + 2 NaNO₃","Pb²⁺ + 2 NO₃⁻ + 2 Na⁺ + 2 I⁻ → PbI₂(s) + 2 Na⁺ + 2 NO₃⁻"],"Write the complete ionic equation, then cancel the spectator ions (Na⁺, NO₃⁻). Only the ions that form the solid remain."),
+M('7',0,"In AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq), which are the spectator ions?",["Na⁺ and NO₃⁻","Ag⁺ and Cl⁻","Ag⁺ and NO₃⁻","There are none"],"Spectators appear unchanged on both sides of the complete ionic equation. Ag⁺ and Cl⁻ form the precipitate."),
+F('7',0,"Write the molecular, complete ionic and net ionic equations for BaCl₂(aq) + Na₂SO₄(aq).","<b>Molecular:</b> BaCl₂(aq) + Na₂SO₄(aq) → BaSO₄(s) + 2 NaCl(aq). <b>Complete ionic:</b> Ba²⁺(aq) + 2 Cl⁻(aq) + 2 Na⁺(aq) + SO₄²⁻(aq) → BaSO₄(s) + 2 Na⁺(aq) + 2 Cl⁻(aq). <b>Net ionic:</b> Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)."),
+// ---------- Acids & bases (Ch 7 review guide) ----------
+M('ab',0,"A Brønsted–Lowry acid is a:",["Proton (H⁺) donor","Proton (H⁺) acceptor","Hydroxide (OH⁻) donor","Electron-pair donor"],"Acids donate H⁺; bases accept H⁺."),
+M('ab',0,"In NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, what is the conjugate acid?",["NH₄⁺","OH⁻","H₂O","NH₃"],"NH₃ (base) accepts H⁺ from H₂O (acid). NH₃ becomes its conjugate acid NH₄⁺; H₂O becomes its conjugate base OH⁻."),
+M('ab',0,"In HF + H₂O ⇌ F⁻ + H₃O⁺, which pair is an acid and its conjugate base?",["HF and F⁻","HF and H₃O⁺","H₂O and F⁻","F⁻ and H₃O⁺"],"A conjugate pair differs by one H⁺. HF loses H⁺ to become F⁻."),
+M('ab',0,"What is the conjugate base of HSO₄⁻?",["SO₄²⁻","H₂SO₄","HSO₃⁻","OH⁻"],"Remove one H⁺ and lower the charge by 1: HSO₄⁻ → SO₄²⁻. (Adding H⁺ gives its conjugate acid, H₂SO₄.)"),
+M('ab',0,"Predict the products: H₂SO₄(aq) + 2 KOH(aq) →",["K₂SO₄(aq) + 2 H₂O(l)","K₂S(aq) + 2 H₂O₂","2 KSO₄ + H₂","KHSO₄ + KOH"],"Acid + base → salt + water. H⁺ + OH⁻ make H₂O; K⁺ and SO₄²⁻ make the salt K₂SO₄."),
+M('ab',0,"When __ HCl + __ Ba(OH)₂ → __ BaCl₂ + __ H₂O is balanced, what is the coefficient of H₂O?",["2","1","3","4"],"Ba(OH)₂ has 2 OH⁻, so it needs 2 HCl and makes 2 H₂O: 2 HCl + Ba(OH)₂ → BaCl₂ + 2 H₂O."),
+M('ab',0,"What forms when H₃PO₄ donates one proton to water?",["H₂PO₄⁻ + H₃O⁺","PO₄³⁻ + 3 H₃O⁺","H₄PO₄⁺ + OH⁻","HPO₄²⁻ + H₂O"],"One H⁺ moves to water: H₃PO₄ + H₂O → H₂PO₄⁻ + H₃O⁺."),
+M('ab',0,"Which is a strong acid?",["HNO₃","HF","HC₂H₃O₂","H₂CO₃"],"Common strong acids: HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄. HF, acetic and carbonic acid are weak (partly ionized)."),
+M('ab',1,"Solution X has pH 3 and solution Y has pH 5. Which is true?",["X is 100 times more acidic than Y","Y is 100 times more acidic than X","X is 2 times more acidic than Y","X is 20 times more acidic than Y"],"Each pH unit is a factor of 10 in [H₃O⁺]. A difference of 2 units = 10² = 100. Lower pH = more acidic."),
+M('ab',1,"Rank from least to most acidic: A has [H₃O⁺] = 1.0 × 10⁻³ M; B has pH 5.0; C has [H₃O⁺] = 5.0 × 10⁻⁵ M.",["B < C < A","A < C < B","C < B < A","B < A < C"],"Convert to pH: A = 3.00, B = 5.0, C = −log(5.0 × 10⁻⁵) = 4.30. Higher pH = less acidic: B (5.0) < C (4.30) < A (3.00)."),
+M('ab',0,"Which is the K<sub>a</sub> expression for HCN + H₂O ⇌ H₃O⁺ + CN⁻?",["[H₃O⁺][CN⁻] / [HCN]","[HCN] / [H₃O⁺][CN⁻]","[H₃O⁺][CN⁻] / [HCN][H₂O]","[H₃O⁺] + [CN⁻] − [HCN]"],"Products over reactants. Liquid water is left out of the expression."),
+M('ab',0,"Which is the K<sub>b</sub> expression for CH₃NH₂ + H₂O ⇌ CH₃NH₃⁺ + OH⁻?",["[CH₃NH₃⁺][OH⁻] / [CH₃NH₂]","[CH₃NH₂] / [CH₃NH₃⁺][OH⁻]","[CH₃NH₃⁺] / [OH⁻]","[OH⁻][CH₃NH₂] / [CH₃NH₃⁺]"],"Same pattern as K<sub>a</sub>: products over reactants, water omitted."),
+M('ab',1,"What is the pH of a solution with [H₃O⁺] = 3.5 × 10⁻⁴ M? Is it acidic or basic?",["3.46, acidic","10.54, basic","3.46, basic","−3.46, acidic"],"pH = −log(3.5 × 10⁻⁴) = 3.46. pH below 7 is acidic. (pOH would be 14 − 3.46 = 10.54.)"),
+M('ab',1,"A solution has pOH = 3.80. What is its [H₃O⁺]?",["6.3 × 10⁻¹¹ M","1.6 × 10⁻⁴ M","10.20 M","3.8 × 10⁻¹⁴ M"],"pH = 14 − 3.80 = 10.20. [H₃O⁺] = 10⁻¹⁰·²⁰ = 6.3 × 10⁻¹¹ M (basic)."),
+M('ab',1,"A solution has [OH⁻] = 2.5 × 10⁻³ M. What is its pH?",["11.40","2.60","11.40 × 10⁻³","1.4"],"pOH = −log(2.5 × 10⁻³) = 2.60. pH = 14 − 2.60 = 11.40."),
+M('ab',1,"What is the pH of 0.020 M HCl (a strong acid)?",["1.70","0.020","12.30","2.00"],"Strong acid → [H₃O⁺] = 0.020 M. pH = −log(0.020) = 1.70."),
+M('ab',1,"0.500 g NaOH (40.00 g/mol) is dissolved to make 250.0 mL of solution. What is the pH?",["12.70","1.30","13.30","11.70"],"0.500 ÷ 40.00 = 0.0125 mol ÷ 0.2500 L = 0.0500 M OH⁻. pOH = −log(0.0500) = 1.30. pH = 14 − 1.30 = 12.70."),
+M('ab',1,"What is [H₃O⁺] when [OH⁻] = 1.0 × 10⁻⁵ M?",["1.0 × 10⁻⁹ M","1.0 × 10⁻⁵ M","1.0 × 10⁻¹⁹ M","9.0 M"],"K<sub>w</sub> = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ → [H₃O⁺] = 1.0 × 10⁻¹⁴ ÷ 1.0 × 10⁻⁵ = 1.0 × 10⁻⁹ M."),
+M('ab',1,"2 NaOH + H₂SO₄ → Na₂SO₄ + 2 H₂O. What volume of 0.150 M NaOH neutralizes 25.0 mL of 0.120 M H₂SO₄?",["40.0 mL","20.0 mL","31.3 mL","10.0 mL"],"mol H₂SO₄ = 0.120 M × 0.0250 L = 0.00300 mol. × (2 mol NaOH ÷ 1 mol H₂SO₄) = 0.00600 mol. V = 0.00600 ÷ 0.150 M = 0.0400 L = 40.0 mL. (20.0 mL forgets the 2:1 ratio.)"),
+M('ab',1,"How many grams of KOH (56.11 g/mol) neutralize 30.0 mL of 0.200 M HCl? (HCl + KOH → KCl + H₂O)",["0.337 g","0.168 g","0.674 g","6.00 g"],"mol HCl = 0.200 × 0.0300 = 0.00600 mol = mol KOH (1:1). 0.00600 × 56.11 = 0.337 g."),
+// ---------- Ch 8 Gases ----------
+M('8',0,"Which is NOT a statement of kinetic molecular theory?",["Gas particles strongly attract each other","Gas particles are in constant, random motion","The space between particles is large compared to the particles","Particles move faster as temperature increases"],"KMT assumes no attractions or repulsions between particles; collisions are like billiard balls."),
+M('8',0,"According to kinetic molecular theory, raising the temperature of a gas:",["Increases the average speed of its particles","Makes the particles larger","Increases the attractions between particles","Decreases the number of collisions"],"Temperature measures average kinetic energy, so hotter particles move faster and hit the walls harder and more often."),
+M('8',0,"At constant temperature and moles, the pressure on a gas is doubled. The volume:",["Is cut in half","Doubles","Stays the same","Quadruples"],"Boyle's law: P and V are inversely related (P₁V₁ = P₂V₂)."),
+M('8',0,"At constant pressure and moles, the Kelvin temperature of a gas doubles. The volume:",["Doubles","Is cut in half","Stays the same","Increases by 273 mL"],"Charles's law: V and T (in kelvin) are directly related."),
+M('8',0,"At constant T and P, more gas is pumped into a balloon. The volume:",["Increases in proportion to the moles","Decreases","Stays the same","Depends only on the type of gas"],"Avogadro's law: V and n are directly related (V₁/n₁ = V₂/n₂)."),
+M('8',0,"Why must temperatures be in kelvin in gas law calculations?",["Gas volume is proportional to absolute temperature, which starts at absolute zero","Kelvin values are always larger","Celsius cannot be used with liters","R is defined in °C"],"Using °C can give zero or negative temperatures and wrong ratios. K = °C + 273.15."),
+M('8',1,"Convert 645 mmHg to atm.",["0.849 atm","1.18 atm","645 atm","4.90 × 10⁵ atm"],"645 mmHg × (1 atm ÷ 760 mmHg) = 0.849 atm."),
+M('8',1,"Convert 1.35 atm to torr.",["1.03 × 10³ torr","563 torr","1.78 × 10⁻³ torr","1.35 torr"],"1.35 atm × 760 torr/atm = 1026 torr = 1.03 × 10³ torr."),
+M('8',1,"Convert 0.750 atm to pascals.",["7.60 × 10⁴ Pa","1.35 × 10⁵ Pa","570 Pa","7.40 × 10⁻⁶ Pa"],"0.750 atm × 101,325 Pa/atm = 7.60 × 10⁴ Pa."),
+M('8',1,"A gas occupies 4.0 L at 1.2 atm. At constant temperature it is compressed to 2.5 atm. What is the new volume?",["1.9 L","8.3 L","0.75 L","3.0 L"],"P₁V₁ = P₂V₂ → V₂ = (1.2 atm × 4.0 L) ÷ 2.5 atm = 1.9 L. Pressure up → volume down."),
+M('8',1,"A 2.50 L balloon at 25 °C is heated to 100. °C at constant pressure. What is its new volume?",["3.13 L","10.0 L","2.00 L","0.625 L"],"Use kelvin: 298.15 K and 373.15 K. V₂ = 2.50 L × 373.15 ÷ 298.15 = 3.13 L. (10.0 L comes from using °C.)"),
+M('8',1,"A gas has V = 5.00 L at 1.00 atm and 27 °C. What is its volume at 2.00 atm and 127 °C?",["3.33 L","1.88 L","11.8 L","2.50 L"],"P₁V₁/T₁ = P₂V₂/T₂ with 300.15 K and 400.15 K: V₂ = 5.00 × (1.00 ÷ 2.00) × (400.15 ÷ 300.15) = 3.33 L."),
+M('8',1,"A 3.0 L cylinder holds 0.20 mol of gas. 0.10 mol more is added at constant T and P. What is the new volume?",["4.5 L","1.5 L","2.0 L","6.0 L"],"V₁/n₁ = V₂/n₂ → V₂ = 3.0 L × (0.30 mol ÷ 0.20 mol) = 4.5 L. Remember n₂ is the total, 0.20 + 0.10."),
+M('8',1,"What is the pressure of 0.75 mol of gas in a 12.0 L tank at 298 K?",["1.5 atm","0.65 atm","18 atm","0.0019 atm"],"P = nRT ÷ V = (0.75 × 0.0821 × 298) ÷ 12.0 = 1.5 atm."),
+M('8',1,"What volume does 0.250 mol of gas occupy at 745 mmHg and 35 °C?",["6.45 L","0.0042 L","5.66 L","4.90 × 10³ L"],"P = 745 ÷ 760 = 0.980 atm; T = 308.15 K. V = nRT ÷ P = (0.250 × 0.0821 × 308.15) ÷ 0.980 = 6.45 L."),
+M('8',1,"What volume does 8.00 g of O₂ occupy at 1.00 atm and 273 K?",["5.60 L","179 L","22.4 L","2.80 L"],"n = 8.00 g ÷ 32.00 g/mol = 0.250 mol. V = 0.250 × 0.0821 × 273 ÷ 1.00 = 5.60 L."),
+M('8',1,"At what temperature (K) will 14.0 g of N₂ occupy 10.0 L at 1.50 atm?",["366 K","183 K","93 K","3.66 K"],"n = 14.0 ÷ 28.02 = 0.500 mol. T = PV ÷ nR = (1.50 × 10.0) ÷ (0.500 × 0.0821) = 366 K."),
+// ---------- Ch 9 Thermochemistry ----------
+M('9',0,"An exothermic process:",["Releases heat to the surroundings, so q for the system is negative","Absorbs heat, so q is negative","Absorbs heat, so q is positive","Has no heat transfer"],"Exo = heat goes out. The surroundings warm up; q(system) < 0 and ΔH < 0."),
+M('9',0,"Ice melting on a countertop is:",["Endothermic: the ice absorbs heat","Exothermic: the ice releases heat","Neither endothermic nor exothermic","Exothermic because the water gets colder"],"Melting needs energy, which the ice takes in from the surroundings, so q > 0."),
+M('9',1,"150. J of heat raises the temperature of 20.0 g of a metal by 15.0 °C. What is its specific heat?",["0.500 J/g·°C","2.00 J/g·°C","45,000 J/g·°C","7.50 J/g·°C"],"s = q ÷ (m × ΔT) = 150. J ÷ (20.0 g × 15.0 °C) = 0.500 J/g·°C."),
+M('9',1,"How much heat is needed to warm 50.0 g of water (4.184 J/g·°C) from 20.0 °C to 45.0 °C?",["5.23 × 10³ J","9.41 × 10³ J","299 J","4.18 × 10³ J"],"q = m·s·ΔT = 50.0 × 4.184 × 25.0 = 5230 J = 5.23 kJ."),
+M('9',1,"30.0 g of aluminum (s = 0.900 J/g·°C) is heated from 300. K to 350. K. What is q, and is it endo- or exothermic?",["1.35 × 10³ J, endothermic","1.35 × 10³ J, exothermic","9.45 × 10³ J, endothermic","−1.35 × 10³ J, endothermic"],"A change of 50 K equals a change of 50 °C. q = 30.0 × 0.900 × 50.0 = 1350 J. Heat is absorbed (q > 0): endothermic."),
+M('9',0,"Equal masses of two metals absorb the same amount of heat. Which gets hotter?",["The metal with the lower specific heat","The metal with the higher specific heat","Both rise the same amount","The denser metal, always"],"ΔT = q ÷ (m·s). A smaller s means a bigger temperature change."),
+M('9',1,"A 40.0 g metal at 95.0 °C is dropped into 100.0 g of water at 22.0 °C. Final temperature: 25.0 °C. What is the metal's specific heat? (water: 4.184 J/g·°C)",["0.448 J/g·°C","2.23 J/g·°C","0.105 J/g·°C","4.18 J/g·°C"],"q(water) = 100.0 × 4.184 × 3.0 = 1255 J. −q(metal) = q(water), so s = 1255 ÷ (40.0 × 70.0) = 0.448 J/g·°C."),
+M('9',0,"In the calorimetry problem above, which substance released heat?",["The metal (its temperature dropped)","The water (its temperature rose)","Both released heat","Neither; heat was created"],"Heat flows hot → cold. The metal's q is negative (exothermic); the water's q is positive (endothermic)."),
+M('9',1,"A gas absorbs 250 J of heat and does 400 J of work on the surroundings. What is ΔE of the gas?",["−150 J","+650 J","+150 J","−650 J"],"ΔE = q + w = (+250 J) + (−400 J) = −150 J. Work done BY the system is negative."),
+M('9',1,"A reaction of 0.500 mol of reactant releases 25.0 kJ of heat. What is ΔH in kJ/mol?",["−50.0 kJ/mol","+50.0 kJ/mol","−12.5 kJ/mol","+12.5 kJ/mol"],"ΔH = q ÷ mol = −25.0 kJ ÷ 0.500 mol = −50.0 kJ/mol. Negative because heat is released."),
+M('9',1,"CH₄ + 2 O₂ → CO₂ + 2 H₂O has ΔH = −890 kJ/mol CH₄. How much heat is released when 32.0 g of CH₄ (16.04 g/mol) burns?",["1.78 × 10³ kJ","890 kJ","445 kJ","2.85 × 10⁴ kJ"],"32.0 ÷ 16.04 = 1.995 mol × 890 kJ/mol = 1.78 × 10³ kJ released."),
+M('9',1,"A metal sample releases 34,800 J when it reacts. If ΔH is 1.74 kJ/mol, about how many atoms reacted?",["1.20 × 10²⁵ atoms","20.0 atoms","3.62 × 10²¹ atoms","6.06 × 10²⁸ atoms"],"34,800 J = 34.8 kJ. mol = 34.8 ÷ 1.74 = 20.0 mol × 6.022 × 10²³ = 1.20 × 10²⁵ atoms."),
+M('9',1,"Use ΔH°f values: CH₄(g) −74.8, CO₂(g) −393.5, H₂O(l) −285.8 kJ/mol. Find ΔH°rxn for CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l).",["−890.3 kJ","−604.5 kJ","−1040 kJ","+890.3 kJ"],"Products: −393.5 + 2(−285.8) = −965.1. Reactants: −74.8 + 2(0) = −74.8. ΔH = −965.1 − (−74.8) = −890.3 kJ."),
+M('9',1,"Use ΔH°f values: CO(g) −110.5, CO₂(g) −393.5 kJ/mol. Find ΔH°rxn for 2 CO(g) + O₂(g) → 2 CO₂(g).",["−566.0 kJ","−283.0 kJ","−1008 kJ","+566.0 kJ"],"Products: 2(−393.5) = −787.0. Reactants: 2(−110.5) + 0 = −221.0. ΔH = −787.0 − (−221.0) = −566.0 kJ. Don't forget the coefficients."),
+M('9',0,"What is the standard enthalpy of formation of O₂(g)?",["0 kJ/mol","−393.5 kJ/mol","+32.00 kJ/mol","−285.8 kJ/mol"],"Elements in their standard state (O₂(g), Fe(s), Al(s), etc.) have ΔH°f = 0."),
+F('9',0,"Explain the difference between endothermic and exothermic processes, including the sign of q and what happens to the surroundings.","<b>Endothermic:</b> the system absorbs heat from the surroundings, q > 0 (ΔH > 0), and the surroundings feel colder (e.g., ice melting, a cold pack). <b>Exothermic:</b> the system releases heat to the surroundings, q < 0 (ΔH < 0), and the surroundings warm up (e.g., combustion). q(system) = −q(surroundings).")
+];
+
+/* ---------- state ---------- */
+Q.forEach((x,i)=>x.id=i);
+const TOPIC={'6':'Ch 6 · Solutions','7':'Ch 7 · Reactions & stoichiometry','ab':'Ch 7 · Acids & bases','8':'Ch 8 · Gases','9':'Ch 9 · Thermochemistry'};
+const CH={all:'All topics','6':'Ch 6 · Solutions','7':'Ch 7 · Reactions','ab':'Acids & bases','8':'Ch 8 · Gases','9':'Ch 9 · Thermo',calc:'Calculations only'};
+const KEY='chm151e3';
+let S={f:'all',view:'quiz',pos:0,order:null,ans:{},reveal:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffled=(a,seed)=>{const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const inFilter=x=>S.f==='all'||(S.f==='calc'?x.k:x.c===S.f);
+function deck(){const ids=Q.filter(inFilter).map(x=>x.id);if(S.order){const o=S.order.filter(i=>ids.includes(i));if(o.length===ids.length)return o}return ids}
+const $=id=>document.getElementById(id);
+
+const ORDER=['all','6','7','ab','8','9','calc'];
+function chips(){$('chips').innerHTML=ORDER.map(k=>`<button class="chip" data-f="${k}" aria-pressed="${S.f===k}">${CH[k]}</button>`).join('')}
+function side(){
+ const all=Q.filter(inFilter),done=all.filter(x=>S.ans[x.id]),right=done.filter(x=>S.ans[x.id].ok);
+ const pct=done.length?Math.round(100*right.length/done.length):0;
+ const meters=['6','7','ab','8','9'].map(c=>{const g=Q.filter(x=>x.c===c),d=g.filter(x=>S.ans[x.id]),r=d.filter(x=>S.ans[x.id].ok).length;
+  return `<div class="meter"><div><b>${TOPIC[c]}</b><span>${r}/${g.length}</span></div><div class="track"><i class="g" style="width:${100*r/g.length}%"></i><i class="r" style="width:${100*(d.length-r)/g.length}%"></i></div></div>`}).join('');
+ $('side').innerHTML=`<h2>Your score</h2><div class="small">${CH[S.f]}</div><div class="big">${done.length?pct+'%':'–'}</div><div class="small">${right.length} correct of ${done.length} answered · ${all.length} total</div>${meters}
+ <div class="row"><button class="btn" id="shuf">Shuffle</button><button class="btn" id="miss" ${done.length-right.length?'':'disabled'}>Retry missed</button><button class="btn" id="reset">Reset</button></div>
+ <p class="note">Green = correct, red = missed. Progress is saved in this browser.</p>`;
+}
+function quiz(){
+ const d=deck();if(!d.length){$('stage').innerHTML='<div class="card">No questions here.</div>';return}
+ S.pos=Math.min(Math.max(S.pos,0),d.length-1);const x=Q[d[S.pos]],a=S.ans[x.id];
+ let body='';
+ if(x.fr){
+  body=a||S.reveal===x.id?`<div class="exp"><strong>Model answer</strong>${x.r}</div>`+(a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'Marked as got it':'Marked as missed'}</strong>Compare your work to the answer above.</div>`:`<div class="row" style="margin-top:14px"><button class="btn pri" data-self="1">I got it</button><button class="btn" data-self="0">I missed it</button></div>`)
+   :`<p class="small">Work it out on paper first, then check.</p><button class="btn pri" id="reveal">Show answer</button>`;
+ }else{
+  const order=shuffled(x.o.map((_,i)=>i),x.id*97+13);
+  body=`<div class="opts">${order.map((oi,k)=>{let c='';if(a){if(oi===0)c='ok';else if(oi===a.pick)c='no'}
+   return `<button class="opt ${c}" data-o="${oi}" ${a?'disabled':''}><b>${'ABCD'[k]}</b><span>${x.o[oi]}</span></button>`}).join('')}</div>`+
+   (a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'Correct':'Not quite. Answer: '+x.o[0]}</strong>${x.e}</div>`:'');
+ }
+ $('stage').innerHTML=`<article class="card in"><div class="meta"><span class="tag">${TOPIC[x.c]}</span>${x.k?'<span class="calc">Calculation</span>':''}${x.fr?'<span>Short answer</span>':''}<span class="n">${S.pos+1} / ${d.length}</span></div>
+ <h2 class="q">${x.q}</h2>${body}
+ <div class="nav"><button class="btn" id="prev" ${S.pos?'':'disabled'}>← Previous</button><button class="btn pri" id="next" ${S.pos<d.length-1?'':'disabled'}>Next →</button></div></article>`;
+}
+function review(){
+ const d=Q.filter(inFilter);
+ $('stage').innerHTML=`<div class="card">${d.map(x=>`<div class="rev"><div class="meta"><span class="tag">${TOPIC[x.c]}</span>${x.k?'<span class="calc">Calculation</span>':''}</div><h3 class="q">${x.q}</h3>${x.fr?`<p>${x.r}</p>`:`<p class="ans">${x.o[0]}</p><p>${x.e}</p>`}</div>`).join('')}</div>`;
+}
+function render(){chips();document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));(S.view==='quiz'?quiz:review)();side();save()}
+function answer(oi){const x=Q[deck()[S.pos]];if(S.ans[x.id])return;S.ans[x.id]={pick:oi,ok:oi===0};render()}
+const top=()=>window.scrollTo({top:$('stage').offsetTop-20});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.f){S.f=t.dataset.f;S.pos=0;S.order=null;render();return}
+ if(t.dataset.v){S.view=t.dataset.v;render();return}
+ if(t.dataset.o!=null){answer(+t.dataset.o);return}
+ if(t.dataset.self!=null){const x=Q[deck()[S.pos]];S.ans[x.id]={ok:t.dataset.self==='1'};render();return}
+ if(t.id==='reveal'){S.reveal=Q[deck()[S.pos]].id;render();return}
+ if(t.id==='prev'){S.pos--;render();top()}
+ if(t.id==='next'){S.pos++;render();top()}
+ if(t.id==='shuf'){S.order=shuffled(Q.filter(inFilter).map(x=>x.id),Date.now()%1e9);S.pos=0;S.view='quiz';render()}
+ if(t.id==='miss'){const m=Q.filter(inFilter).filter(x=>S.ans[x.id]&&!S.ans[x.id].ok).map(x=>x.id);m.forEach(i=>delete S.ans[i]);
+  const rest=Q.filter(inFilter).map(x=>x.id).filter(i=>!m.includes(i));S.order=[...m,...rest];S.pos=0;S.view='quiz';render()}
+ if(t.id==='reset'){S.ans={};S.pos=0;S.order=null;S.reveal=null;render()}
+});
+document.addEventListener('keydown',e=>{
+ if(S.view!=='quiz'||e.target.matches('input,textarea'))return;
+ const i='ABCD1234'.indexOf(e.key.toUpperCase());
+ if(i>=0){const b=[...document.querySelectorAll('.opt')][i%4];if(b&&!b.disabled)b.click()}
+ if(e.key==='ArrowRight'){const b=$('next');if(b&&!b.disabled)b.click()}
+ if(e.key==='ArrowLeft'){const b=$('prev');if(b&&!b.disabled)b.click()}
+});
+render();
+}
+</script>
+</body>
+</html>
