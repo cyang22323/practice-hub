@@ -13,6 +13,9 @@ bio111/
 chm151/
   index.html            CHM 151: list of exam quizzes
   exam-3/index.html     Exam 3 practice quiz (Ch 6–9)
+spa111/
+  index.html            SPA 111: list of exam quizzes
+  final/index.html      Final written exam practice (Lecciones 1–5)
 ```
 
 ## Adding a new exam
