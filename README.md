@@ -20,4 +20,4 @@ bio111/
 ## Adding a new course
 
 1. Copy the `bio111/` folder to a new folder, e.g. `chm151/`, and change its title and exam list.
-2. Add a line for it to the list in the top-level `index.html`.
+2. Add a line for it in the top-level `index.html`, under its subject heading (e.g. Biology). For a new subject, copy the commented-out Chemistry block there.
