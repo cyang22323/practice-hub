@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 271 Exam 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+/* VOICE: steady, exam-prep calculus tutor; answers are typed and checked like a homework system.
+   IDEA: graph paper. PICTURE: a working problem card with live-rendered math input and a symbol keypad.
+   COLOUR and TYPE: indigo band with a faint grid, white page, amber accent; Familjen Grotesk + Source Sans 3, KaTeX for math.
+   LAYOUT: header band with chapter filters, problem card left, score right; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e1f);--ink:light-dark(#171936,#e8e9f8);--mute:light-dark(#585b80,#a3a6c9);
+--band:light-dark(#26285f,#16173a);--bandInk:#f1f1ff;
+--card:light-dark(#f7f7fd,#15172d);--line:light-dark(#dcdcf0,#2b2e55);
+--pri:light-dark(#3a3d9c,#9ea2ff);--acc:light-dark(#a86200,#f2b04a);
+--ok:light-dark(#127a4a,#5ad69a);--okBg:light-dark(#e6f6ee,#12301f);
+--no:light-dark(#b3261e,#ff8a80);--noBg:light-dark(#fdecea,#3a1a1f);
+--warn:light-dark(#8a5a00,#f7c76a);--warnBg:light-dark(#fff5e0,#33280f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+header{background:var(--band);color:var(--bandInk);padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(56px,7vw,84px);
+ background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
+header h1{font-size:clamp(32px,5vw,46px)}
+header p{margin:.5em 0 0;max-width:66ch;opacity:.88}
+.crumbs{font-size:15px;margin-bottom:14px;opacity:.85}.crumbs a{color:var(--bandInk);display:inline-block;padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--bandInk);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bandInk);color:#26285f;border-color:var(--bandInk)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:-56px auto 0;padding:0 max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 10px 30px -18px rgba(20,20,80,.45)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.tag{font-weight:700;color:var(--pri)}.meta .n{margin-left:auto;font-variant-numeric:tabular-nums}
+.q{font-size:clamp(18px,2.1vw,21px);font-weight:600;margin:14px 0 18px;overflow-x:auto;overflow-y:hidden}
+.q .katex-display{margin:.6em 0}
+.parts{display:grid;gap:14px}
+.part label{display:block;font-weight:600;margin-bottom:6px}
+.inrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mi{font:500 17px "JetBrains Mono",ui-monospace,monospace;flex:1 1 260px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mi:focus{border-color:var(--pri)}
+.mi.ok{border-color:var(--ok);background:var(--okBg)}.mi.no{border-color:var(--no);background:var(--noBg)}
+.pv{min-height:44px;margin-top:6px;padding:6px 12px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font-size:19px;overflow-x:auto;display:flex;align-items:center;gap:10px}
+.pv small{font:600 12px "Source Sans 3",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;flex:none}
+.pv .err{font-size:15px;color:var(--warn)}
+.res{margin-top:6px;font-size:16px}.res.good{color:var(--ok)}.res.bad{color:var(--no)}.res.warn{color:var(--warn)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--noBg)}.opt.no b{background:var(--no);color:#fff}
+.exp{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--pri);overflow-x:auto}
+.exp strong{display:block;margin-bottom:4px}.exp.good strong{color:var(--ok)}.exp.bad strong{color:var(--no)}
+.exp p{margin:.35em 0}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--bg)}.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+.small{font-size:14px;color:var(--mute)}
+.pad{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.pad summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:700;list-style:none}
+.pad summary::before{content:"▸";margin-right:8px;transition:transform .15s}.pad[open] summary::before{transform:rotate(90deg)}
+.pad summary::-webkit-details-marker{display:none}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;padding:4px 14px 10px}
+.key{font:600 17px "Source Sans 3",sans-serif;min-height:44px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0 4px}
+.key:hover{border-color:var(--pri)}.key.w{font-size:15px}
+.tip{font-size:14px;color:var(--mute);padding:0 14px 12px;margin:0}
+.tip code{font:500 13px "JetBrains Mono",monospace;background:var(--card);padding:1px 5px;border-radius:5px}
+aside .card{padding:22px}aside h2{font-size:20px;margin-bottom:4px}
+.big{font:700 clamp(40px,5vw,52px)/1 "Familjen Grotesk",sans-serif;color:var(--pri);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.meter{margin-top:14px}.meter div:first-child{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.meter span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:5px;display:flex}
+.track i{display:block;height:100%}.track .g{background:var(--ok)}.track .r{background:var(--no)}
+aside .row{margin-top:18px}aside .btn{flex:1 1 120px}
+.views{display:flex;margin-bottom:18px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.views button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--pri);color:var(--bg)}
+.rev{border-top:1px solid var(--line);padding:18px 0}.rev:first-child{border-top:0;padding-top:0}
+.rev .q{font-size:18px;margin:6px 0 8px}.ans{color:var(--ok);font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card.in{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="crumbs"><a href="../../">Practice Hub</a> / <a href="../">MAT 271</a> / Exam 4</nav>
+  <h1>MAT 271 · Exam 4 practice</h1>
+  <p>Chapters 4–6 of Calculus: Early Transcendentals: applications of derivatives, integrals and the Fundamental Theorem, and applications of integration. Modeled on your Unit 4 Extra Practice. Type answers in exact form; the preview shows how your answer is read.</p>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <section>
+    <div class="views" id="views"><button data-v="quiz" aria-pressed="true">Quiz me</button><button data-v="review" aria-pressed="false">Review all answers</button></div>
+    <div id="stage"></div>
+  </section>
+  <aside><div class="card" id="side"></div></aside>
+</main>
+<script>
+{
+/* =====================================================================
+   Math input: parser, evaluator, LaTeX preview
+   ===================================================================== */
+const FN=['arcsin','arccos','arctan','arcsec','arccsc','arccot','asin','acos','atan','sinh','cosh','tanh','sqrt','cbrt','sin','cos','tan','sec','csc','cot','abs','exp','log','ln'];
+const ALIAS={asin:'arcsin',acos:'arccos',atan:'arctan'};
+const INV={sin:'arcsin',cos:'arccos',tan:'arctan',sec:'arcsec',csc:'arccsc',cot:'arccot'};
+function lex(src){
+ const s=src.replace(/[−–—]/g,'-').replace(/[·×⋅∙]/g,'*').replace(/÷/g,'/').replace(/⁻¹/g,'^(-1)').replace(/²/g,'^2').replace(/³/g,'^3')
+  .replace(/π/g,'pi').replace(/θ/g,'theta').replace(/∞/g,'inf').replace(/√/g,'sqrt').replace(/∛/g,'cbrt').replace(/[\[{]/g,'(').replace(/[\]}]/g,')');
+ const t=[];let i=0;
+ while(i<s.length){const c=s[i];
+  if(/\s/.test(c)){i++;continue}
+  if(/[0-9.]/.test(c)){const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(!m)throw Error('Stray “.”');t.push({t:'n',v:parseFloat(m[0]),s:m[0]});i+=m[0].length;continue}
+  if(/[a-zA-Z]/.test(c)){let w=s.slice(i).match(/^[a-zA-Z]+/)[0];i+=w.length;
+   while(w){const low=w.toLowerCase();const f=FN.find(x=>low.startsWith(x));
+    if(f){t.push({t:'f',v:ALIAS[f]||f});w=w.slice(f.length);continue}
+    if(low.startsWith('pi')){t.push({t:'c',v:'pi'});w=w.slice(2);continue}
+    if(low.startsWith('inf')){t.push({t:'c',v:'inf'});w=w.slice(3);continue}
+    if(low.startsWith('theta')){t.push({t:'v',v:'θ'});w=w.slice(5);continue}
+    if(w[0]==='e')t.push({t:'c',v:'e'});else t.push({t:'v',v:w[0]});w=w.slice(1)}
+   continue}
+  if('+-*/^(),|'.includes(c)){t.push({t:c});i++;continue}
+  throw Error('I don’t know the symbol “'+c+'”')}
+ return t}
+function parse(src){
+ const T=lex(src);let p=0,absD=0;
+ const pk=()=>T[p],nx=()=>T[p++];
+ const want=k=>{if(!pk()||pk().t!==k)throw Error(k===')'?'Missing “)”':k==='|'?'Missing closing “|”':'Expected '+k);p++};
+ const starts=tk=>tk&&(tk.t==='n'||tk.t==='v'||tk.t==='c'||tk.t==='f'||tk.t==='('||(tk.t==='|'&&absD===0));
+ function expr(){let a=term();while(pk()&&(pk().t==='+'||pk().t==='-')){const o=nx().t;a={k:o==='+'?'add':'sub',a,b:term()}}return a}
+ function term(){let a=unary();for(;;){const tk=pk();
+   if(tk&&(tk.t==='*'||tk.t==='/')){p++;a={k:tk.t==='*'?'mul':'div',a,b:unary()}}
+   else if(starts(tk)){a={k:'mul',a,b:power(),imp:1}}else break}
+  return a}
+ function unary(){const tk=pk();if(tk&&tk.t==='-'){p++;return{k:'neg',a:unary()}}if(tk&&tk.t==='+'){p++;return unary()}return power()}
+ function power(){const b=primary();if(pk()&&pk().t==='^'){p++;return{k:'pow',a:b,b:expo()}}return b}
+ function expo(){const tk=pk();if(tk&&tk.t==='-'){p++;return{k:'neg',a:expo()}}if(tk&&tk.t==='+'){p++;return expo()}return power()}
+ function fnArg(){
+  if(pk()&&pk().t==='('){p++;const a=expr();want(')');return{k:'par',a}}
+  if(!starts(pk()))throw Error('A function needs an input, like sin(x)');
+  let a=power();while(starts(pk())&&pk().t!=='f')a={k:'mul',a,b:power(),imp:1};return a}
+ function primary(){const tk=nx();if(!tk)throw Error('The answer ends too soon');
+  if(tk.t==='n')return{k:'num',v:tk.v,s:tk.s};
+  if(tk.t==='c')return{k:'const',v:tk.v};
+  if(tk.t==='v')return{k:'var',v:tk.v};
+  if(tk.t==='('){if(pk()&&pk().t===')')throw Error('Empty parentheses');const a=expr();want(')');return{k:'par',a}}
+  if(tk.t==='|'){absD++;const a=expr();absD--;want('|');return{k:'fn',f:'abs',a:{k:'bars',a}}}
+  if(tk.t==='f'){let f=tk.v,pw=null;
+   if(pk()&&pk().t==='^'){p++;const e=expo();const m1=x=>x.k==='neg'&&x.a.k==='num'&&x.a.v===1;
+    if(m1(e)||(e.k==='par'&&m1(e.a))){if(!INV[f])throw Error(f+'⁻¹ isn’t supported here');f=INV[f]}else pw=e}
+   const n={k:'fn',f,a:fnArg()};return pw?{k:'pow',a:n,b:pw}:n}
+  throw Error(tk.t===')'?'Extra “)”':'Unexpected “'+tk.t+'”')}
+ if(!T.length)throw Error('Empty');
+ const r=expr();if(p<T.length)throw Error(T[p].t===')'?'Extra “)”':T[p].t===','?'Use one answer here (no commas)':'Unexpected “'+(T[p].v??T[p].t)+'”');
+ return r}
+const FX={sin:Math.sin,cos:Math.cos,tan:Math.tan,sec:x=>1/Math.cos(x),csc:x=>1/Math.sin(x),cot:x=>1/Math.tan(x),arcsin:Math.asin,arccos:Math.acos,arctan:Math.atan,
+ arcsec:x=>Math.acos(1/x),arccsc:x=>Math.asin(1/x),arccot:x=>Math.PI/2-Math.atan(x),sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10};
+function pow(a,b){if(a<0&&!Number.isInteger(b)){for(let q=3;q<=15;q+=2){const pq=b*q;if(Math.abs(pq-Math.round(pq))<1e-9){const r=Math.pow(-a,b);return Math.round(pq)%2?-r:r}}}return Math.pow(a,b)}
+function ev(n,env){switch(n.k){
+ case'num':return n.v;case'const':return n.v==='pi'?Math.PI:n.v==='e'?Math.E:Infinity;
+ case'var':if(!(n.v in env))throw Error('var:'+n.v);return env[n.v];
+ case'par':case'bars':return ev(n.a,env);case'neg':return-ev(n.a,env);
+ case'add':return ev(n.a,env)+ev(n.b,env);case'sub':return ev(n.a,env)-ev(n.b,env);
+ case'mul':return ev(n.a,env)*ev(n.b,env);case'div':return ev(n.a,env)/ev(n.b,env);
+ case'pow':return pow(ev(n.a,env),ev(n.b,env));case'fn':return FX[n.f](ev(n.a,env))}}
+function vars(n,s=new Set()){if(!n)return s;if(n.k==='var')s.add(n.v);vars(n.a,s);vars(n.b,s);return s}
+const strip=n=>n.k==='par'?n.a:n;
+const FL={sin:'\\sin',cos:'\\cos',tan:'\\tan',sec:'\\sec',csc:'\\csc',cot:'\\cot',arcsin:'\\arcsin',arccos:'\\arccos',arctan:'\\arctan',arcsec:'\\operatorname{arcsec}',arccsc:'\\operatorname{arccsc}',arccot:'\\operatorname{arccot}',sinh:'\\sinh',cosh:'\\cosh',tanh:'\\tanh',ln:'\\ln',log:'\\log'};
+const lead=n=>n.k==='num'?'n':(n.k==='mul'||n.k==='div'||n.k==='pow')?lead(n.a):'x';
+function tl(n){switch(n.k){
+ case'num':return n.s;case'const':return n.v==='pi'?'\\pi':n.v==='inf'?'\\infty':'e';
+ case'var':return n.v==='θ'?'\\theta':n.v;
+ case'par':return'\\left('+tl(n.a)+'\\right)';case'bars':return'\\left|'+tl(n.a)+'\\right|';
+ case'neg':return'-'+tl(n.a);case'add':return tl(n.a)+'+'+tl(n.b);case'sub':return tl(n.a)+'-'+tl(n.b);
+ case'mul':return tl(n.a)+(!n.imp||lead(n.b)==='n'?' \\cdot ':'\\,')+tl(n.b);
+ case'div':return'\\frac{'+tl(strip(n.a))+'}{'+tl(strip(n.b))+'}';
+ case'pow':{const e='^{'+tl(strip(n.b))+'}';if(n.a.k==='fn'&&FL[n.a.f])return FL[n.a.f]+e+fa(n.a.a);
+  const b=n.a.k==='fn'&&!FL[n.a.f]&&n.a.f!=='abs'?'\\left('+tl(n.a)+'\\right)':tl(n.a);return'{'+b+'}'+e}
+ case'fn':if(n.f==='sqrt')return'\\sqrt{'+tl(strip(n.a))+'}';if(n.f==='cbrt')return'\\sqrt[3]{'+tl(strip(n.a))+'}';
+  if(n.f==='abs')return n.a.k==='bars'?tl(n.a):'\\left|'+tl(strip(n.a))+'\\right|';if(n.f==='exp')return'e^{'+tl(strip(n.a))+'}';
+  return FL[n.f]+fa(n.a)}}
+const fa=a=>a.k==='par'?tl(a):'{'+tl(a)+'}';
+const K=window.katex;
+function tex(src,display){if(!K)return'<code>'+esc(src)+'</code>';try{return K.renderToString(src,{throwOnError:false,displayMode:!!display})}catch(e){return esc(src)}}
+/* text with $inline$ and $$display$$ math */
+function tx(s){return String(s).split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/).map(seg=>seg.startsWith('$$')?tex(seg.slice(2,-2),1):seg.startsWith('$')?tex(seg.slice(1,-1)):esc(seg)).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* =====================================================================
+   Grading
+   ===================================================================== */
+const prep=(raw,part,item)=>{let s=raw.trim();if((part.k!=='list'||item)&&s.includes('='))s=s.slice(s.lastIndexOf('=')+1);
+ if(part.k!=='list')s=s.replace(/(\d),(\d{3})(?!\d)/g,'$1$2');if(part.C)s=s.replace(/\bc\b/g,'C');return s.trim()};
+const isDec=s=>/\d\.\d|\.\d|\d\./.test(s);
+const pm=s=>s.replace(/±\s*([^,;]+)/g,'$1, -($1)');
+function splitTop(s){const out=[];let d=0,cur='';for(const ch of s){if('(['.includes(ch))d++;if(')]'.includes(ch))d--;if((ch===','||ch===';')&&d===0){out.push(cur);cur=''}else cur+=ch}out.push(cur);
+ return out.map(x=>x.replace(/^\s*(and\s+)?/i,'').trim()).filter(Boolean)}
+const close=(v,t,tol)=>!isFinite(t)?v===t:Math.abs(v-t)<=tol(t);
+const tolExact=t=>1e-7*Math.max(1,Math.abs(t)),tolDec=t=>0.005+1e-3*Math.abs(t);
+function numOf(s){const a=parse(s);const vs=[...vars(a)];if(vs.length)throw Error('Your answer should be a number, but it contains “'+vs[0]+'”.');return ev(a,{})}
+/* returns {ok:true|false, msg} or {warn:msg} (not graded) */
+function grade(part,raw){
+ const s=prep(raw,part);if(!s)return{warn:'Enter an answer first.'};
+ try{
+  if(part.k==='num'){
+   const v=numOf(s),t=ev(parse(part.a),{});
+   if(isNaN(v))return{warn:'That expression isn’t a real number (check the domain of ln, √, etc.).'};
+   if(close(v,t,tolExact))return{ok:true};
+   if(isDec(s)&&close(v,t,tolDec))return part.x?{warn:'That’s a rounded decimal — give the exact value (fractions, π, √, ln, e, trig…).'}:{ok:true};
+   return{ok:false}}
+  if(part.k==='list'){
+   const items=splitTop(pm(s)),want=splitTop(part.a).map(x=>ev(parse(x),{}));
+   const got=items.map(x=>numOf(prep(x,part,1)));const left=want.slice();
+   if(part.x&&items.some((x,k)=>isDec(x)&&!want.some(w=>close(got[k],w,tolExact))))return{warn:'Give exact values, not rounded decimals.'};
+   for(const g of got){const i=left.findIndex(w=>close(g,w,tolExact));if(i<0)return{ok:false,msg:items.length+' value(s) given, not all are right.'};left.splice(i,1)}
+   return left.length?{ok:false,msg:'Some values are missing — there should be '+want.length+'.'}:{ok:true}}
+  /* expression in a variable */
+  const u=parse(s),t=parse(part.a),allowed=new Set([part.v,...(part.C?['C']:[])]);
+  for(const v of vars(u))if(!allowed.has(v))return{warn:'Use '+part.v+' as the variable'+(v==='C'?' — this one has initial conditions, so solve for C.':' (found “'+v+'”).')};
+  const [lo,hi]=part.d,pts=[...Array(7)].map((_,k)=>lo+(hi-lo)*(k+.37)/7);
+  const hasC=vars(u).has('C');let diffs=[];
+  for(const x of pts){const tv=ev(t,{[part.v]:x,C:0});if(!isFinite(tv))continue;const uv=ev(u,{[part.v]:x,C:0});if(!isFinite(uv))return{ok:false,msg:'Your answer is undefined at '+part.v+' = '+x.toFixed(2)+'.'};diffs.push([uv-tv,tv])}
+  const same=diffs.every(([d,tv])=>Math.abs(d-diffs[0][0])<=1e-6*Math.max(1,Math.abs(tv)));
+  if(!part.C)return{ok:same&&Math.abs(diffs[0][0])<=1e-6*Math.max(1,Math.abs(diffs[0][1]))};
+  if(!same)return{ok:false};
+  if(!hasC)return{ok:false,msg:'Right antiderivative, but you forgot the “+ C”.'};
+  const cOk=pts.every(x=>{const a=ev(u,{[part.v]:x,C:1})-ev(u,{[part.v]:x,C:0});return Math.abs(a-1)<1e-9});
+  return cOk?{ok:true}:{ok:false,msg:'Add the constant as “+ C”.'}
+ }catch(e){const m=String(e.message||e);return{warn:m.startsWith('var:')?'Unexpected variable “'+m.slice(4)+'”.':m}}}
+function preview(raw,part){const s=prep(raw,part);if(!s)return'';
+ try{const items=part.k==='list'?splitTop(pm(s)):[s];return items.map(x=>tex(tl(parse(prep(x,part,1))))).join(', ')}catch(e){return'<span class="err">'+esc(String(e.message).startsWith('var:')?'?':e.message)+'</span>'}}
+const ansTex=p=>p.al||(p.k==='list'?splitTop(p.a).map(x=>tl(parse(x))).join(',\\ '):tl(parse(p.a)))+(p.C?'+C':'');
+
+/* =====================================================================
+   Question bank (original problems in the style of the Ch 4–6 review
+   and the Unit 4 Extra Practice)
+   ===================================================================== */
+const R=String.raw,Q=[];
+const A=(c,tp,q,parts,e)=>Q.push({c,tp,q,parts,e});
+const M=(c,tp,q,o,e)=>Q.push({c,tp,q,o,e});
+const n=(a,o={})=>({k:'num',a,x:o.x??1,l:o.l||'',al:o.al});
+const f=(a,o={})=>({k:'expr',a,v:o.v||'x',C:!!o.C,d:o.d||[0.5,2.5],l:o.l||'',al:o.al});
+const ls=(a,o={})=>({k:'list',a,x:o.x??1,l:o.l||'',al:o.al});
+
+/* ---------- Chapter 4 ---------- */
+A('4','4.1 Extreme values',R`Find the absolute maximum and absolute minimum values of $f(x)=x^3-6x^2+9x+1$ on $[0,4]$.`,
+ [n('5',{l:'Absolute maximum value'}),n('1',{l:'Absolute minimum value'})],
+ R`Closed Interval Method. $f'(x)=3x^2-12x+9=3(x-1)(x-3)$, so the critical numbers are $1$ and $3$. Check them and the endpoints: $f(0)=1,\ f(1)=5,\ f(3)=1,\ f(4)=5$. Max $=5$ (at $x=1$ and $x=4$), min $=1$ (at $x=0$ and $x=3$).`);
+A('4','4.1 Critical numbers',R`Find all critical numbers of $f(x)=x^{2/3}(x-5)$. Separate them with commas.`,
+ [ls('0, 2',{l:'Critical numbers'})],
+ R`$f(x)=x^{5/3}-5x^{2/3}$, so $f'(x)=\tfrac53x^{2/3}-\tfrac{10}{3}x^{-1/3}=\dfrac{5(x-2)}{3x^{1/3}}$. $f'=0$ at $x=2$, and $f'$ is undefined at $x=0$ (which is in the domain). Both are critical numbers.`);
+A('4','4.2 Mean Value Theorem',R`Find the number $c$ that satisfies the Mean Value Theorem for $f(x)=x^3$ on $[0,3]$.`,
+ [n('sqrt(3)',{l:'c ='})],
+ R`$\dfrac{f(3)-f(0)}{3-0}=\dfrac{27}{3}=9$. Set $f'(c)=3c^2=9$, so $c=\sqrt3$ (the value in $(0,3)$).`);
+A('4','4.2 Rolle’s Theorem',R`$f(x)=x^2-4x+1$ satisfies Rolle’s Theorem on $[0,4]$. Find $c$ with $f'(c)=0$.`,
+ [n('2',{l:'c ='})],R`$f(0)=f(4)=1$, and $f'(c)=2c-4=0$ gives $c=2$.`);
+M('4','4.3 Increasing/decreasing',R`On which intervals is $f(x)=x^4-8x^2$ increasing?`,
+ [R`$(-2,0)\cup(2,\infty)$`,R`$(-\infty,-2)\cup(0,2)$`,R`$(-2,2)$`,R`$(0,\infty)$`],
+ R`$f'(x)=4x^3-16x=4x(x-2)(x+2)$. Sign chart: $-$ on $(-\infty,-2)$, $+$ on $(-2,0)$, $-$ on $(0,2)$, $+$ on $(2,\infty)$.`);
+A('4','4.3 Local extrema',R`For $f(x)=x^3-3x^2-9x+4$, find the local maximum and local minimum.`,
+ [n('-1',{l:'x-value of the local max'}),n('9',{l:'Local max value'}),n('3',{l:'x-value of the local min'}),n('-23',{l:'Local min value'})],
+ R`$f'(x)=3x^2-6x-9=3(x-3)(x+1)$. $f'$ changes $+\to-$ at $x=-1$ (max) and $-\to+$ at $x=3$ (min). $f(-1)=9$, $f(3)=-23$.`);
+A('4','4.3 Inflection points',R`Find the $x$-values of the inflection points of $f(x)=x^4-6x^2$.`,
+ [ls('-1, 1',{l:'x-values'})],R`$f''(x)=12x^2-12=12(x-1)(x+1)$, which changes sign at $x=\pm1$.`);
+M('4','4.3 Concavity',R`On what interval is $f(x)=xe^x$ concave upward?`,
+ [R`$(-2,\infty)$`,R`$(-1,\infty)$`,R`$(-\infty,-2)$`,R`$(0,\infty)$`],
+ R`$f'(x)=(x+1)e^x$ and $f''(x)=(x+2)e^x$. Since $e^x>0$, $f''>0$ exactly when $x>-2$.`);
+M('4','4.3 Second Derivative Test',R`If $f'(4)=0$ and $f''(4)=-3$, then at $x=4$ the function $f$ has…`,
+ ['a local maximum','a local minimum','an inflection point','no conclusion is possible'],
+ R`$f''(4)<0$ means concave down at a horizontal tangent, so a local max.`);
+M('4','4.1 Concepts',R`True or false: if $f'(c)=0$, then $f$ has a local maximum or minimum at $c$.`,
+ ['False','True'],R`Counterexample: $f(x)=x^3$ has $f'(0)=0$ but no extremum at $0$. A critical number is only a *candidate*.`);
+M('4','4.1 Concepts',R`True or false: if $f$ is continuous on the open interval $(a,b)$, then $f$ attains an absolute maximum on $(a,b)$.`,
+ ['False','True'],R`The Extreme Value Theorem needs a closed interval $[a,b]$. For example $f(x)=x$ on $(0,1)$ has no maximum.`);
+A('4','4.4 L’Hôpital’s Rule',R`Evaluate $\displaystyle\lim_{x\to0}\frac{e^{3x}-1}{\sin 2x}$.`,[n('3/2',{l:'Limit'})],
+ R`Form $\tfrac00$. L’H: $\displaystyle\lim_{x\to0}\frac{3e^{3x}}{2\cos2x}=\frac32$.`);
+A('4','4.4 L’Hôpital’s Rule',R`Evaluate $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$.`,[n('1/2',{l:'Limit'})],
+ R`$\tfrac00$ twice: $\displaystyle\lim\frac{\sin x}{2x}=\lim\frac{\cos x}{2}=\frac12$.`);
+A('4','4.4 L’Hôpital’s Rule',R`Evaluate $\displaystyle\lim_{x\to0}\frac{\tan 5x}{x+\sin 3x}$.`,[n('5/4',{l:'Limit'})],
+ R`$\tfrac00$. L’H: $\displaystyle\lim\frac{5\sec^2 5x}{1+3\cos3x}=\frac{5}{4}$.`);
+A('4','4.4 L’Hôpital’s Rule',R`Evaluate $\displaystyle\lim_{x\to\infty}x^2e^{-x}$.`,[n('0',{l:'Limit'})],
+ R`Rewrite as $\dfrac{x^2}{e^x}$ ($\tfrac\infty\infty$). L’H twice: $\dfrac{2x}{e^x}\to\dfrac{2}{e^x}\to0$.`);
+A('4','4.4 L’Hôpital’s Rule',R`Evaluate $\displaystyle\lim_{x\to0^+}x\ln x$.`,[n('0',{l:'Limit'})],
+ R`Form $0\cdot(-\infty)$. Rewrite $\dfrac{\ln x}{1/x}$, L’H: $\dfrac{1/x}{-1/x^2}=-x\to0$.`);
+A('4','4.4 Indeterminate powers',R`Evaluate $\displaystyle\lim_{x\to\infty}\left(1+\frac{2}{x}\right)^{x}$.`,[n('e^2',{l:'Limit'})],
+ R`Form $1^\infty$. Let $y=(1+2/x)^x$, so $\ln y=x\ln(1+2/x)=\dfrac{\ln(1+2/x)}{1/x}$. L’H gives $\dfrac{2}{1+2/x}\to2$, so $y\to e^2$.`);
+A('4','4.4 L’Hôpital’s Rule',R`Evaluate $\displaystyle\lim_{x\to\infty}\frac{e^{x}}{x^{2}}$. (Type inf for $\infty$, or use the ∞ key.)`,[n('inf',{l:'Limit'})],
+ R`$\tfrac\infty\infty$; L’H twice gives $\dfrac{e^x}{2}\to\infty$. Exponentials beat polynomials.`);
+M('4','4.4 Indeterminate forms',R`Which of these limit forms is NOT indeterminate?`,
+ [R`$0^{\infty}$`,R`$1^{\infty}$`,R`$\infty-\infty$`,R`$\infty^{0}$`],R`$0^\infty$ always gives $0$ (a tiny base raised to a huge power). The others can come out to anything.`);
+A('4','4.7 Optimization',R`Two positive numbers add to $20$. Find the largest possible value of (first number)$^2\times$(second number).`,
+ [n('32000/27',{l:'Maximum value'})],
+ R`$P(x)=x^2(20-x)=20x^2-x^3$, $P'(x)=40x-3x^2=x(40-3x)=0\Rightarrow x=\tfrac{40}{3}$. $P=\left(\tfrac{40}{3}\right)^2\cdot\tfrac{20}{3}=\tfrac{32000}{27}$.`);
+A('4','4.7 Optimization',R`An open-top box is made from a $12$ in by $12$ in sheet by cutting equal squares of side $x$ from each corner and folding up the sides. Find the $x$ that maximizes the volume and the maximum volume.`,
+ [n('2',{l:'x (in)'}),n('128',{l:'Maximum volume (in³)'})],
+ R`$V=x(12-2x)^2$, $V'=(12-2x)(12-6x)=0\Rightarrow x=2$ (since $x=6$ gives $V=0$). $V(2)=2\cdot8^2=128$.`);
+A('4','4.7 Optimization',R`A farmer has $600$ ft of fencing to enclose a rectangle along a straight river (no fence on the river side). What is the largest area?`,
+ [n('45000',{l:'Area (ft²)'})],R`With $x$ the side perpendicular to the river, $A=x(600-2x)$, $A'=600-4x=0\Rightarrow x=150$, so $A=150\cdot300=45000$.`);
+A('4','4.7 Optimization',R`Find the point on $y=\sqrt{x}$ closest to $(3,0)$, and the minimum distance.`,
+ [n('5/2',{l:'x-coordinate'}),n('sqrt(11)/2',{l:'Minimum distance'})],
+ R`Minimize $D^2=(x-3)^2+x=x^2-5x+9$. $2x-5=0\Rightarrow x=\tfrac52$. $D^2=\tfrac{11}{4}$, so $D=\tfrac{\sqrt{11}}{2}$.`);
+A('4','4.8 Newton’s Method',R`Use Newton’s method on $x^2-5=0$ with $x_1=2$. Find $x_2$ and $x_3$ (exact fractions or decimals to 4 places).`,
+ [n('9/4',{l:'x₂',x:0}),n('161/72',{l:'x₃',x:0,al:R`\frac{161}{72}\approx2.2361`})],
+ R`$x_{n+1}=x_n-\dfrac{x_n^2-5}{2x_n}$. $x_2=2-\dfrac{-1}{4}=\dfrac94$. $x_3=\dfrac94-\dfrac{1/16}{9/2}=\dfrac94-\dfrac1{72}=\dfrac{161}{72}$.`);
+M('4','4.8 Newton’s Method',R`Newton’s method is most likely to fail at step $n$ when…`,
+ [R`$f'(x_n)$ is $0$ or very close to $0$`,R`$f(x_n)$ is very close to $0$`,R`$x_n$ is negative`,R`$f''(x_n)>0$`],
+ R`The update divides by $f'(x_n)$; a nearly horizontal tangent sends $x_{n+1}$ far away.`);
+A('4','4.9 Antiderivatives',R`Find the most general antiderivative: $\displaystyle\int\left(6x^2-4x+3\right)dx$`,
+ [f('2x^3-2x^2+3x',{C:1,l:'Answer'})],R`Power rule term by term: $2x^3-2x^2+3x+C$.`);
+A('4','4.9 Antiderivatives',R`Find $\displaystyle\int\left(4\sqrt{x}-\frac{2}{x^3}\right)dx$`,
+ [f('(8/3)x^(3/2)+x^(-2)',{C:1,l:'Answer'})],R`$4\cdot\dfrac{x^{3/2}}{3/2}-2\cdot\dfrac{x^{-2}}{-2}=\dfrac83x^{3/2}+\dfrac1{x^2}+C$.`);
+A('4','4.9 Antiderivatives',R`Find $\displaystyle\int\left(2\sin t-3e^{t}\right)dt$`,
+ [f('-2cos(t)-3e^t',{v:'t',C:1,l:'Answer'})],R`$-2\cos t-3e^t+C$. (The antiderivative of $\sin t$ is $-\cos t$.)`);
+A('4','4.9 Antiderivatives',R`Find $\displaystyle\int\left(\frac1x+\frac{1}{1+x^2}\right)dx$`,
+ [f('ln(abs(x))+arctan(x)',{C:1,l:'Answer'})],R`$\ln|x|+\arctan x+C$.`);
+A('4','4.9 Initial value problems',R`Find $f(t)$ if $f'(t)=4t-5\cos t$ and $f(0)=3$.`,
+ [f('2t^2-5sin(t)+3',{v:'t',l:'f(t) ='})],R`$f(t)=2t^2-5\sin t+C$, and $f(0)=C=3$.`);
+A('4','4.9 Initial value problems',R`Find $f(x)$ if $f''(x)=6x+2$, $f'(0)=1$, and $f(0)=-4$.`,
+ [f('x^3+x^2+x-4',{l:'f(x) ='})],R`$f'(x)=3x^2+2x+C$, $C=1$. Then $f(x)=x^3+x^2+x+D$, $D=-4$.`);
+A('4','4.9 Motion',R`A particle has acceleration $a(t)=6t$, with $v(0)=-3$ and $s(0)=2$. Find its position $s(t)$.`,
+ [f('t^3-3t+2',{v:'t',l:'s(t) ='})],R`$v(t)=3t^2-3$, then $s(t)=t^3-3t+2$.`);
+
+/* ---------- Chapter 5 ---------- */
+A('5','5.1 Riemann sums',R`Estimate $\displaystyle\int_0^2 x^2\,dx$ with $n=4$ rectangles using left endpoints ($L_4$) and right endpoints ($R_4$).`,
+ [n('7/4',{l:'L₄',x:0}),n('15/4',{l:'R₄',x:0})],
+ R`$\Delta x=\tfrac12$. $L_4=\tfrac12(0+0.25+1+2.25)=1.75$. $R_4=\tfrac12(0.25+1+2.25+4)=3.75$. (Exact: $\tfrac83$.)`);
+A('5','5.1 Riemann sums',R`Use the Midpoint Rule with $n=4$ to estimate $\displaystyle\int_1^3\frac{1}{x}\,dx$ (4 decimal places).`,
+ [n('2*(1/5+1/7+1/9+1/11)',{l:'M₄',x:0,al:R`\approx1.0898`})],
+ R`$\Delta x=\tfrac12$, midpoints $1.25,1.75,2.25,2.75$: $M_4=\tfrac12\left(\tfrac{1}{1.25}+\tfrac1{1.75}+\tfrac1{2.25}+\tfrac1{2.75}\right)\approx1.0898$. (Exact: $\ln3\approx1.0986$.)`);
+M('5','5.1 Sigma notation',R`Which sum is the right-endpoint approximation $R_n$ for $\displaystyle\int_1^3x^2\,dx$?`,
+ [R`$\displaystyle\sum_{i=1}^{n}\left(1+\frac{2i}{n}\right)^2\frac2n$`,R`$\displaystyle\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\frac2n$`,R`$\displaystyle\sum_{i=1}^{n}\left(1+\frac{2i}{n}\right)^2\frac1n$`,R`$\displaystyle\sum_{i=1}^{n}\left(1+\frac{2(i-1)}{n}\right)^2\frac2n$`],
+ R`$\Delta x=\tfrac{3-1}{n}=\tfrac2n$ and $x_i=a+i\Delta x=1+\tfrac{2i}{n}$. The last option uses left endpoints; the second forgets to start at $a=1$.`);
+A('5','5.2 Definite integrals',R`Use geometry to evaluate $\displaystyle\int_{-3}^{3}\sqrt{9-x^2}\,dx$.`,[n('9pi/2',{l:'Value'})],
+ R`$y=\sqrt{9-x^2}$ is the upper half of a circle of radius $3$: area $\tfrac12\pi(3)^2=\tfrac{9\pi}{2}$.`);
+A('5','5.2 Definite integrals',R`Use geometry to evaluate $\displaystyle\int_0^4|x-2|\,dx$.`,[n('4',{l:'Value'})],R`Two triangles, each with base $2$ and height $2$: $2+2=4$.`);
+A('5','5.2 Properties',R`If $\displaystyle\int_0^5f(x)\,dx=8$ and $\displaystyle\int_0^2f(x)\,dx=3$, find $\displaystyle\int_5^2f(x)\,dx$.`,[n('-5',{l:'Value'})],
+ R`$\int_2^5f=8-3=5$, and reversing the limits changes the sign: $-5$.`);
+A('5','5.3 FTC Part 1',R`Find $\dfrac{d}{dx}\displaystyle\int_1^{x}\sqrt{t^3+1}\,dt$.`,[f('sqrt(x^3+1)',{l:'Derivative'})],
+ R`FTC 1: replace $t$ with $x$. $\sqrt{x^3+1}$.`);
+A('5','5.3 FTC Part 1',R`Let $g(x)=\displaystyle\int_2^{x^2}\frac{\sin t}{t}\,dt$. Find $g'(x)$.`,[f('2sin(x^2)/x',{l:"g′(x) ="})],
+ R`Chain rule: $\dfrac{\sin(x^2)}{x^2}\cdot2x=\dfrac{2\sin(x^2)}{x}$.`);
+A('5','5.3 FTC Part 1',R`Find $\dfrac{d}{dx}\displaystyle\int_x^{3}\cos(t^2)\,dt$.`,[f('-cos(x^2)',{l:'Derivative'})],
+ R`Flip the limits: $-\int_3^x\cos(t^2)\,dt$, so the derivative is $-\cos(x^2)$.`);
+A('5','5.3 FTC Part 1',R`Find $\dfrac{d}{dx}\displaystyle\int_x^{2x}e^{t^2}\,dt$.`,[f('2e^(4x^2)-e^(x^2)',{l:'Derivative',d:[0.2,1.2]})],
+ R`Upper limit minus lower limit, each times its derivative: $e^{(2x)^2}\cdot2-e^{x^2}\cdot1=2e^{4x^2}-e^{x^2}$.`);
+A('5','5.3 FTC Part 2',R`Evaluate $\displaystyle\int_1^4\left(3\sqrt{x}-\frac{2}{x^2}\right)dx$.`,[n('25/2',{l:'Value'})],
+ R`Antiderivative $2x^{3/2}+\dfrac2x$. $\left(16+\tfrac12\right)-(2+2)=\tfrac{25}{2}$.`);
+A('5','5.3 FTC Part 2',R`Evaluate $\displaystyle\int_0^{\pi/3}\sec^2x\,dx$.`,[n('sqrt(3)',{l:'Value'})],R`$\tan\tfrac\pi3-\tan0=\sqrt3$.`);
+A('5','5.3 FTC Part 2',R`Evaluate $\displaystyle\int_0^{1}\frac{1}{1+x^2}\,dx$.`,[n('pi/4',{l:'Value'})],R`$\arctan1-\arctan0=\tfrac\pi4$.`);
+A('5','5.3 FTC Part 2',R`Evaluate $\displaystyle\int_0^{1/2}\frac{1}{\sqrt{1-x^2}}\,dx$.`,[n('pi/6',{l:'Value'})],R`$\arcsin\tfrac12-\arcsin0=\tfrac\pi6$.`);
+A('5','5.3 FTC Part 2',R`Evaluate $\displaystyle\int_0^{1}\cos x\,dx$ exactly.`,[n('sin(1)',{l:'Value'})],R`$\sin1-\sin0=\sin(1)$. Type it as sin(1); $\approx0.8415$ is the decimal.`);
+A('5','5.3 FTC Part 2',R`Evaluate $\displaystyle\int_1^{e}\left(x+\frac1x\right)dx$.`,[n('(e^2+1)/2',{l:'Value'})],
+ R`$\left[\tfrac{x^2}{2}+\ln x\right]_1^e=\tfrac{e^2}{2}+1-\tfrac12=\tfrac{e^2+1}{2}$.`);
+A('5','5.4 Net change',R`An object moves with velocity $v(t)=t^2-4t+3$ m/s on $0\le t\le4$. Find the displacement and the total distance traveled.`,
+ [n('4/3',{l:'Displacement (m)'}),n('4',{l:'Total distance (m)'})],
+ R`Displacement $=\left[\tfrac{t^3}{3}-2t^2+3t\right]_0^4=\tfrac43$. $v=(t-1)(t-3)$ is negative on $(1,3)$: distance $=\int_0^1v-\int_1^3v+\int_3^4v=\tfrac43+\tfrac43+\tfrac43=4$.`);
+A('5','5.4 Net change',R`Water flows into a tank at $r(t)=200-4t$ liters per minute. How much water enters during the first $10$ minutes?`,
+ [n('1800',{l:'Liters'})],R`$\int_0^{10}(200-4t)\,dt=2000-200=1800$ L.`);
+A('5','5.4 Net change',R`Snow falls at a rate of $\dfrac{t}{1+t^2}$ inches per hour, $t$ hours after noon. How many inches fall from noon to 3 p.m.?`,
+ [n('ln(10)/2',{l:'Inches'})],R`$u=1+t^2$: $\displaystyle\int_0^3\frac{t}{1+t^2}dt=\frac12\ln(1+t^2)\Big|_0^3=\frac12\ln10$.`);
+M('5','5.4 Units',R`$V(t)$ is volume in liters and $t$ is in seconds. What are the units of $\displaystyle\int_0^{10}V''(t)\,dt$?`,
+ ['L/s','L','L/s²','L·s'],R`$V''$ is in L/s². Integrating multiplies by seconds (the $dt$), giving L/s — it equals $V'(10)-V'(0)$.`);
+M('5','5.4 The +C',R`Why does an indefinite integral need “$+C$”?`,
+ ['Every function whose derivative is the integrand differs from the others by a constant, so $+C$ gives the whole family','It corrects the rounding error from Riemann sums','It is needed only when the integrand has a constant term','It stands for the area under the curve'],
+ R`Antiderivatives of the same function differ by a vertical shift. Definite integrals don’t need it; indefinite ones always do.`);
+A('5','5.5 Substitution',R`Find $\displaystyle\int x\left(x^2+1\right)^5dx$.`,[f('(x^2+1)^6/12',{C:1,l:'Answer'})],
+ R`$u=x^2+1$, $du=2x\,dx$: $\tfrac12\int u^5du=\tfrac{u^6}{12}+C$.`);
+A('5','5.5 Substitution',R`Find $\displaystyle\int\cos(3x)\,dx$.`,[f('sin(3x)/3',{C:1,l:'Answer'})],R`$u=3x$: $\tfrac13\sin(3x)+C$.`);
+A('5','5.5 Substitution',R`Find $\displaystyle\int e^{\sin x}\cos x\,dx$.`,[f('e^(sin(x))',{C:1,l:'Answer'})],R`$u=\sin x$, $du=\cos x\,dx$: $e^{\sin x}+C$.`);
+A('5','5.5 Substitution',R`Find $\displaystyle\int\frac{x}{x^2+4}\,dx$.`,[f('ln(x^2+4)/2',{C:1,l:'Answer'})],R`$u=x^2+4$: $\tfrac12\ln(x^2+4)+C$ (no absolute value needed since $x^2+4>0$).`);
+A('5','5.5 Substitution',R`Find $\displaystyle\int\frac{1}{9+x^2}\,dx$.`,[f('arctan(x/3)/3',{C:1,l:'Answer'})],
+ R`$\dfrac19\displaystyle\int\frac{dx}{1+(x/3)^2}$; with $u=\tfrac x3$, $dx=3\,du$: $\tfrac13\arctan\tfrac x3+C$.`);
+A('5','5.5 Substitution',R`Find $\displaystyle\int\frac{\ln x}{x}\,dx$.`,[f('(ln(x))^2/2',{C:1,l:'Answer'})],R`$u=\ln x$, $du=\tfrac1x dx$: $\tfrac12(\ln x)^2+C$.`);
+A('5','5.5 Substitution',R`Find $\displaystyle\int\tan x\sec^2x\,dx$.`,[f('tan(x)^2/2',{C:1,l:'Answer',d:[0.1,1.2]})],
+ R`$u=\tan x$, $du=\sec^2x\,dx$: $\tfrac12\tan^2x+C$. ($\tfrac12\sec^2x+C$ is also correct — it differs by a constant.)`);
+A('5','5.5 Substitution',R`Find $\displaystyle\int\frac{1}{5x-2}\,dx$.`,[f('ln(abs(5x-2))/5',{C:1,l:'Answer',d:[0.6,3]})],R`$u=5x-2$, $dx=\tfrac15du$: $\tfrac15\ln|5x-2|+C$.`);
+A('5','5.5 Substitution',R`Find $\displaystyle\int\sin x\cos x\,dx$.`,[f('sin(x)^2/2',{C:1,l:'Answer'})],
+ R`$u=\sin x$: $\tfrac12\sin^2x+C$. (You can’t integrate each factor separately — that common mistake gives $(-\cos x)(\sin x)$.)`);
+A('5','5.5 Definite substitution',R`Evaluate $\displaystyle\int_0^{2}xe^{x^2}dx$.`,[n('(e^4-1)/2',{l:'Value'})],R`$u=x^2$ runs from $0$ to $4$: $\tfrac12\int_0^4e^u\,du=\tfrac12(e^4-1)$.`);
+A('5','5.5 Definite substitution',R`Evaluate $\displaystyle\int_0^{\pi/2}\sin x\cos^2x\,dx$.`,[n('1/3',{l:'Value'})],
+ R`$u=\cos x$ runs from $1$ to $0$: $\int_1^0-u^2\,du=\int_0^1u^2\,du=\tfrac13$.`);
+A('5','5.5 Definite substitution',R`Evaluate $\displaystyle\int_0^{4}x\sqrt{x^2+9}\,dx$.`,[n('98/3',{l:'Value'})],
+ R`$u=x^2+9$ from $9$ to $25$: $\tfrac12\int_9^{25}u^{1/2}du=\tfrac13\left[u^{3/2}\right]_9^{25}=\tfrac13(125-27)=\tfrac{98}{3}$.`);
+A('5','5.5 Definite substitution',R`Evaluate $\displaystyle\int_1^{2}\frac{x}{x^2+1}\,dx$.`,[n('ln(5/2)/2',{l:'Value'})],R`$\tfrac12\left[\ln(x^2+1)\right]_1^2=\tfrac12(\ln5-\ln2)=\tfrac12\ln\tfrac52$.`);
+A('5','5.5 Symmetry',R`Evaluate $\displaystyle\int_{-1}^{1}\left(x^5-4x^3+3\right)dx$.`,[n('6',{l:'Value'})],R`$x^5-4x^3$ is odd, so it integrates to $0$ on $[-1,1]$. What’s left: $\int_{-1}^13\,dx=6$.`);
+
+/* ---------- Chapter 6 ---------- */
+A('6','6.1 Area between curves',R`Find the area of the region bounded by $y=x^2$ and $y=4x-x^2$.`,[n('8/3',{l:'Area'})],
+ R`Intersections: $x^2=4x-x^2\Rightarrow x=0,2$. $\int_0^2\left(4x-2x^2\right)dx=8-\tfrac{16}{3}=\tfrac83$.`);
+A('6','6.1 Area between curves',R`Find the area between $y=\sqrt{x}$ and $y=x^2$.`,[n('1/3',{l:'Area'})],R`They meet at $0$ and $1$: $\int_0^1(\sqrt x-x^2)dx=\tfrac23-\tfrac13=\tfrac13$.`);
+A('6','6.1 Area between curves',R`Find the area of the region bounded by $x=y^2$ and $x=y+2$.`,[n('9/2',{l:'Area'})],
+ R`Integrate in $y$: $y^2=y+2\Rightarrow y=-1,2$. $\int_{-1}^2(y+2-y^2)\,dy=\left[\tfrac{y^2}{2}+2y-\tfrac{y^3}{3}\right]_{-1}^2=\tfrac{10}{3}+\tfrac76=\tfrac92$.`);
+A('6','6.1 Area between curves',R`Find the area between $y=\sin x$ and $y=\cos x$ for $0\le x\le\pi/2$.`,[n('2sqrt(2)-2',{l:'Area'})],
+ R`They cross at $\tfrac\pi4$. By symmetry, $2\int_0^{\pi/4}(\cos x-\sin x)dx=2\left[\sin x+\cos x\right]_0^{\pi/4}=2(\sqrt2-1)$.`);
+A('6','6.5 Average value',R`Find the average value of $f(x)=x^2$ on $[0,3]$, and the $c$ guaranteed by the Mean Value Theorem for Integrals.`,
+ [n('3',{l:R`Average value $f_{\text{avg}}$`}),n('sqrt(3)',{l:'c ='})],R`$\tfrac13\int_0^3x^2dx=\tfrac13\cdot9=3$. $c^2=3\Rightarrow c=\sqrt3$.`);
+A('6','6.5 Average value',R`Find the average value of $f(x)=\sin x$ on $[0,\pi]$.`,[n('2/pi',{l:'Average value'})],R`$\tfrac1\pi\int_0^\pi\sin x\,dx=\tfrac{2}{\pi}$.`);
+A('6','6.5 Average value',R`Find the average value of $f(x)=\dfrac1x$ on $[1,e]$.`,[n('1/(e-1)',{l:'Average value'})],R`$\dfrac{1}{e-1}\int_1^e\dfrac{dx}{x}=\dfrac{1}{e-1}$.`);
+M('6','6.5 Average value',R`True or false: if $\displaystyle\int_2^5f(x)\,dx=12$, the average value of $f$ on $[2,5]$ is $4$.`,['True','False'],R`$f_{avg}=\tfrac{12}{5-2}=4$.`);
+A('6','6.2 Volumes (disks)',R`The region under $y=\sqrt{x}$, $0\le x\le4$, is rotated about the $x$-axis. Find the volume.`,[n('8pi',{l:'Volume'})],R`$\pi\int_0^4(\sqrt x)^2dx=\pi\cdot8=8\pi$.`);
+A('6','6.2 Volumes (washers)',R`The region between $y=x$ and $y=x^2$ is rotated about the $x$-axis. Find the volume.`,[n('2pi/15',{l:'Volume'})],
+ R`Washers, outer $x$, inner $x^2$: $\pi\int_0^1(x^2-x^4)dx=\pi\left(\tfrac13-\tfrac15\right)=\tfrac{2\pi}{15}$.`);
+A('6','6.2 Volumes (washers)',R`The region between $y=x$ and $y=x^2$ is rotated about the line $y=2$. Find the volume.`,[n('8pi/15',{l:'Volume'})],
+ R`Outer radius $2-x^2$, inner radius $2-x$: $\pi\int_0^1\left[(2-x^2)^2-(2-x)^2\right]dx=\pi\int_0^1(x^4-5x^2+4x)dx=\pi\left(\tfrac15-\tfrac53+2\right)=\tfrac{8\pi}{15}$.`);
+A('6','6.3 Volumes (shells)',R`The region between $y=x$ and $y=x^2$ is rotated about the $y$-axis. Find the volume.`,[n('pi/6',{l:'Volume'})],
+ R`Shells: $2\pi\int_0^1x(x-x^2)dx=2\pi\left(\tfrac13-\tfrac14\right)=\tfrac\pi6$.`);
+A('6','6.3 Volumes (shells)',R`The region under $y=2x-x^2$ and above the $x$-axis is rotated about the $y$-axis. Find the volume.`,[n('8pi/3',{l:'Volume'})],
+ R`$2\pi\int_0^2x(2x-x^2)dx=2\pi\left(\tfrac{16}{3}-4\right)=\tfrac{8\pi}{3}$.`);
+M('6','6.3 Setting up',R`The region under $y=f(x)$ on $[a,b]$ (with $a\ge0$) is rotated about the line $x=-1$. Which integral gives the volume?`,
+ [R`$\displaystyle\int_a^b2\pi(x+1)f(x)\,dx$`,R`$\displaystyle\int_a^b2\pi(x-1)f(x)\,dx$`,R`$\displaystyle\int_a^b2\pi xf(x)\,dx$`,R`$\displaystyle\int_a^b\pi\left[f(x)+1\right]^2dx$`],
+ R`Shells around a vertical line: the radius is the distance from $x$ to $-1$, which is $x+1$; the height is $f(x)$.`);
+A('6','6.2 Cross-sections',R`A solid’s base is the region between $y=x^2$ and $y=4$. Cross-sections perpendicular to the $x$-axis are squares. Find the volume.`,
+ [n('512/15',{l:'Volume'})],R`Side $=4-x^2$ for $-2\le x\le2$: $\int_{-2}^2(4-x^2)^2dx=64-\tfrac{128}{3}+\tfrac{64}{5}=\tfrac{512}{15}$.`);
+A('6','6.4 Work (springs)',R`A force of $10$ N holds a spring $0.05$ m beyond its natural length. How much work stretches it from natural length to $0.15$ m beyond?`,
+ [n('9/4',{l:'Work (J)',x:0})],R`$k=\tfrac{10}{0.05}=200$ N/m. $W=\int_0^{0.15}200x\,dx=100(0.15)^2=2.25$ J.`);
+A('6','6.4 Work (cables)',R`A $50$-ft cable weighing $2$ lb/ft hangs from the top of a building. Find the work to wind up the whole cable, and the work to wind up just the top $25$ ft (the rest of the cable rises $25$ ft with it).`,
+ [n('2500',{l:'Whole cable (ft-lb)'}),n('1875',{l:'Top 25 ft (ft-lb)'})],
+ R`Whole: $\int_0^{50}2x\,dx=2500$. Top half: $\int_0^{25}2x\,dx=625$, plus lifting the bottom $50$ lb a distance of $25$ ft: $1250$. Total $1875$ — not half of $2500$.`);
+A('6','6.4 Work (pumping)',R`A cylindrical tank (radius $2$ m, height $5$ m) is full of water ($\rho g=9800$ N/m³). How much work pumps all the water out over the top?`,
+ [n('490000pi',{l:'Work (J)'})],R`A slice at height $y$ has volume $4\pi\,dy$ and is lifted $5-y$: $W=\int_0^5 9800\cdot4\pi(5-y)\,dy=39200\pi\cdot12.5=490000\pi$ J.`);
+
+Q.forEach((x,i)=>x.id=i);
+
+/* =====================================================================
+   App
+   ===================================================================== */
+const CH={all:'All chapters','4':'Ch 4 · Derivatives','5':'Ch 5 · Integrals','6':'Ch 6 · Applications'};
+const ORDER=['all','4','5','6'];
+const KEY='mat271e4';
+let S={f:'all',view:'quiz',pos:0,order:null,ans:{},padOpen:true,drafts:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffled=(a,seed)=>{const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const inF=x=>S.f==='all'||x.c===S.f;
+function deck(){const ids=Q.filter(inF).map(x=>x.id);if(S.order){const o=S.order.filter(i=>ids.includes(i));if(o.length===ids.length)return o}return ids}
+const $=id=>document.getElementById(id);
+
+const KEYS=[['π','π'],['e','e'],['θ','θ'],['∞','∞'],['±','±'],['√','√(#)'],['∛','∛(#)'],['xⁿ','^(#)'],['x²','^2'],['a/b','(#)/()'],['( )','(#)'],['|x|','|#|'],['·','*'],
+ ['sin','sin(#)'],['cos','cos(#)'],['tan','tan(#)'],['sec','sec(#)'],['csc','csc(#)'],['cot','cot(#)'],['sin⁻¹','arcsin(#)'],['cos⁻¹','arccos(#)'],['tan⁻¹','arctan(#)'],['ln','ln(#)'],['eˣ','e^(#)'],['+C','+C']];
+const pad=()=>`<details class="pad" id="pad" ${S.padOpen?'open':''}><summary>Math keyboard</summary>
+ <div class="keys">${KEYS.map(([l,ins],i)=>`<button class="key${l.length>3?' w':''}" data-key="${i}" aria-label="Insert ${l}">${l}</button>`).join('')}</div>
+ <p class="tip">Or just type: <code>3/4</code> <code>2pi/3</code> <code>sqrt(2)/2</code> <code>x^2</code> <code>e^(2x)</code> <code>ln(x)</code> <code>sin^2(x)</code> <code>arctan(x)</code> <code>|x|</code> <code>+C</code>. Check the preview: it shows how your answer is read (for example, <code>1/2x</code> means ½·x).</p></details>`;
+
+function side(){
+ const all=Q.filter(inF),done=all.filter(x=>S.ans[x.id]),right=done.filter(x=>S.ans[x.id].ok);
+ const pct=done.length?Math.round(100*right.length/done.length):0;
+ const meters=ORDER.slice(1).map(c=>{const g=Q.filter(x=>x.c===c),d=g.filter(x=>S.ans[x.id]),r=d.filter(x=>S.ans[x.id].ok).length;
+  return `<div class="meter"><div><b>${CH[c]}</b><span>${r}/${g.length}</span></div><div class="track"><i class="g" style="width:${100*r/g.length}%"></i><i class="r" style="width:${100*(d.length-r)/g.length}%"></i></div></div>`}).join('');
+ $('side').innerHTML=`<h2>Score</h2><div class="small">${CH[S.f]}</div><div class="big">${done.length?pct+'%':'–'}</div><div class="small">${right.length} correct of ${done.length} answered · ${all.length} total</div>${meters}
+ <div class="row"><button class="btn" id="shuf">Shuffle</button><button class="btn" id="miss" ${done.length-right.length?'':'disabled'}>Retry missed</button><button class="btn" id="reset">Reset</button></div>
+ <p class="note">Typed answers are checked by value, so any equivalent exact form counts (e.g. <code>2(√2−1)</code> = <code>2√2−2</code>). Progress is saved in this browser.</p>`}
+
+function quiz(){
+ const d=deck();if(!d.length){$('stage').innerHTML='<div class="card">No questions here.</div>';return}
+ S.pos=Math.min(Math.max(S.pos,0),d.length-1);const x=Q[d[S.pos]],a=S.ans[x.id];let body='';
+ if(x.parts){
+  const dr=a?a.vals:(S.drafts[x.id]||[]);
+  body=`<div class="parts">${x.parts.map((p,i)=>{const r=a&&a.res[i];
+   return `<div class="part"><label for="mi${i}">${tx(p.l||'Answer')}</label><div class="inrow"><input id="mi${i}" class="mi ${a?(r.ok?'ok':'no'):''}" data-p="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(dr[i]||'')}" ${a?'disabled':''}></div>
+   <div class="pv" id="pv${i}"><small>Reads as</small><span>${preview(dr[i]||'',p)}</span></div>
+   <div class="res ${a?(r.ok?'good':'bad'):''}" id="rs${i}" aria-live="polite">${a?(r.ok?'✓ Correct':'✗ '+(r.msg?esc(r.msg)+' ':'')+'Answer: '+tex(ansTex(p))):''}</div></div>`}).join('')}</div>`+
+  (a?'':`<div class="row" style="margin-top:16px"><button class="btn pri" id="check">Check</button><span class="small">or press Enter</span></div>`+pad());
+ }else{
+  const order=shuffled(x.o.map((_,i)=>i),x.id*97+13);
+  body=`<div class="opts">${order.map((oi,k)=>{let c='';if(a){if(oi===0)c='ok';else if(oi===a.pick)c='no'}
+   return `<button class="opt ${c}" data-o="${oi}" ${a?'disabled':''}><b>${'ABCD'[k]}</b><span>${tx(x.o[oi])}</span></button>`}).join('')}</div>`;
+ }
+ if(a)body+=`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'Correct!':x.parts?'Worked solution':'Not quite. Answer: '+tx(x.o[0])}</strong><p>${tx(x.e)}</p></div>`;
+ $('stage').innerHTML=`<article class="card in"><div class="meta"><span class="tag">${esc(x.tp)}</span><span class="n">${S.pos+1} / ${d.length}</span></div>
+ <div class="q">${tx(x.q)}</div>${body}
+ <div class="nav"><button class="btn" id="prev" ${S.pos?'':'disabled'}>← Previous</button><button class="btn pri" id="next" ${S.pos<d.length-1?'':'disabled'}>Next →</button></div></article>`;
+ if(x.parts&&!a&&!matchMedia('(pointer:coarse)').matches){const m=document.querySelector('.mi');if(m)m.focus()}}
+function review(){
+ $('stage').innerHTML=`<div class="card">${Q.filter(inF).map(x=>`<div class="rev"><div class="meta"><span class="tag">${esc(x.tp)}</span></div><div class="q">${tx(x.q)}</div>
+ <p class="ans">${x.parts?x.parts.map(p=>(p.l?tx(p.l)+': ':'')+tex(ansTex(p))).join(' &nbsp;·&nbsp; '):tx(x.o[0])}</p><p>${tx(x.e)}</p></div>`).join('')}</div>`}
+function render(){$('chips').innerHTML=ORDER.map(k=>`<button class="chip" data-f="${k}" aria-pressed="${S.f===k}">${CH[k]}</button>`).join('');
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));(S.view==='quiz'?quiz:review)();side();save()}
+
+function check(){
+ const x=Q[deck()[S.pos]];if(!x.parts||S.ans[x.id])return;
+ const vals=x.parts.map((_,i)=>$('mi'+i).value);let warned=false;const res=[];
+ x.parts.forEach((p,i)=>{const g=grade(p,vals[i]);const el=$('rs'+i);
+  if(g.warn){warned=true;el.className='res warn';el.textContent='⚠ '+g.warn}else{el.className='res';el.textContent='';res.push({ok:g.ok,msg:g.msg})}});
+ if(warned)return;
+ S.ans[x.id]={vals,res,ok:res.every(r=>r.ok)};delete S.drafts[x.id];render()}
+let lastMi=null;
+document.addEventListener('focusin',e=>{if(e.target.classList.contains('mi'))lastMi=e.target});
+document.addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('mi'))return;
+ const x=Q[deck()[S.pos]],i=+t.dataset.p;$('pv'+i).querySelector('span').innerHTML=preview(t.value,x.parts[i]);
+ const r=$('rs'+i);if(r.classList.contains('warn')){r.className='res';r.textContent=''}
+ (S.drafts[x.id]=S.drafts[x.id]||[])[i]=t.value;save()});
+document.addEventListener('toggle',e=>{if(e.target.id==='pad'){S.padOpen=e.target.open;save()}},true);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.key!=null){const ins=KEYS[+t.dataset.key][1];const inp=lastMi&&document.body.contains(lastMi)&&!lastMi.disabled?lastMi:document.querySelector('.mi:not(:disabled)');if(!inp)return;
+  const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??s,sel=inp.value.slice(s,en);
+  let text=ins,caret=ins.indexOf('#');if(caret>=0){text=ins.replace('#',sel);caret+=sel.length}else caret=text.length;
+  inp.value=inp.value.slice(0,s)+text+inp.value.slice(en);inp.focus();inp.setSelectionRange(s+caret,s+caret);inp.dispatchEvent(new Event('input',{bubbles:true}));return}
+ if(t.dataset.f){S.f=t.dataset.f;S.pos=0;S.order=null;render();return}
+ if(t.dataset.v){S.view=t.dataset.v;render();return}
+ if(t.dataset.o!=null){const x=Q[deck()[S.pos]];if(S.ans[x.id])return;const oi=+t.dataset.o;S.ans[x.id]={pick:oi,ok:oi===0};render();return}
+ if(t.id==='check'){check();return}
+ if(t.id==='prev'||t.id==='next'){S.pos+=t.id==='next'?1:-1;render();window.scrollTo({top:$('stage').offsetTop-20});return}
+ if(t.id==='shuf'){S.order=shuffled(Q.filter(inF).map(x=>x.id),Date.now()%1e9);S.pos=0;S.view='quiz';render()}
+ if(t.id==='miss'){const m=Q.filter(inF).filter(x=>S.ans[x.id]&&!S.ans[x.id].ok).map(x=>x.id);m.forEach(i=>delete S.ans[i]);
+  S.order=[...m,...Q.filter(inF).map(x=>x.id).filter(i=>!m.includes(i))];S.pos=0;S.view='quiz';render()}
+ if(t.id==='reset'){S.ans={};S.drafts={};S.pos=0;S.order=null;render()}});
+document.addEventListener('keydown',e=>{
+ if(S.view!=='quiz')return;
+ if(e.target.classList&&e.target.classList.contains('mi')){if(e.key==='Enter'){e.preventDefault();check()}return}
+ if(e.target.matches('input,textarea'))return;
+ const x=Q[deck()[S.pos]];
+ if(!x.parts){const i='ABCD1234'.indexOf(e.key.toUpperCase());if(i>=0){const b=[...document.querySelectorAll('.opt')][i%4];if(b&&!b.disabled)b.click()}}
+ if(e.key==='ArrowRight'){const b=$('next');if(b&&!b.disabled)b.click()}
+ if(e.key==='ArrowLeft'){const b=$('prev');if(b&&!b.disabled)b.click()}});
+render();
+window.__mathTest={parse,ev,tl,grade,Q};
+}
+</script>
+</body>
+</html>
