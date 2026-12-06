@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPA 111 Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, focused study tool; typed answers graded like the real exam (accents count).
+   IDEA: a doorway (portal) of deep teal with a marigold accent.
+   PICTURE: the working quiz card, with inline blanks and a Spanish-letter tray.
+   COLOUR and TYPE: deep teal band, white page, marigold accent; Familjen Grotesk + Source Sans 3.
+   LAYOUT: header band with section filters, quiz card left, score right; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#081b1f);--ink:light-dark(#10262b,#e6f3f4);--mute:light-dark(#4f6a70,#9fb9be);
+--band:light-dark(#0d5866,#0a3640);--bandInk:#effbfc;
+--card:light-dark(#f6fbfb,#0e252a);--line:light-dark(#d6e6e8,#20424a);
+--pri:light-dark(#0d5866,#6cc8d6);--acc:light-dark(#b97800,#f7b733);
+--ok:light-dark(#127a4a,#5ad69a);--okBg:light-dark(#e6f6ee,#123526);
+--no:light-dark(#b3261e,#ff8a80);--noBg:light-dark(#fdecea,#3d1a1a);
+--warn:light-dark(#8a5a00,#f7c76a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+header.band{background:var(--band);color:var(--bandInk);padding-bottom:clamp(56px,7vw,84px)}
+header h1{font-size:clamp(32px,5vw,46px)}
+header p{margin:.5em 0 0;max-width:64ch;opacity:.88}
+.crumbs{font-size:15px;margin-bottom:14px;opacity:.85}.crumbs a{color:var(--bandInk);display:inline-block;padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--bandInk);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bandInk);color:#0d5866;border-color:var(--bandInk)}
+.chip:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:-56px auto 0;padding:0 max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 10px 30px -18px rgba(5,50,60,.45)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.tag{font-weight:700;color:var(--pri)}
+.meta .n{margin-left:auto;font-variant-numeric:tabular-nums}
+.how{font-size:15px;color:var(--mute);margin:12px 0 0}
+.q{font-size:clamp(19px,2.2vw,22px);font-weight:600;margin:14px 0 18px;line-height:1.9}
+.blank{font:600 18px "Source Sans 3",sans-serif;width:9.5em;max-width:100%;min-height:40px;padding:4px 10px;margin:0 2px;border:0;border-bottom:2.5px solid var(--pri);border-radius:6px 6px 0 0;background:var(--bg);color:var(--ink)}
+.blank.ok{border-color:var(--ok);background:var(--okBg)}.blank.no{border-color:var(--no);background:var(--noBg)}
+.fix{display:inline-block;font-size:15px;font-weight:700;color:var(--ok);margin:0 6px 0 2px}
+.listen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.script{margin:0 0 18px;padding:12px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:17px}
+.script p{margin:.25em 0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--noBg)}.opt.no b{background:var(--no);color:#fff}
+.exp{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--pri)}
+.exp strong{display:block;margin-bottom:2px}
+.exp.good strong{color:var(--ok)}.exp.bad strong{color:var(--no)}
+.near{color:var(--warn);font-weight:700}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tray{margin-top:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.tray summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:700;list-style:none}
+.tray summary::before{content:"▸";margin-right:8px;transition:transform .15s}.tray[open] summary::before{transform:rotate(90deg)}
+.tray summary::-webkit-details-marker{display:none}
+.keys{display:flex;flex-wrap:wrap;gap:8px;padding:4px 14px 14px}
+.key{font:600 20px "Source Sans 3",sans-serif;width:48px;height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.key:hover{border-color:var(--pri)}
+.tip{font-size:14px;color:var(--mute);padding:0 14px 12px;margin:0}
+.toast{font-size:14px;color:var(--ok);font-weight:700;min-height:1.4em;padding:0 14px 10px}
+aside .card{padding:22px}
+aside h2{font-size:20px;margin-bottom:4px}
+.big{font:700 clamp(40px,5vw,52px)/1 "Familjen Grotesk",sans-serif;color:var(--pri);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+.meter{margin-top:14px}.meter div:first-child{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.meter span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:5px;display:flex}
+.track i{display:block;height:100%}
+.track .g{background:var(--ok)}.track .r{background:var(--no)}
+aside .row{margin-top:18px}aside .btn{flex:1 1 120px}
+.views{display:flex;margin-bottom:18px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.views button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--pri);color:var(--bg)}
+.rev{border-top:1px solid var(--line);padding:18px 0}.rev:first-of-type{border-top:0;padding-top:0}
+.rev .q{font-size:18px;margin:6px 0 8px;line-height:1.5}
+.rev .ans{color:var(--ok);font-weight:700}
+.rev p{margin:.3em 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card.in{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <nav class="crumbs"><a href="../../">Practice Hub</a> / <a href="../">SPA 111</a> / Final</nav>
+  <h1>SPA 111 · Final written exam practice</h1>
+  <p>Built from your Final Written Exam format, vocabulary list and grammar practices (Portales 2.0, Lecciones 1–5, focus on 4–5). Typed answers are graded like the exam: spelling and accents count.</p>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <section>
+    <div class="views" id="views"><button data-v="quiz" aria-pressed="true">Quiz me</button><button data-v="review" aria-pressed="false">Review all answers</button></div>
+    <div id="stage"></div>
+  </section>
+  <aside><div class="card" id="side"></div></aside>
+</main>
+<script>
+{
+/* ---------- question bank ---------- */
+/* T(section, sentence with ___ blanks, [[accepted answers for blank 1], ...], explanation) */
+const T=(c,s,a,e)=>({c,s,a,e,typed:1});
+/* M(section, prompt, options, correct index, explanation, audio text, fixed order) */
+const M=(c,q,o,a,e,say,fixed)=>({c,q,o,a,e,say,fixed});
+const CONV=["Ana: Hola, Pablo. ¿Qué tal?","Pablo: Bien, gracias. Estoy muy contento porque mañana voy de vacaciones a Puerto Rico.","Ana: ¡Qué bien! ¿Vas en avión?","Pablo: Sí. El avión sale a las nueve de la mañana. Ahora estoy haciendo las maletas.","Ana: ¿Qué piensas hacer allí?","Pablo: Quiero ir a la playa, nadar y bucear. Mi hermana prefiere visitar monumentos.","Ana: ¿Qué tiempo hace en Puerto Rico en julio?","Pablo: Hace mucho calor y mucho sol.","Ana: ¡Buen viaje!"];
+const CF=['Cierto','Falso'];
+const Q=[
+// ---------- Listening Part 1: true/false ----------
+M('l1',"Pablo está triste.",CF,1,"Falso. Pablo dice: “Estoy muy contento.”",'conv',1),
+M('l1',"Pablo va a Puerto Rico en barco.",CF,1,"Falso. Ana pregunta “¿Vas en avión?” y Pablo dice que sí.",'conv',1),
+M('l1',"El avión sale por la mañana.",CF,0,"Cierto. “El avión sale a las nueve de la mañana.”",'conv',1),
+M('l1',"Pablo quiere bucear en Puerto Rico.",CF,0,"Cierto. “Quiero ir a la playa, nadar y bucear.”",'conv',1),
+M('l1',"La hermana de Pablo prefiere nadar.",CF,1,"Falso. Su hermana prefiere visitar monumentos.",'conv',1),
+// ---------- Listening Part 2: best response ----------
+M('l2',"¿Cómo estás hoy?",["Estoy muy bien, gracias.","Soy de México.","Tengo veinte años.","Es la una."],0,"¿Cómo estás? asks how you feel → estar + condition.","¿Cómo estás hoy?"),
+M('l2',"¿Qué tiempo hace?",["Hace fresco y está nublado.","Es el diez de abril.","Voy en tren.","Son las tres."],0,"¿Qué tiempo hace? asks about the weather.","¿Qué tiempo hace?"),
+M('l2',"¿Cuál es la fecha de hoy?",["Es el primero de octubre.","Hace buen tiempo.","Estoy cansado.","Son las dos y media."],0,"La fecha = the date. Use el primero for the 1st.","¿Cuál es la fecha de hoy?"),
+M('l2',"¿A qué hora almuerzas?",["Almuerzo a las doce y media.","Almuerzo en la cafetería.","Prefiero el café.","Duermo ocho horas."],0,"¿A qué hora? asks for a time. Almorzar is o:ue → almuerzo.","¿A qué hora almuerzas?"),
+M('l2',"¿Adónde vas este fin de semana?",["Voy al campo para acampar.","Vengo de la biblioteca.","Estoy de buen humor.","Tengo un pasaje."],0,"¿Adónde? = where to. Answer with ir a + place.","¿Adónde vas este fin de semana?"),
+M('l2',"¿Qué quieres hacer en tus ratos libres?",["Quiero leer una revista y pasear.","Tengo mucha prisa.","Mi pasaporte está en la maleta.","Es mi primo."],0,"Ratos libres = free time. Answer with an activity.","¿Qué quieres hacer en tus ratos libres?"),
+M('l2',"¿Tienes la llave de la habitación?",["Sí, la tengo.","Sí, tengo frío.","No, es individual.","Sí, estoy en la planta baja."],0,"La llave is feminine, so the direct object pronoun is la: Sí, la tengo.","¿Tienes la llave de la habitación?"),
+M('l2',"¿Cuántos hermanos tienes?",["Tengo dos hermanos y una hermana.","Tengo diecinueve años.","Son muy simpáticos.","Vivo con mis padres."],0,"¿Cuántos? asks how many.","¿Cuántos hermanos tienes?"),
+M('l2',"¿En qué piso está tu habitación?",["Está en el quinto piso.","Es una habitación doble.","Está muy limpia.","Hay cinco camas."],0,"¿En qué piso? = on which floor → an ordinal number.","¿En qué piso está tu habitación?"),
+M('l2',"¿Qué estás haciendo ahora mismo?",["Estoy escuchando música.","Escucho música los sábados.","Voy a escuchar música.","Estoy cansado de estudiar."],0,"Ahora mismo + estar + -ando/-iendo = the present progressive (happening right now).","¿Qué estás haciendo ahora mismo?"),
+// ---------- Listening Part 3: odd one out ----------
+M('l3',"Which word doesn't fit?",["verano","enero","marzo","octubre"],0,"Enero, marzo and octubre are months; verano is a season.","enero. marzo. verano. octubre."),
+M('l3',"Which word doesn't fit?",["el ascensor","la playa","el mar","la tabla de surf"],0,"Playa, mar and tabla de surf go with the beach; el ascensor is in a hotel.","la playa. el mar. la tabla de surf. el ascensor."),
+M('l3',"Which word doesn't fit?",["triste","contento","alegre","feliz"],0,"Contento, alegre and feliz all mean happy; triste means sad.","contento. alegre. feliz. triste."),
+M('l3',"Which word doesn't fit?",["la iglesia","el baloncesto","el béisbol","el tenis"],0,"The others are sports.","el baloncesto. el béisbol. el tenis. la iglesia."),
+M('l3',"Which word doesn't fit?",["la maleta","la madre","el tío","el primo"],0,"The others are family members.","la madre. el tío. el primo. la maleta."),
+M('l3',"Which word doesn't fit?",["la pizarra","el aeropuerto","el avión","el pasaporte"],0,"The others are about air travel; la pizarra is in a classroom.","el aeropuerto. el avión. el pasaporte. la pizarra."),
+M('l3',"Which word doesn't fit?",["Tengo hambre.","Hace calor.","Hace sol.","Está nublado."],0,"The others describe the weather.","Hace calor. Hace sol. Está nublado. Tengo hambre."),
+M('l3',"Which word doesn't fit?",["el caballo","el lápiz","la pluma","el cuaderno"],0,"The others are school supplies.","el lápiz. la pluma. el cuaderno. el caballo."),
+M('l3',"Which word doesn't fit?",["noviembre","primero","segundo","tercero"],0,"The others are ordinal numbers.","primero. segundo. tercero. noviembre."),
+M('l3',"Which word doesn't fit?",["el domingo","el invierno","la primavera","el otoño"],0,"The others are seasons; domingo is a day of the week.","el invierno. la primavera. el otoño. el domingo."),
+// ---------- Grammar Part 1: ser / estar / tener ----------
+T('g1',"Mi hermana ___ muy cansada hoy porque trabaja mucho.",[["está"]],"Estar for a temporary condition (cansada)."),
+T('g1',"Nosotros ___ de Costa Rica.",[["somos"]],"Ser for origin (ser de)."),
+T('g1',"¿Cuántos años ___ tu abuelo?",[["tiene"]],"Age uses tener: tener... años."),
+T('g1',"Yo ___ mucho frío. ¿Puedes cerrar la ventana?",[["tengo"]],"Tener frío = to be cold (a person)."),
+T('g1',"La biblioteca ___ al lado del estadio.",[["está"]],"Estar for location."),
+T('g1',"¿Qué hora ___? ___ la una y media.",[["es"],["es"]],"Time uses ser. La una is singular → es (otherwise son las dos, son las tres...)."),
+T('g1',"Mis primos ___ muy simpáticos y trabajadores.",[["son"]],"Ser for personality and characteristics."),
+T('g1',"Tú ___ razón; el examen es mañana.",[["tienes"]],"Tener razón = to be right."),
+T('g1',"Los estudiantes ___ nerviosos antes del examen final.",[["están"]],"Estar for emotions and feelings."),
+T('g1',"Hoy ___ el cinco de diciembre.",[["es"]],"Dates use ser."),
+T('g1',"Quiero ___ de vacaciones en julio.",[["estar"]],"After querer, use the infinitive. Estar de vacaciones = to be on vacation."),
+T('g1',"Ustedes ___ que estudiar para la prueba.",[["tienen"]],"Tener que + infinitive = to have to do something."),
+T('g1',"La puerta del museo ___ cerrada los lunes.",[["está"]],"Estar + cerrado/abierto describes a condition."),
+T('g1',"¿De quién ___ la mochila? ___ de Carlos.",[["es"],["es"]],"Possession uses ser de."),
+T('g1',"Yo ___ estudiante de la universidad y ___ en clase ahora.",[["soy"],["estoy"]],"Ser for identity/occupation; estar for location."),
+T('g1',"Mi novia ___ enojada porque llego tarde.",[["está"]],"Estar for emotions (enojada)."),
+T('g1',"Nosotras ___ sed después del partido de fútbol.",[["tenemos"]],"Tener sed = to be thirsty."),
+T('g1',"La clase de química ___ difícil pero interesante.",[["es"]],"Ser for characteristics of things."),
+T('g1',"¿Dónde ___ tus padres ahora? ___ en el aeropuerto.",[["están"],["están"]],"Estar for location."),
+T('g1',"Ella ___ prisa porque el autobús sale a las ocho.",[["tiene"]],"Tener prisa = to be in a hurry."),
+T('g1',"Mis hermanos quieren ___ ingenieros.",[["ser"]],"Infinitive after querer. Professions use ser."),
+T('g1',"Tú ___ muy alegre hoy, ¿no?",[["estás"]],"Estar for how someone feels today."),
+T('g1',"El hotel ___ muy grande y las habitaciones ___ limpias.",[["es"],["están"]],"Ser for the hotel's size (a characteristic); estar for the rooms' current condition (limpias)."),
+T('g1',"Yo ___ miedo de los aviones.",[["tengo"]],"Tener miedo (de) = to be afraid (of)."),
+T('g1',"¿___ sueño? Son las once de la noche.",[["tienes"]],"Tener sueño = to be sleepy. The tú form is tienes."),
+// ---------- Grammar Part 2: choose and conjugate ----------
+T('g2',"Yo ___ (salir / poner / traer) la mochila en la mesa.",[["pongo"]],"Poner = to put. Yo form is irregular: pongo."),
+T('g2',"Los niños ___ (dormir / pedir / jugar) al baloncesto en el parque.",[["juegan"]],"Jugar is u:ue → juegan."),
+T('g2',"Mi abuela no ___ (oír / ver / hacer) bien; debes hablar más alto.",[["oye"]],"Oír = to hear: oigo, oyes, oye, oímos, oyen."),
+T('g2',"¿Tú ___ (recordar / almorzar / volver) en la cafetería a las doce?",[["almuerzas"]],"Almorzar is o:ue → almuerzas."),
+T('g2',"Nosotros ___ (empezar / cerrar / preferir) ir a la playa cuando hace calor.",[["preferimos"]],"Preferir is e:ie, but nosotros has no stem change → preferimos."),
+T('g2',"Yo siempre ___ (decir / contar / seguir) la verdad.",[["digo"]],"Decir la verdad = to tell the truth. Yo form: digo."),
+T('g2',"El museo ___ (cerrar / mostrar / perder) a las cinco de la tarde.",[["cierra"]],"Cerrar is e:ie → cierra."),
+T('g2',"Yo ___ (hacer / traer / ver) la tarea en la biblioteca.",[["hago"]],"Hacer la tarea. Yo form: hago."),
+T('g2',"Mis amigos ___ (venir / querer / poder) a mi casa el sábado.",[["vienen"]],"Venir = to come: vengo, vienes, viene, venimos, vienen."),
+T('g2',"Ella ___ (pedir / repetir / seguir) un pasaje de ida y vuelta.",[["pide"]],"Pedir = to ask for; e:i → pide."),
+T('g2',"¿Ustedes ___ (entender / encontrar / mostrar) la lección?",[["entienden"]],"Entender is e:ie → entienden."),
+T('g2',"Yo ___ (salir / suponer / oír) de casa a las siete.",[["salgo"]],"Salir de = to leave (from). Yo form: salgo."),
+T('g2',"Nosotros ___ (poder / volver / dormir) del campo el domingo.",[["volvemos"]],"Volver is o:ue, but nosotros has no stem change → volvemos."),
+T('g2',"Yo ___ (traer / salir / oír) mi pasaporte al aeropuerto.",[["traigo"]],"Traer = to bring. Yo form: traigo."),
+T('g2',"¿Cuántas horas ___ (dormir / contar / almorzar) tú?",[["duermes"]],"Dormir is o:ue → duermes."),
+T('g2',"Mi hermano siempre ___ (perder / querer / pensar) las llaves.",[["pierde"]],"Perder = to lose; e:ie → pierde."),
+T('g2',"Yo ___ (ver / oír / ir) películas los viernes.",[["veo"]],"Ver películas. Yo form: veo (no accent)."),
+T('g2',"Hoy ___ (llover / nevar / hacer) mucho viento.",[["hace"]],"Weather with viento, sol, calor, frío uses hace."),
+T('g2',"En el invierno, ___ (nevar / llover / pescar) mucho en las montañas.",[["nieva"]],"Nevar is e:ie → nieva. (Llover would be llueve, but snow fits invierno and montañas.)"),
+T('g2',"¿Tú ___ (pensar / pedir / perder) ir de excursión mañana?",[["piensas"]],"Pensar + infinitive = to intend/plan to; e:ie → piensas."),
+T('g2',"Yo ___ (ir / ver / hacer) al gimnasio todos los días.",[["voy"]],"Ir a + place. Ir: voy, vas, va, vamos, van."),
+T('g2',"Mis padres ___ (querer / cerrar / empezar) viajar a España.",[["quieren"]],"Querer + infinitive; e:ie → quieren."),
+T('g2',"La película ___ (comenzar / almorzar / encontrar) a las ocho.",[["comienza"]],"Comenzar is e:ie → comienza."),
+T('g2',"Yo no ___ (recordar / almorzar / jugar) el nombre del hotel.",[["recuerdo"]],"Recordar = to remember; o:ue → recuerdo."),
+T('g2',"¿Qué ___ (hacer / oír / salir) ustedes los fines de semana?",[["hacen"]],"¿Qué hacen? = What do you do?"),
+T('g2',"Prefiero ___ (pescar / nevar / llover) en el mar.",[["pescar"]],"After prefiero, use the infinitive."),
+T('g2',"Nosotros ___ (repetir / pedir / seguir) las palabras nuevas en clase.",[["repetimos"]],"Repetir is e:i, but nosotros has no stem change → repetimos."),
+T('g2',"Yo ___ (seguir / contar / pedir) el mapa para llegar al hotel.",[["sigo"]],"Seguir = to follow. Yo form: sigo (the u drops)."),
+T('g2',"Tú ___ (mostrar / contar / recordar) las fotos de las vacaciones a tus amigos.",[["muestras"]],"Mostrar = to show; o:ue → muestras."),
+T('g2',"Yo ___ (conseguir / dormir / oír) los pasajes en el aeropuerto.",[["consigo"]],"Conseguir = to get; e:i, and the yo form drops the u: consigo.")
+];
+
+/* ---------- helpers ---------- */
+Q.forEach((x,i)=>x.id=i);
+const SEC={l1:'Listening 1 · Cierto o falso',l2:'Listening 2 · Best response',l3:'Listening 3 · Odd one out',g1:'Grammar 1 · Ser, estar, tener',g2:'Grammar 2 · Verbs'};
+const ORDER=['all','l1','l2','l3','g1','g2'];
+const CH={all:'All sections',l1:'Listening 1',l2:'Listening 2',l3:'Listening 3',g1:'Grammar 1',g2:'Grammar 2'};
+const HOW={l1:'Listen to the conversation, then decide if the statement is cierto or falso.',l2:'Listen to the question and choose the best response.',l3:'Listen to the four words and choose the one that doesn’t fit.',g1:'Write the correct present-tense form (or infinitive) of ser, estar or tener. Accents count.',g2:'Choose the verb that makes sense and write its present-tense form (or infinitive). Accents count.'};
+const KEY='spa111final';
+let S={f:'all',view:'quiz',pos:0,order:null,ans:{},show:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffled=(a,seed)=>{const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const inFilter=x=>S.f==='all'||x.c===S.f;
+function deck(){const ids=Q.filter(inFilter).map(x=>x.id);if(S.order){const o=S.order.filter(i=>ids.includes(i));if(o.length===ids.length)return o}return ids}
+const $=id=>document.getElementById(id);
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/^[¿¡]+|[.!?¿¡,]+$/g,'');
+const bare=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- speech ---------- */
+const synth=window.speechSynthesis;let esVoice=null;
+function pickVoice(){if(!synth)return;const v=synth.getVoices().filter(v=>/^es/i.test(v.lang));esVoice=v.find(v=>/es-(MX|US|419)/i.test(v.lang))||v[0]||null}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function speak(text,slow){if(!synth)return false;synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=esVoice?esVoice.lang:'es-MX';if(esVoice)u.voice=esVoice;u.rate=slow?.7:.95;synth.speak(u);return true}
+const sayText=x=>x.say==='conv'?CONV.map(l=>l.replace(/^\w+: /,'')).join(' '):x.say;
+
+/* ---------- render ---------- */
+function chips(){$('chips').innerHTML=ORDER.map(k=>`<button class="chip" data-f="${k}" aria-pressed="${S.f===k}">${CH[k]}</button>`).join('')}
+function side(){
+ const all=Q.filter(inFilter),done=all.filter(x=>S.ans[x.id]),right=done.filter(x=>S.ans[x.id].ok);
+ const pct=done.length?Math.round(100*right.length/done.length):0;
+ const meters=ORDER.slice(1).map(c=>{const g=Q.filter(x=>x.c===c),d=g.filter(x=>S.ans[x.id]),r=d.filter(x=>S.ans[x.id].ok).length;
+  return `<div class="meter"><div><b>${SEC[c]}</b><span>${r}/${g.length}</span></div><div class="track"><i class="g" style="width:${100*r/g.length}%"></i><i class="r" style="width:${100*(d.length-r)/g.length}%"></i></div></div>`}).join('');
+ $('side').innerHTML=`<h2>Tu puntuación</h2><div class="small">${CH[S.f]}</div><div class="big">${done.length?pct+'%':'–'}</div><div class="small">${right.length} correct of ${done.length} answered · ${all.length} total</div>${meters}
+ <div class="row"><button class="btn" id="shuf">Shuffle</button><button class="btn" id="miss" ${done.length-right.length?'':'disabled'}>Retry missed</button><button class="btn" id="reset">Reset</button></div>
+ <p class="note">Listening uses your browser's Spanish voice; use “Show text” if you have none. Progress is saved in this browser.</p>`;
+}
+const LETTERS=['á','é','í','ó','ú','ü','ñ','¿','¡','Á','É','Í','Ó','Ú','Ñ'];
+const tray=()=>`<details class="tray" id="tray" ${S.trayOpen?'open':''}><summary>Spanish letters (á é í ó ú ñ ¿ ¡)</summary>
+ <div class="keys">${LETTERS.map(l=>`<button class="key" data-k="${l}" aria-label="Insert ${l}">${l}</button>`).join('')}</div>
+ <p class="tip">Tap a letter to type it into the blank you were in. It's also copied, so you can paste it with Ctrl+V.</p><div class="toast" id="toast" aria-live="polite"></div></details>`;
+function listenBlock(x){
+ const shown=S.show[x.say==='conv'?'conv':x.id];
+ const script=x.say==='conv'?CONV.map(l=>`<p>${esc(l)}</p>`).join(''):`<p>${esc(x.say)}</p>`;
+ return `<div class="listen"><button class="btn pri" data-say="${x.id}">▶ Escuchar</button><button class="btn" data-slow="${x.id}">Más despacio</button><button class="btn" data-show="${x.say==='conv'?'conv':x.id}">${shown?'Hide text':'Show text'}</button></div>${shown?`<div class="script">${script}</div>`:''}`;
+}
+function quiz(){
+ const d=deck();if(!d.length){$('stage').innerHTML='<div class="card">No questions here.</div>';return}
+ S.pos=Math.min(Math.max(S.pos,0),d.length-1);const x=Q[d[S.pos]],a=S.ans[x.id];
+ let body='';
+ if(x.typed){
+  const parts=x.s.split('___');
+  const vals=a?a.vals:[];
+  let html=parts.map((p,i)=>esc(p)+(i<parts.length-1?`<input class="blank ${a?(a.res[i]?'ok':'no'):''}" data-b="${i}" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank ${i+1}" value="${esc(vals[i]||'')}" ${a?'disabled':''}>`+(a&&!a.res[i]?`<span class="fix">${esc(x.a[i][0])}</span>`:''):'')).join('');
+  body=`<p class="q">${html}</p>`+(a?'':`<div class="row"><button class="btn pri" id="check">Check</button><span class="small">or press Enter</span></div>`)+tray()+
+   (a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'¡Correcto!':'Not quite. Answer: '+x.a.map(z=>z[0]).join(' / ')}</strong>${a.near.some(Boolean)?'<span class="near">Spelling is right but an accent is missing or wrong — on the exam that counts as wrong. </span>':''}${esc(x.e)}</div>`:'');
+ }else{
+  const order=x.fixed?x.o.map((_,i)=>i):shuffled(x.o.map((_,i)=>i),x.id*97+13);
+  body=listenBlock(x)+`<p class="q" style="line-height:1.4">${esc(x.q)}</p><div class="opts">${order.map((oi,k)=>{let c='';if(a){if(oi===x.a)c='ok';else if(oi===a.pick)c='no'}
+   return `<button class="opt ${c}" data-o="${oi}" ${a?'disabled':''}><b>${'ABCD'[k]}</b><span>${esc(x.o[oi])}</span></button>`}).join('')}</div>`+
+   (a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'¡Correcto!':'Not quite. Answer: '+esc(x.o[x.a])}</strong>${esc(x.e)}</div>`:'');
+ }
+ $('stage').innerHTML=`<article class="card in"><div class="meta"><span class="tag">${SEC[x.c]}</span><span class="n">${S.pos+1} / ${d.length}</span></div><p class="how">${HOW[x.c]}</p>
+ ${body}
+ <div class="nav"><button class="btn" id="prev" ${S.pos?'':'disabled'}>← Anterior</button><button class="btn pri" id="next" ${S.pos<d.length-1?'':'disabled'}>Siguiente →</button></div></article>`;
+ if(x.typed&&!a){const f=document.querySelector('.blank');if(f&&!matchMedia('(pointer:coarse)').matches)f.focus()}
+}
+function review(){
+ const d=Q.filter(inFilter);
+ $('stage').innerHTML=`<div class="card">${d.map(x=>{
+  if(x.typed){let i=0;const s=esc(x.s).replace(/___/g,()=>`<span class="ans">${esc(x.a[i++][0])}</span>`);return `<div class="rev"><div class="meta"><span class="tag">${SEC[x.c]}</span></div><p class="q">${s}</p><p>${esc(x.e)}</p></div>`}
+  const script=x.say==='conv'?'Conversation: '+CONV.join(' '):'Audio: '+x.say;
+  return `<div class="rev"><div class="meta"><span class="tag">${SEC[x.c]}</span></div><p class="small">${esc(script)}</p><h3 class="q">${esc(x.q)}</h3><p class="ans">${esc(x.o[x.a])}</p><p>${esc(x.e)}</p></div>`}).join('')}</div>`;
+}
+function render(){chips();document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));(S.view==='quiz'?quiz:review)();side();save()}
+
+/* ---------- grading ---------- */
+function check(){
+ const x=Q[deck()[S.pos]];if(S.ans[x.id])return;
+ const ins=[...document.querySelectorAll('.blank')],vals=ins.map(i=>i.value);
+ if(vals.every(v=>!v.trim())){ins[0].focus();return}
+ const res=vals.map((v,i)=>x.a[i].some(ok=>norm(v)===norm(ok)));
+ const near=vals.map((v,i)=>!res[i]&&x.a[i].some(ok=>bare(v)===bare(ok)));
+ S.ans[x.id]={vals,res,near,ok:res.every(Boolean)};render();
+}
+let lastBlank=null;
+document.addEventListener('focusin',e=>{if(e.target.classList.contains('blank'))lastBlank=e.target});
+document.addEventListener('toggle',e=>{if(e.target.id==='tray'){S.trayOpen=e.target.open;save()}},true);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.k){
+  const ch=t.dataset.k,inp=lastBlank&&document.body.contains(lastBlank)&&!lastBlank.disabled?lastBlank:document.querySelector('.blank:not(:disabled)');
+  if(inp){const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+ch+inp.value.slice(en);inp.focus();inp.setSelectionRange(s+1,s+1)}
+  try{navigator.clipboard.writeText(ch).catch(()=>{})}catch(err){}
+  const tt=$('toast');if(tt)tt.textContent=(inp?'Typed':'Copied')+' '+ch;
+  return;
+ }
+ if(t.dataset.f){S.f=t.dataset.f;S.pos=0;S.order=null;render();return}
+ if(t.dataset.v){S.view=t.dataset.v;render();return}
+ if(t.dataset.o!=null){const x=Q[deck()[S.pos]];if(S.ans[x.id])return;const oi=+t.dataset.o;S.ans[x.id]={pick:oi,ok:oi===x.a};render();return}
+ if(t.dataset.say!=null||t.dataset.slow!=null){const x=Q[+(t.dataset.say??t.dataset.slow)];if(!speak(sayText(x),t.dataset.slow!=null)){S.show[x.say==='conv'?'conv':x.id]=1;render()}return}
+ if(t.dataset.show){S.show[t.dataset.show]=!S.show[t.dataset.show];render();return}
+ if(t.id==='check'){check();return}
+ if(t.id==='prev'||t.id==='next'){if(synth)synth.cancel();S.pos+=t.id==='next'?1:-1;render();window.scrollTo({top:$('stage').offsetTop-20})}
+ if(t.id==='shuf'){S.order=shuffled(Q.filter(inFilter).map(x=>x.id),Date.now()%1e9);S.pos=0;S.view='quiz';render()}
+ if(t.id==='miss'){const m=Q.filter(inFilter).filter(x=>S.ans[x.id]&&!S.ans[x.id].ok).map(x=>x.id);m.forEach(i=>delete S.ans[i]);
+  const rest=Q.filter(inFilter).map(x=>x.id).filter(i=>!m.includes(i));S.order=[...m,...rest];S.pos=0;S.view='quiz';render()}
+ if(t.id==='reset'){S.ans={};S.pos=0;S.order=null;render()}
+});
+document.addEventListener('keydown',e=>{
+ if(S.view!=='quiz')return;
+ if(e.target.classList&&e.target.classList.contains('blank')){if(e.key==='Enter'){e.preventDefault();check()}return}
+ if(e.target.matches('input,textarea'))return;
+ const x=Q[deck()[S.pos]];
+ if(!x.typed){const i='ABCD1234'.indexOf(e.key.toUpperCase());if(i>=0){const b=[...document.querySelectorAll('.opt')][i%4];if(b&&!b.disabled)b.click()}}
+ if(e.key==='ArrowRight'){const b=$('next');if(b&&!b.disabled)b.click()}
+ if(e.key==='ArrowLeft'){const b=$('prev');if(b&&!b.disabled)b.click()}
+});
+render();
+}
+</script>
+</body>
+</html>
