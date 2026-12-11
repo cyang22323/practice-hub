@@ -1,6 +1,6 @@
 # Practice Hub
 
-Exam practice quizzes, organized by course. Served with GitHub Pages at https://cyang22323.github.io/practice-hub/ and linked from the Practice Hub button on https://ecyang.com.
+Exam practice quizzes, organized by course. Served with GitHub Pages at https://ecyang.com/practice-hub/ and linked from the Teleporter button on https://ecyang.com.
 
 ## Layout
 
