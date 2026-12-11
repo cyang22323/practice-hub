@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO 111 Final Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Cumulative final exam quiz. Same stained-slide theme and engine as the other BIO 111 quizzes. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c1f);--ink:light-dark(#1b1530,#efeaf8);--mute:light-dark(#5d5675,#b3a9c9);
+--band:light-dark(#3b2470,#24163f);--bandInk:#f5f0ff;
+--card:light-dark(#faf8ff,#1b1430);--line:light-dark(#e3ddf0,#352a52);
+--pat:light-dark(#5b3bb0,#a98bff);--mat:light-dark(#e0457b,#ff6f9c);--acc:light-dark(#e0457b,#ff6f9c);
+--ok:light-dark(#127a4a,#5ad69a);--okBg:light-dark(#e6f6ee,#123526);
+--no:light-dark(#b3261e,#ff8a80);--noBg:light-dark(#fdecea,#3d1a1a);--warn:light-dark(#8a5a00,#f7c76a);
+--cyto:light-dark(#fdf3f7,#24183a);--mem:light-dark(#b9a3e3,#6a559a);--chr:light-dark(#4a2a99,#c4adff);--spin:light-dark(#c3b8d8,#5d4f7c);
+--nuc:light-dark(#efe6fb,#2d2148);--paper:light-dark(#fbfaf5,#e9e6da);--glass:light-dark(#eef3f7,#2a3140);--liq:light-dark(#f6e7a8,#8a7a3a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+header{background:var(--band);color:var(--bandInk);padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(56px,7vw,84px)}
+header h1{font-size:clamp(32px,5vw,46px)}header p{margin:.5em 0 0;max-width:64ch;opacity:.86}
+.crumbs{font-size:15px;margin-bottom:14px;opacity:.85}.crumbs a{color:var(--bandInk);display:inline-block;padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--bandInk);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bandInk);color:#3b2470;border-color:var(--bandInk)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:-56px auto 0;padding:0 max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 10px 30px -18px rgba(40,20,90,.45)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.tag{font-weight:700;color:var(--pat)}.st{font-weight:700;color:var(--acc)}.meta .n{margin-left:auto;font-variant-numeric:tabular-nums}
+.fig{margin:16px 0 4px;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:flex;overflow-x:auto}.fig>*{margin:auto}
+.fig svg{max-width:100%;height:auto;display:block}
+.fig text{font-family:"Source Sans 3",sans-serif}
+.fig svg{margin:auto}.key{font-size:13px;color:var(--mute);text-align:center;margin:4px 0 0}.star{color:var(--acc);font-weight:700}
+.cod{border-collapse:collapse;font-size:14px;margin:auto}.cod caption{font-weight:700;padding-bottom:6px}.cod th{font-size:12px;color:var(--mute);padding:4px 6px;white-space:nowrap}
+.cod td{border:1px solid var(--line);padding:5px 9px}.cod span{display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q{font-size:clamp(19px,2.2vw,22px);font-weight:600;margin:14px 0 18px;line-height:1.4}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pat)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--noBg)}.opt.no b{background:var(--no);color:#fff}
+.ti{font:600 18px "Source Sans 3",sans-serif;width:100%;max-width:420px;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ti:focus{border-color:var(--pat)}.ti.ok{border-color:var(--ok);background:var(--okBg)}.ti.no{border-color:var(--no);background:var(--noBg)}
+.warnm{color:var(--warn);font-size:15px;min-height:1.3em;margin-top:6px}
+.exp{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--pat)}
+.exp strong{display:block;margin-bottom:2px}.exp.good strong{color:var(--ok)}.exp.bad strong{color:var(--no)}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--pat);border-color:var(--pat);color:var(--bg)}.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+.small{font-size:14px;color:var(--mute)}
+aside .card{padding:22px}aside h2{font-size:20px;margin-bottom:4px}
+.big{font:700 clamp(40px,5vw,52px)/1 "Familjen Grotesk",sans-serif;color:var(--pat);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.meter{margin-top:14px}.meter div:first-child{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.meter span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:5px;display:flex}
+.track i{display:block;height:100%}.track .g{background:var(--ok)}.track .r{background:var(--no)}
+aside .row{margin-top:18px}aside .btn{flex:1 1 120px}
+.views{display:flex;margin-bottom:18px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.views button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--pat);color:var(--bg)}
+.rev{border-top:1px solid var(--line);padding:18px 0}.rev:first-child{border-top:0;padding-top:0}
+.rev .q{font-size:18px;margin:6px 0 8px}.rev .fig{max-width:460px}.ans{color:var(--ok);font-weight:700}.rev p{margin:.3em 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card.in{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="crumbs"><a href="../../">Practice Hub</a> / <a href="../">BIO 111</a> / Final exam</nav>
+  <h1>BIO 111 · Final exam practice</h1>
+  <p>Cumulative practice for chapters 1–10, built from the learning objectives for Exams 1–4 and the final. Questions marked ★ match an item on the Final Exam Outcomes list, so start there.</p>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <section>
+    <div class="views" id="views"><button data-v="quiz" aria-pressed="true">Quiz me</button><button data-v="review" aria-pressed="false">Review all answers</button></div>
+    <div id="stage"></div>
+  </section>
+  <aside><div class="card" id="side"></div></aside>
+</main>
+<script>
+{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* ====================== figures (SVG) ====================== */
+const svg=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label}">${body}</svg>`;
+const tx=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="14" fill="var(--ink)" text-anchor="middle" ${o}>${s}</text>`;
+const li=(a,b,c,d,o='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--ink)" stroke-width="2" ${o}/>`;
+const B='font-weight="700"',MU='fill="var(--mute)" font-size="12"';
+
+/* periodic-table tile */
+const tile=(n,s,name,m)=>svg(130,140,`<rect x="10" y="6" width="110" height="128" rx="10" fill="var(--cyto)" stroke="var(--pat)" stroke-width="2"/>`+tx(65,30,n,B)+tx(65,76,s,'font-weight="700" style="font-size:40px"')+tx(65,100,name)+tx(65,122,m),`Periodic table tile: ${name}, symbol ${s}, atomic number ${n}, atomic mass ${m}`);
+
+/* water molecule: A = oxygen side, B = hydrogen side */
+const water=()=>svg(260,170,li(130,66,82,112)+li(130,66,178,112)+`<circle cx="130" cy="62" r="34" fill="var(--acc)"/><circle cx="80" cy="114" r="22" fill="var(--nuc)" stroke="var(--pat)" stroke-width="2"/><circle cx="180" cy="114" r="22" fill="var(--nuc)" stroke="var(--pat)" stroke-width="2"/>`+tx(130,68,'O',B+' style="font-size:20px;fill:var(--bg)"')+tx(80,119,'H',B)+tx(180,119,'H',B)+tx(184,36,'A',B+' style="font-size:20px"')+tx(222,134,'B',B+' style="font-size:20px"'),'Water molecule: region A is beside the oxygen, region B is beside a hydrogen');
+
+/* monomers */
+const MONO={
+ aa:()=>svg(250,170,li(60,85,108,85)+li(142,85,190,85)+li(125,68,125,36)+li(125,102,125,134)+tx(125,91,'C',B)+tx(125,28,'H')+tx(125,152,'R',B+' style="fill:var(--acc);font-size:18px"')+tx(38,91,'H₂N',B)+tx(216,91,'COOH',B),'Central carbon bonded to H, H2N, COOH and R'),
+ nt:()=>svg(270,170,`<circle cx="52" cy="60" r="25" fill="var(--acc)"/>`+tx(52,65,'PO₄',B+' style="fill:var(--bg)"')+li(77,62,104,78)+`<path d="M135 48 L172 76 L158 118 L112 118 L98 76 Z" fill="var(--nuc)" stroke="var(--pat)" stroke-width="2"/>`+tx(135,94,'sugar')+li(172,76,196,66)+`<rect x="196" y="42" width="62" height="42" rx="6" fill="var(--pat)"/>`+tx(227,68,'base',B+' style="fill:var(--bg)"'),'Phosphate joined to a five-carbon sugar joined to a nitrogenous base'),
+ fa:()=>svg(330,110,'<path d="M86 60 '+[...Array(9)].map((_,i)=>`L${108+i*23} ${i%2?60:38}`).join(' ')+'" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>'+tx(58,65,'HOOC',B)+tx(310,44,'CH₃',B)+tx(190,96,'long chain of C and H',MU),'HOOC group attached to a long zigzag hydrocarbon chain'),
+ mono:()=>svg(230,180,`<path d="M62 92 L88 54 L146 54 L172 92 L146 130 L88 130 Z" fill="var(--cyto)" stroke="var(--pat)" stroke-width="2.5"/><circle cx="146" cy="54" r="11" fill="var(--cyto)"/>`+tx(146,59,'O',B)+li(88,54,88,32)+tx(94,26,'CH₂OH')+li(172,92,192,92)+tx(208,97,'OH')+li(62,92,42,92)+tx(26,97,'HO')+li(88,130,88,148)+tx(88,166,'OH')+li(146,130,146,148)+tx(146,166,'OH'),'Six-sided ring containing one oxygen, with several OH groups')};
+
+/* two fatty-acid tails: straight and kinked */
+const fats=()=>{const z=(x,y,n)=>[...Array(n)].map((_,i)=>`L${x+i*20} ${y+(i%2?0:-14)}`).join(' ');
+ return svg(380,180,tx(22,48,'1',B+' style="font-size:18px"')+`<path d="M50 44 ${z(70,44,13)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+tx(22,118,'2',B+' style="font-size:18px"')+`<path d="M50 112 ${z(70,112,6)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M170 112 L198 112" stroke="var(--acc)" stroke-width="2.5"/><path d="M172 106 L196 106" stroke="var(--acc)" stroke-width="2.5"/><path d="M198 112 L210 130 L230 128 L242 146 L262 144 L274 162 L294 160" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+tx(186,96,'C=C',B+' style="fill:var(--acc);font-size:12px"'),'Two fatty acid tails. Tail 1 is straight with only single bonds. Tail 2 has a double bond and a bend.')};
+
+/* butane vs isobutane */
+const isomers=()=>svg(400,160,[0,1,2].map(i=>li(39+i*50,64,55+i*50,64)).join('')+['CH₃','CH₂','CH₂','CH₃'].map((s,i)=>tx(22+i*50,69,s,'font-weight="700" style="font-size:12px"')).join('')+tx(97,140,'C₄H₁₀',MU)+li(252,64,284,64)+li(312,64,344,64)+li(298,74,298,96)+tx(238,69,'CH₃',B)+tx(298,69,'CH',B)+tx(360,69,'CH₃',B)+tx(298,112,'CH₃',B)+tx(298,140,'C₄H₁₀',MU),'Two molecules with formula C4H10: one a straight chain of four carbons, one branched');
+
+/* cell in a beaker; ni / no = solute dots inside / outside */
+const beaker=(ni,no,sd)=>{const r=rng(sd);let s='';let k=0;while(k<no){const x=44+r()*212,y=62+r()*118;if(Math.hypot((x-150)/66,(y-122)/46)>1.06){s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--acc)"/>`;k++}}
+ let i='';for(let j=0;j<ni;j++){const a=j*2.4,d=.18+.6*Math.sqrt((j+.5)/ni);i+=`<circle cx="${(150+Math.cos(a)*d*60).toFixed(1)}" cy="${(122+Math.sin(a)*d*42).toFixed(1)}" r="4" fill="var(--acc)"/>`}
+ return svg(300,220,`<path d="M30 24 V186 Q30 196 40 196 H260 Q270 196 270 186 V24" fill="none" stroke="var(--mute)" stroke-width="3"/><rect x="32" y="50" width="236" height="144" rx="8" fill="var(--glass)"/><ellipse cx="150" cy="122" rx="62" ry="43" fill="var(--nuc)" stroke="var(--pat)" stroke-width="3"/>`+s+i+tx(150,214,'dots = solute that cannot cross the membrane',MU),`Cell in a beaker. ${ni} solute dots inside the cell, ${no} outside`)};
+
+/* reaction energy diagram */
+const energy=()=>svg(390,220,`<path d="M50 18 V180 H370" fill="none" stroke="var(--mute)" stroke-width="2"/><path d="M60 90 H110 C150 90 150 28 190 28 C232 28 236 146 284 146 H350" fill="none" stroke="var(--acc)" stroke-width="3"/><path d="M110 90 C150 90 156 62 190 62 C226 62 240 146 284 146" fill="none" stroke="var(--pat)" stroke-width="3" stroke-dasharray="7 5"/>`+tx(82,82,'reactants')+tx(320,138,'products')+tx(204,20,'curve 1',B+' style="fill:var(--acc)"')+tx(184,98,'curve 2',B+' style="fill:var(--pat)"')+tx(210,202,'progress of reaction',MU)+tx(22,100,'free energy',MU+' transform="rotate(-90 22 100)"'),'Energy diagram: curves 1 and 2 share the same reactants and lower-energy products; curve 2 has a lower peak');
+
+/* photosynthesis stage map */
+const psmap=()=>{const ar=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),p=q=>`${(x2-9*Math.cos(a+q)).toFixed(1)} ${(y2-9*Math.sin(a+q)).toFixed(1)}`;return li(x1,y1,x2,y2)+`<path d="M${x2} ${y2} L${p(.45)} L${p(-.45)} Z" fill="var(--ink)"/>`};
+ return svg(420,230,`<rect x="40" y="78" width="130" height="66" rx="12" fill="var(--nuc)" stroke="var(--pat)" stroke-width="2"/><rect x="250" y="78" width="130" height="66" rx="12" fill="var(--nuc)" stroke="var(--pat)" stroke-width="2"/>`+tx(105,116,'Stage 1',B)+tx(315,116,'Stage 2',B)+ar(105,36,105,74)+tx(105,26,'light + water')+ar(105,148,105,190)+tx(105,210,'gas W',B)+ar(172,98,246,98)+tx(210,88,'X',B)+ar(248,126,174,126)+tx(210,146,'ADP, NADP⁺',MU)+ar(315,36,315,74)+tx(315,26,'gas Y',B)+ar(315,148,315,190)+tx(315,210,'sugar'),'Flow chart: light and water enter stage 1, which releases gas W and sends X to stage 2. Gas Y enters stage 2 and sugar leaves.')};
+
+/* nucleotide with numbered parts */
+const ntNum=()=>svg(290,190,`<circle cx="52" cy="66" r="25" fill="var(--acc)"/>`+tx(52,72,'1',B+' style="fill:var(--bg);font-size:18px"')+li(77,66,104,82)+`<path d="M140 50 L180 80 L165 124 L115 124 L100 80 Z" fill="var(--nuc)" stroke="var(--pat)" stroke-width="2"/>`+tx(140,98,'2',B+' style="font-size:18px"')+li(180,80,206,70)+`<rect x="206" y="46" width="64" height="44" rx="6" fill="var(--pat)"/>`+tx(238,74,'3',B+' style="fill:var(--bg);font-size:18px"')+li(115,124,115,146)+tx(115,164,'OH'),'Nucleotide with parts numbered: 1 circle, 2 five-sided ring, 3 rectangle');
+
+/* replication fork, opening toward the left */
+const fork=()=>{const ah=(x,y,a)=>`<path d="M0 0 L-13 -6 L-13 6 Z" transform="translate(${x} ${y}) rotate(${a})" fill="var(--acc)"/>`;
+ const seg=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--acc)" stroke-width="4"/>`;
+ return svg(440,240,`<path d="M30 112 H140 L400 36" fill="none" stroke="var(--pat)" stroke-width="4"/><path d="M30 128 H140 L400 204" fill="none" stroke="var(--pat)" stroke-width="4"/>`+tx(16,116,'5′')+tx(16,134,'3′')+tx(416,40,'3′')+tx(416,210,'5′')+
+ seg(398,60,186,122-.5)+ah(176,124.5,163.7)+tx(300,118,'A',B+' style="fill:var(--acc);font-size:18px"')+
+ seg(190,130,232,142.3)+ah(246,146.4,16.3)+seg(262,151,304,163.3)+ah(318,167.4,16.3)+seg(334,172,376,184.3)+ah(390,188.4,16.3)+tx(340,158,'B',B+' style="fill:var(--acc);font-size:18px"')+
+ `<circle cx="136" cy="120" r="15" fill="var(--warn)"/>`+tx(130,160,'helicase',MU)+tx(72,94,'← fork opens this way',MU),'Replication fork opening to the left. New strand A is one long arrow pointing toward the fork. New strand B is three short arrows pointing away from the fork.')};
+
+/* full codon table */
+const AA={F:'Phe',L:'Leu',S:'Ser',Y:'Tyr','*':'STOP',C:'Cys',W:'Trp',P:'Pro',H:'His',Q:'Gln',R:'Arg',I:'Ile',M:'Met',T:'Thr',N:'Asn',K:'Lys',V:'Val',A:'Ala',D:'Asp',E:'Glu',G:'Gly'};
+const CODE='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG',NB='UCAG';
+const codons=()=>`<table class="cod"><caption>mRNA codon table</caption><thead><tr><th></th>${[...NB].map(b=>`<th scope="col">2nd: ${b}</th>`).join('')}</tr></thead><tbody>${[...NB].map((a,i)=>`<tr><th scope="row">1st: ${a}</th>${[...NB].map((b,j)=>`<td>${[...NB].map((c,k)=>`<span>${a+b+c} <b>${AA[CODE[i*16+j*4+k]]}</b></span>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+/* dividing cells: pink = maternal, purple = paternal */
+const MA='var(--mat)',PA='var(--pat)';
+const bar=(x,y,h,col,seg)=>`<rect x="${x-2.6}" y="${y-h/2}" width="5.2" height="${h}" rx="2.6" fill="${col}"/>`+(seg?`<rect x="${x-2.6}" y="${y+h/2-h*.38}" width="5.2" height="${h*.38}" rx="2.6" fill="${seg}"/>`:'');
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.4" fill="var(--ink)"/>`;
+const dup=(x,y,h,col,sL,sR)=>bar(x-3.2,y,h,col,sL)+bar(x+3.2,y,h,col,sR)+dot(x,y);
+const one=(x,y,h,col,s)=>bar(x,y,h,col,s)+dot(x,y);
+const ln=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--spin)" stroke-width=".9"/>`;
+const pole=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--spin)"/>`;
+const cel=(cx=100,cy=80,rx=90,ry=70)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--cyto)" stroke="var(--mem)" stroke-width="2"/>`;
+const env=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--mem)" stroke-dasharray="4 4"/>`;
+const ys=[[33,30,MA],[67,30,PA],[97,18,MA],[121,18,PA]];
+const FIG={
+ proMit:()=>cel()+env(100,80,52)+pole(40,40)+pole(160,120)+`<g transform="rotate(25 78 62)">${dup(78,62,30,MA)}</g><g transform="rotate(-30 122 66)">${dup(122,66,30,PA)}</g><g transform="rotate(65 86 104)">${dup(86,104,18,MA)}</g><g transform="rotate(10 120 102)">${dup(120,102,18,PA)}</g>`,
+ metaMit:()=>cel()+pole(18,80)+pole(182,80)+ys.map(([y])=>ln(18,80,96.8,y)+ln(182,80,103.2,y)).join('')+ys.map(([y,h,c])=>dup(100,y,h,c)).join(''),
+ anaMit:()=>cel()+pole(18,80)+pole(182,80)+ys.map(([y,h,c])=>ln(18,80,60,y)+ln(182,80,140,y)+one(60,y,h,c)+one(140,y,h,c)).join(''),
+ teloMit:()=>cel(56,80,44,62)+cel(144,80,44,62)+[56,144].map(x=>env(x,80,36)+one(x-14,66,22,MA)+one(x+10,68,22,PA)+one(x-8,96,14,MA)+one(x+12,96,14,PA)).join(''),
+ proI:()=>cel()+env(100,80,58)+dup(68,76,42,MA,null,PA)+dup(82,76,42,PA,MA,null)+`<g transform="rotate(25 128 86)">${dup(121,86,26,MA)+dup(135,86,26,PA)}</g>`,
+ metaI:()=>cel()+pole(18,80)+pole(182,80)+`<line x1="100" y1="18" x2="100" y2="142" stroke="var(--mem)" stroke-dasharray="3 4"/>`+ln(18,80,90,55)+ln(182,80,110,55)+ln(18,80,90,108)+ln(182,80,110,108)+dup(90,55,38,MA,null,PA)+dup(110,55,38,PA,MA,null)+dup(90,108,22,PA)+dup(110,108,22,MA),
+ anaI:()=>cel()+pole(18,80)+pole(182,80)+ln(18,80,50,60)+ln(18,80,50,108)+ln(182,80,150,60)+ln(182,80,150,108)+dup(50,60,36,MA,null,PA)+dup(50,108,22,PA)+dup(150,60,36,PA,MA,null)+dup(150,108,22,MA),
+ metaII:()=>[[52,12,92],[148,108,188]].map(([c,p,q],k)=>cel(c,80,46,62)+pole(p,80)+pole(q,80)+ln(p,80,c,58)+ln(q,80,c,58)+ln(p,80,c,102)+ln(q,80,c,102)+dup(c,58,32,k?PA:MA,k?MA:null,k?null:PA)+dup(c,102,20,k?MA:PA)).join(''),
+ anaII:()=>cel(52,80,46,62)+cel(148,80,46,62)+pole(12,80)+pole(92,80)+pole(108,80)+pole(188,80)+[[30,12],[74,92]].map(([x,p])=>ln(p,80,x,58)+ln(p,80,x,102)+one(x,58,34,MA,x==74?PA:null)+one(x,102,20,PA)).join('')+[[126,108],[170,188]].map(([x,p])=>ln(p,80,x,58)+ln(p,80,x,102)+one(x,58,34,PA,x==126?MA:null)+one(x,102,20,MA)).join('')};
+const cellFig=k=>`<div><svg viewBox="0 0 200 160" width="380" role="img" aria-label="Diagram of a dividing cell">${FIG[k]()}</svg><p class="key">Pink = maternal, purple = paternal, dot = centromere. Long and short chromosomes are different pairs.</p></div>`;
+
+/* pedigrees */
+const sq=(x,y,f)=>`<rect x="${x-12}" y="${y-12}" width="24" height="24" fill="${f?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`;
+const ci=(x,y,f)=>`<circle cx="${x}" cy="${y}" r="12.5" fill="${f?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`;
+const pk='<p class="key">Square = male, circle = female, filled = affected</p>';
+const pedR=()=>`<div>${svg(260,140,tx(14,36,'I',B)+tx(14,110,'II',B)+li(92,30,158,30)+li(125,30,125,66)+li(65,66,185,66)+li(65,66,65,92)+li(125,66,125,92)+li(185,66,185,92)+sq(80,30)+ci(170,30)+sq(65,104)+ci(125,104,1)+sq(185,104),'Pedigree: two unaffected parents with an affected daughter and two unaffected sons')}${pk}</div>`;
+const pedX=()=>`<div>${svg(300,220,tx(14,36,'I',B)+tx(14,112,'II',B)+tx(14,188,'III',B)+li(92,30,148,30)+li(120,30,120,68)+li(70,68,160,68)+li(70,68,70,94)+li(160,68,160,94)+li(172,106,228,106)+li(200,106,200,144)+li(150,144,250,144)+li(150,144,150,170)+li(200,144,200,170)+li(250,144,250,170)+sq(80,30,1)+ci(160,30)+sq(70,106)+ci(160,106)+sq(240,106)+sq(150,182,1)+ci(200,182)+sq(250,182)+tx(160,136,'P',B+' style="fill:var(--acc)"'),'Pedigree: an affected man has an unaffected daughter, person P, who has an affected son with an unaffected man')}${pk}</div>`;
+
+/* ====================== question bank ====================== */
+const Q=[];
+/* M(chapter, on final outcomes list?, question, options (first is correct), explanation, figure) */
+const M=(c,t,q,o,e,fig)=>Q.push({c,t,q,o,e,fig});
+/* T(chapter, on list?, question, accepted answers, explanation, figure, shown answer)
+   accepted: strings, {n:value,tol} for numbers, {seq:'AUG'} for sequences (letters only) */
+const T=(c,t,q,acc,e,fig,show)=>Q.push({c,t,q,acc,e,fig,show,typed:1});
+
+/* ---------- Ch 1 ---------- */
+M('1',1,'Which list puts the steps of the scientific method in the usual order?',['Observation, hypothesis, prediction, experiment, conclusion','Hypothesis, observation, experiment, prediction, conclusion','Observation, experiment, prediction, hypothesis, conclusion','Prediction, hypothesis, observation, conclusion, experiment'],'You notice something, propose an explanation, predict what should happen if it is right, test it, then judge whether the data support it.');
+M('1',1,'A student gives four groups of bean plants 0, 5, 10 or 15 mL of fertilizer and measures their height after three weeks. What is the independent variable?',['Amount of fertilizer added','Height after three weeks','Amount of daily sunlight','Number of plants per group'],'The independent variable is the one the researcher changes on purpose. Height is what gets measured, so it is the dependent variable.');
+M('1',1,'Researchers give volunteers different doses of caffeine, then time how quickly they press a button. What is the dependent variable?',['Time taken to press the button','Dose of caffeine swallowed','Age range of the volunteers','Type of button being pressed'],'The dependent variable is the measured outcome. It depends on the independent variable, the caffeine dose.');
+M('1',1,'A team tests how water temperature affects goldfish breathing rate. Every tank is the same size and holds fish of the same age. Tank size is which kind of variable?',['Standardized variable','Independent variable','Dependent variable','Experimental variable'],'Standardized variables are held constant so they can’t explain a difference between groups. Temperature is independent; breathing rate is dependent.');
+M('1',0,'In a drug trial, 50 patients receive the new drug and 50 receive a sugar pill that looks identical. What is the sugar-pill group?',['The control group','The treated group','The dependent group','The variable group'],'The control group goes through everything except the treatment being tested, giving a baseline for comparison.');
+M('1',0,'Which statement best describes a hypothesis?',['A testable explanation proposed for an observation','A proven explanation that needs no more testing','An outcome expected if the experiment succeeds','A summary of data collected in the experiment'],'A hypothesis must be testable and could turn out to be wrong. The expected outcome is the prediction, which follows from the hypothesis.');
+M('1',0,'A hypothesis says moths are attracted to light. Which statement is a prediction that follows from it?',['If one trap is lit, then it will catch more moths','Moths evolved to use the moon for navigation','Moths were seen circling a porch light at night','Light attracts moths because it feels warm'],'Predictions are often “if…then” statements about a specific test. The others are explanations or an observation.');
+M('1',0,'Why should a controlled experiment change only one variable at a time?',['So any difference can be linked to that one variable','So the results will always support the hypothesis','So fewer subjects are needed in each of the groups','So the dependent variable will not change at all'],'If two things change at once, you can’t tell which one caused the result.');
+M('1',0,'Which list runs from the smallest level of life’s organization to the largest?',['Cell, tissue, organ, organism, population','Tissue, cell, organ, population, organism','Cell, organ, tissue, organism, population','Organ, tissue, cell, population, organism'],'Cells form tissues, tissues form organs, organs make up an organism, and organisms of one species form a population.');
+M('1',0,'On a hot day you sweat, and your body temperature stays near 37 °C. Which property of life does this show?',['Maintaining homeostasis','Growth and development','Evolution of populations','Reproduction and heredity'],'Homeostasis is keeping internal conditions stable when the surroundings change.');
+
+/* ---------- Ch 2: atoms, bonds, water ---------- */
+M('2a',1,'Which four elements make up about 96% of living matter?',['Carbon, hydrogen, oxygen, nitrogen','Carbon, hydrogen, oxygen, calcium','Carbon, nitrogen, sodium, potassium','Hydrogen, oxygen, iron, phosphorus'],'Remember CHON. Calcium, phosphorus, potassium and sulfur make up most of the remaining 4%.');
+M('2a',1,'Which statement correctly describes a proton?',['It is in the nucleus and has a positive charge','It is in the nucleus and has no electric charge','It is in the shells and has a negative charge','It is in the shells and has a positive charge'],'Protons (+) and neutrons (no charge) are in the nucleus. Electrons (−) occupy the shells around it.');
+M('2a',1,'How do atomic number and mass number differ?',['Atomic number counts protons; mass number counts protons and neutrons','Atomic number counts neutrons; mass number counts protons and electrons','Atomic number counts protons and neutrons; mass number counts protons','Atomic number counts electrons; mass number counts neutrons'],'Every atom of an element has the same atomic number. Neutrons = mass number − atomic number.');
+M('2a',1,'Elements in the same ROW of the periodic table have the same number of what?',['Electron shells','Valence electrons','Nuclear neutrons','Covalent bonds'],'Each new row adds an electron shell. Columns are what share valence electrons.');
+M('2a',1,'Elements in the same COLUMN of the periodic table behave alike because they have the same number of what?',['Valence electrons','Electron shells','Total electrons','Nuclear neutrons'],'Chemical behavior depends on the outermost shell. Lithium, sodium and potassium each have 1 valence electron, for example.');
+T('2a',1,'How many protons does an atom of this element have?',[{n:15,tol:0}],'The number of protons is the atomic number, the whole number at the top of the tile.',tile(15,'P','Phosphorus','30.97'),'15');
+T('2a',1,'Round the atomic mass to the nearest whole number. How many neutrons does this atom have?',[{n:125,tol:0}],'Neutrons = mass number − atomic number = 207 − 82 = 125.',tile(82,'Pb','Lead','207.2'),'125');
+T('2a',1,'How many valence electrons does a neutral chlorine atom have?',[{n:7,tol:0},'seven'],'17 electrons fill the shells 2, 8, 7. The outer (valence) shell has 7.',tile(17,'Cl','Chlorine','35.45'),'7');
+M('2a',1,'For the first 20 elements, how many electrons fill shells 1, 2 and 3?',['2, 8 and 8','2, 2 and 8','8, 8 and 2','2, 6 and 8'],'The first shell holds 2. In introductory biology the second and third are each treated as full at 8.');
+M('2a',1,'What are valence electrons?',['Electrons in the outermost occupied shell','Electrons in the shell nearest the nucleus','Electrons that an atom has already lost','Electrons that are paired with protons'],'Valence electrons are the ones involved in bonding.');
+T('2a',0,'Oxygen has 6 valence electrons. How many covalent bonds does an oxygen atom usually form?',[{n:2,tol:0},'two'],'It needs 2 more electrons to reach 8, so it shares in 2 bonds, as in H₂O.',null,'2');
+M('2a',0,'Carbon-12 and carbon-14 are isotopes. What is different about them?',['Number of neutrons','Number of protons','Number of electrons','Number of shells'],'Isotopes are the same element (same protons) with different mass numbers. Carbon-12 has 6 neutrons; carbon-14 has 8.');
+M('2a',0,'Which element is a trace element in the human body?',['Iodine','Carbon','Oxygen','Nitrogen'],'Trace elements are needed only in tiny amounts. Iodine is used to make thyroid hormone.');
+M('2a',1,'Sodium gives up an electron to chlorine, and the two oppositely charged particles attract. What type of bond is this?',['Ionic bond','Hydrogen bond','Polar covalent bond','Nonpolar covalent bond'],'A transfer of electrons makes a cation and an anion. Their attraction is an ionic bond.');
+M('2a',1,'What type of bond joins the O and H atoms WITHIN one water molecule?',['Polar covalent bond','Nonpolar covalent bond','Hydrogen bond','Ionic bond'],'Electrons are shared, but oxygen is more electronegative and pulls them closer. That unequal sharing is polar covalent.');
+M('2a',1,'What type of bond forms BETWEEN two neighboring water molecules?',['Hydrogen bond','Polar covalent bond','Ionic bond','Nonpolar covalent bond'],'The δ+ hydrogen of one molecule is attracted to the δ− oxygen of another. Each one is weak, but together they add up.');
+M('2a',1,'Two oxygen atoms share electrons equally in O₂. What type of bond is this?',['Nonpolar covalent bond','Polar covalent bond','Hydrogen bond','Ionic bond'],'Atoms with the same or similar electronegativity share electrons equally.');
+M('2a',0,'A sodium atom loses one electron. What does it become?',['A cation with a 1+ charge','An anion with a 1− charge','An isotope with less mass','A neutral, stable molecule'],'It now has one more proton than electrons. Cations are positive and anions are negative.');
+M('2a',0,'In the expression 3 CO₂, what does the coefficient 3 represent?',['Three molecules of carbon dioxide','Three oxygen atoms per molecule','Three bonds between C and O atoms','Three carbon atoms per molecule'],'A coefficient counts molecules. The subscript 2 counts oxygen atoms inside each molecule.');
+M('2a',1,'In chemistry, what makes a compound “organic”?',['It contains carbon bonded to hydrogen','It contains oxygen bonded to nitrogen','It was made without any pesticides','It was taken from a living organism'],'Organic refers to carbon-based chemistry. Carbon’s 4 valence electrons let it form 4 bonds and build large molecules.');
+M('2a',1,'How are the two molecules shown related?',['They are structural isomers','They are radioactive isotopes','They are identical polymers','They are oppositely charged ions'],'Both are C₄H₁₀, but the atoms are connected in a different order. Same formula with a different structure = structural isomers.',isomers());
+M('2a',1,'What charge is found at region A of this water molecule?',['Partial negative (δ−)','Partial positive (δ+)','Full negative (1−)','Full positive (1+)'],'Oxygen pulls the shared electrons toward itself, so its side is δ−. The hydrogen side, B, is δ+.',water());
+M('2a',1,'Why do water molecules form hydrogen bonds with each other?',['A δ+ hydrogen is attracted to a δ− oxygen nearby','A δ− hydrogen is attracted to a δ+ oxygen nearby','Two oxygens share one pair of electrons equally','One hydrogen transfers its electron to an oxygen'],'Polarity gives each molecule partly charged ends, and opposite partial charges attract.');
+M('2a',1,'Which substance is hydrophobic?',['Olive oil','Table salt','Table sugar','Baking soda'],'Oils are nonpolar, so they don’t mix with water. Salts and sugar are charged or polar (hydrophilic) and dissolve.');
+M('2a',1,'Why does sugar dissolve easily in water?',['It is polar, so it attracts water molecules','It is nonpolar, so it attracts water molecules','It is charged, so it repels water molecules','It is an acid, so it releases H⁺ into water'],'Polar and charged substances are hydrophilic, or “water-loving.” Sugar has many polar –OH groups.');
+M('2a',1,'Water molecules stick to the fibers of a paper towel and climb up it. Attraction between water and a different substance is called what?',['Adhesion','Cohesion','Buffering','Ionization'],'Adhesion is water sticking to something else. Cohesion is water sticking to water. Both come from hydrogen bonding.');
+M('2a',1,'A water strider can stand on a pond because water molecules at the surface cling to each other. Which property is this?',['Cohesion','Adhesion','Evaporation','Hydrolysis'],'Cohesion between water molecules creates surface tension.');
+M('2a',0,'Why does ice float on liquid water?',['Its hydrogen bonds hold molecules farther apart','Its hydrogen bonds pull molecules closer together','Its covalent bonds break as the water freezes','Its molecules lose mass as the water freezes'],'The spaced-out crystal makes ice less dense than liquid water.');
+M('2a',1,'Which statement describes an acid?',['It raises the H⁺ concentration of a solution','It lowers the H⁺ concentration of a solution','It raises the pH of a solution above seven','It keeps the pH of a solution from changing'],'Acids donate H⁺ (pH below 7). Bases remove H⁺ or add OH⁻ (pH above 7).');
+M('2a',1,'A solution goes from pH 7 to pH 8. What happens to its H⁺ concentration?',['It decreases by a factor of 10','It increases by a factor of 10','It decreases by a factor of 2','It increases by a factor of 8'],'pH and H⁺ move in opposite directions, and each pH unit is a tenfold change.');
+T('2a',1,'A pH 3 solution has how many TIMES more H⁺ than a pH 6 solution?',[{n:1000,tol:0},'one thousand','a thousand','10^3'],'Three pH units: 10 × 10 × 10 = 1,000.',null,'1,000 times');
+M('2a',1,'What do buffers do in blood?',['Take up or release H⁺ to keep pH steady','Take up or release O₂ to keep pH steady','Add H⁺ steadily to keep the pH very low','Break down acids to supply cells with ATP'],'Buffers resist pH change by accepting H⁺ when there is too much and donating it when there is too little.');
+M('2a',0,'In the blood buffer H₂CO₃ ⇌ HCO₃⁻ + H⁺, which molecule is the proton donor?',['H₂CO₃','HCO₃⁻','H⁺','H₂O'],'Carbonic acid gives up H⁺. Bicarbonate (HCO₃⁻) is the proton acceptor when the reaction runs the other way.');
+
+/* ---------- Ch 2: biomolecules ---------- */
+M('2b',1,'Which list names the four major classes of macromolecules?',['Carbohydrates, lipids, proteins, nucleic acids','Carbohydrates, lipids, vitamins, nucleic acids','Carbohydrates, minerals, proteins, amino acids','Monosaccharides, lipids, proteins, nucleotides'],'Amino acids, nucleotides and monosaccharides are building blocks, not classes of macromolecule.');
+T('2b',1,'What is the monomer of proteins?',['amino acid','amino acids'],'There are 20 common amino acids. The order of them determines the protein.',null,'Amino acids');
+T('2b',1,'What is the monomer of DNA and RNA?',['nucleotide','nucleotides'],'Each nucleotide has a phosphate, a five-carbon sugar and a nitrogenous base.',null,'Nucleotides');
+T('2b',1,'What is the monomer of carbohydrates?',['monosaccharide','monosaccharides','simple sugar','simple sugars','glucose'],'Monosaccharides such as glucose link together into disaccharides and polysaccharides.',null,'Monosaccharides (simple sugars)');
+M('2b',1,'Which type of molecule is shown?',['Amino acid','Nucleotide','Fatty acid','Monosaccharide'],'Look for a central carbon with an amino group (H₂N), a carboxyl group (COOH), an H and a variable R group.',MONO.aa());
+M('2b',1,'Which type of molecule is shown?',['Nucleotide','Amino acid','Monosaccharide','Fatty acid'],'Phosphate + five-carbon sugar + nitrogenous base = nucleotide.',MONO.nt());
+M('2b',1,'Which type of molecule is shown?',['Fatty acid','Monosaccharide','Amino acid','Nucleotide'],'A long hydrocarbon tail with a carboxyl group at one end is a fatty acid. Three of them plus glycerol make a triglyceride.',MONO.fa());
+M('2b',1,'Which type of molecule is shown?',['Monosaccharide','Fatty acid','Nucleotide','Amino acid'],'A single ring with many –OH groups is a simple sugar. This one is glucose.',MONO.mono());
+M('2b',1,'What is the main role of monosaccharides such as glucose?',['Quick fuel for making ATP','Long-term energy storage','Storage of genetic information','Speeding up reactions'],'Glucose is the main fuel for cellular respiration. Fats store energy long term, nucleic acids store information, and enzymes speed up reactions.');
+M('2b',1,'How do plants and animals store extra glucose?',['Plants as starch; animals as glycogen','Plants as glycogen; animals as starch','Plants as cellulose; animals as starch','Plants as starch; animals as cellulose'],'All are glucose polymers. Animals keep glycogen in the liver and muscles. Cellulose is structural, not storage.');
+M('2b',0,'Which carbohydrate is known as dietary fiber and forms plant cell walls?',['Cellulose','Glycogen','Starch','Sucrose'],'Humans lack an enzyme to break cellulose’s bonds, so it passes through undigested.');
+M('2b',0,'What happens in a dehydration synthesis reaction?',['Two monomers join and a water molecule is released','Two monomers join and a water molecule is used up','A polymer splits and a water molecule is released','A polymer splits and a water molecule is used up'],'Dehydration builds polymers by removing water. Hydrolysis is the reverse: it uses water to break them, as in digestion.');
+M('2b',1,'What is the main role of fats (triglycerides) in animals?',['Long-term energy storage','Carrying genetic instructions','Building plant cell walls','Catalyzing cell reactions'],'Fats store more than twice as much energy per gram as carbohydrates, and they also insulate and cushion.');
+M('2b',1,'Two fatty acid tails are shown. Which statement is correct?',['Tail 1 is saturated; tail 2 is unsaturated','Tail 1 is unsaturated; tail 2 is saturated','Both tails shown here are fully saturated','Both tails shown here are unsaturated'],'Saturated tails have only single C–C bonds and lie straight. A C=C double bond makes a tail unsaturated and bends it.',fats());
+M('2b',0,'Why is butter solid at room temperature while olive oil is liquid?',['Butter’s straight saturated tails pack tightly','Butter’s bent unsaturated tails pack tightly','Olive oil’s straight saturated tails pack loosely','Olive oil’s fatty acid tails are bonded to water'],'Straight saturated tails stack closely. Kinks in unsaturated tails keep the molecules apart.');
+M('2b',1,'Which of these is a job of proteins?',['Speeding up reactions as enzymes','Storing the cell’s genetic code','Forming starch for energy storage','Forming bilayers as phospholipids'],'Proteins also provide structure, transport, movement, signaling and defense.');
+M('2b',1,'Which level of protein structure is the linear order of amino acids?',['Primary structure','Secondary structure','Tertiary structure','Quaternary structure'],'Primary structure is set by the gene, and it determines every later level of folding.');
+M('2b',1,'Alpha helices and beta sheets held by hydrogen bonds along the backbone are which level of protein structure?',['Secondary structure','Primary structure','Tertiary structure','Quaternary structure'],'Secondary structure is local folding from backbone hydrogen bonds. R groups are not involved yet.');
+M('2b',1,'Interactions between R groups fold one polypeptide into its overall 3-D shape. Which level is this?',['Tertiary structure','Primary structure','Secondary structure','Quaternary structure'],'R groups interact through ionic bonds, hydrogen bonds, disulfide bridges and hydrophobic clustering.');
+M('2b',1,'Hemoglobin works only when four polypeptide chains join together. Which level of structure is this?',['Quaternary structure','Tertiary structure','Secondary structure','Primary structure'],'Quaternary structure exists only in proteins made of two or more polypeptides.');
+M('2b',0,'An egg white turns solid when it is cooked. What has happened to its proteins?',['They lost their folded shape','They broke into amino acids','They changed into saturated fats','They gained new peptide bonds'],'This is denaturation. Heat, pH or salt can unfold a protein, but the peptide bonds and the primary structure stay intact.');
+M('2b',0,'Which part of an amino acid makes each of the 20 different from the others?',['R group','Amino group','Carboxyl group','Central carbon'],'Every amino acid shares the amino group, carboxyl group, H and central carbon. Only R varies.');
+M('2b',0,'What is the one property that all lipids share?',['They do not dissolve well in water','They are built from fatty acid chains','They are polymers of one monomer','They contain a ring of nitrogen atoms'],'Lipids are grouped by being hydrophobic. Steroids, for example, have rings of carbon and no fatty acid tails.');
+M('2b',0,'Which is a difference between DNA and RNA?',['DNA contains thymine; RNA contains uracil','DNA contains uracil; RNA contains thymine','DNA contains ribose; RNA has deoxyribose','DNA is single-stranded; RNA is a double helix'],'DNA also has deoxyribose and is double-stranded. RNA has ribose and is usually single-stranded.');
+
+/* ---------- Ch 3 ---------- */
+M('3',1,'Which set of structures is found in ALL cells?',['Cell membrane, cytoplasm, DNA, ribosomes','Cell membrane, nucleus, DNA, ribosomes','Cell wall, cytoplasm, DNA, mitochondria','Cell wall, nucleus, cytoplasm, ribosomes'],'Prokaryotes have no nucleus or mitochondria, and animal cells have no cell wall.');
+M('3',1,'Which feature separates eukaryotic cells from prokaryotic cells?',['DNA enclosed in a nucleus','DNA used as genetic material','Ribosomes that build proteins','A membrane around the cell'],'Both types have DNA, ribosomes and a cell membrane. Only eukaryotes have a nucleus and other membrane-bound organelles.');
+M('3',1,'What are the three domains of life?',['Bacteria, Archaea and Eukarya','Bacteria, Fungi and Animalia','Archaea, Plantae and Eukarya','Protista, Fungi and Bacteria'],'Fungi, plants, animals and protists all belong to one domain, Eukarya.');
+M('3',0,'Which domains contain only prokaryotic organisms?',['Bacteria and Archaea','Bacteria and Eukarya','Archaea and Eukarya','Eukarya and Protista'],'Archaea look like bacteria but differ in their membranes, cell walls and genes.');
+M('3',1,'What is the main role of the cell membrane?',['Controls what enters and leaves the cell','Makes ATP by breaking down sugar','Stores the cell’s genetic instructions','Packages proteins made for export'],'The membrane is selectively permeable. The others describe mitochondria, the nucleus and the Golgi.');
+M('3',1,'What is the main role of the nucleus?',['Houses DNA and controls its use','Digests worn-out cell parts','Converts food energy into ATP','Sorts and ships new proteins'],'DNA stays in the nucleus, where it is transcribed into mRNA. The mRNA exits through nuclear pores.');
+M('3',1,'Which structure assembles amino acids into proteins?',['Ribosome','Lysosome','Nucleolus','Peroxisome'],'Ribosomes are the site of translation. The nucleolus makes ribosome parts but not proteins.');
+M('3',1,'What does the rough ER do?',['Makes and modifies proteins on its bound ribosomes','Makes lipids and breaks down toxic substances','Digests food particles with acidic enzymes','Produces ATP using an electron transport chain'],'It is “rough” because it is studded with ribosomes. The smooth ER handles lipids and detoxification.');
+M('3',1,'Which organelle modifies, sorts and packages proteins for delivery?',['Golgi apparatus','Smooth ER','Mitochondrion','Lysosome'],'It receives vesicles from the ER and ships finished products in new vesicles, like a post office.');
+M('3',1,'In Tay-Sachs disease, undigested lipids build up inside nerve cells. Which organelle is not working properly?',['Lysosome','Ribosome','Mitochondrion','Golgi apparatus'],'Lysosomes hold digestive enzymes. If one enzyme is missing, its target material piles up.');
+M('3',1,'A patient’s muscle cells cannot make enough ATP. Which organelle is most likely damaged?',['Mitochondrion','Lysosome','Nucleolus','Peroxisome'],'Mitochondria carry out most of cellular respiration. Cells that use a lot of energy, like muscle, are hit hardest.');
+M('3',1,'Which set of structures is found in plant cells but not animal cells?',['Cell wall, chloroplasts, large central vacuole','Cell wall, mitochondria, large central vacuole','Chloroplasts, ribosomes, Golgi apparatus','Chloroplasts, nucleus, large central vacuole'],'Plant cells do have mitochondria, ribosomes, a Golgi and a nucleus, but so do animal cells.');
+M('3',0,'Which path does a protein follow when it is secreted from the cell?',['Rough ER, vesicle, Golgi, vesicle, cell membrane','Golgi, vesicle, rough ER, vesicle, cell membrane','Smooth ER, vesicle, nucleus, vesicle, Golgi','Rough ER, vesicle, lysosome, vesicle, nucleus'],'It is made at the rough ER, finished in the Golgi, and released when a vesicle fuses with the membrane (exocytosis).');
+M('3',0,'Where are proteins usually made if they will work in the cytoplasm?',['On free ribosomes','On bound ribosomes','In the smooth ER','In the nucleolus'],'Bound ribosomes on the rough ER make proteins for membranes, lysosomes or export.');
+M('3',0,'Which are the three main fibers of the cytoskeleton?',['Microtubules, microfilaments, intermediate filaments','Microtubules, cilia, extracellular collagen fibers','Microfilaments, flagella, intermediate filaments','Chromatin fibers, spindle fibers, microfilaments'],'Together they give the cell shape, anchor organelles and allow movement.');
+M('3',0,'Which channels connect the cytoplasm of neighboring PLANT cells?',['Plasmodesmata','Gap junctions','Tight junctions','Desmosomes'],'Gap junctions do a similar job in animal cells. Tight junctions seal, and desmosomes rivet cells together.');
+T('3',0,'What is the smallest unit of life?',['cell','cells'],'Organelles and molecules are smaller, but they are not alive on their own.',null,'The cell');
+
+/* ---------- Ch 4 ---------- */
+M('4',1,'Which is an example of potential energy?',['Chemical bonds in a glucose molecule','Water flowing rapidly over a dam','Heat from randomly moving molecules','A muscle contracting to lift a box'],'Potential energy is stored, in position or in bonds. The others involve motion, which is kinetic energy.');
+M('4',1,'A boulder sits still at the top of a hill and then rolls down. What energy change happens as it rolls?',['Potential energy becomes kinetic energy','Kinetic energy becomes potential energy','Kinetic energy becomes chemical energy','Chemical energy becomes potential energy'],'Stored energy of position turns into energy of motion.');
+M('4',1,'How do enzymes speed up chemical reactions?',['They lower the activation energy','They raise the activation energy','They add energy to the products','They increase the temperature'],'Enzymes make it easier for the reaction to start. They don’t change the energy of the reactants or products, and they aren’t used up.');
+M('4',1,'The enzyme lactase splits lactose into glucose and galactose. What is the substrate?',['Lactose','Lactase','Glucose','Galactose'],'The substrate is what the enzyme acts on. Glucose and galactose are the products. Enzyme names often end in -ase.');
+M('4',1,'What is the active site of an enzyme?',['The region where the substrate binds','The region where an ATP is produced','The molecule released after a reaction','The molecule that blocks the enzyme'],'Its shape and chemistry match the substrate, which is why enzymes are specific.');
+M('4',0,'What does this energy diagram show?',['Curve 2 has an enzyme; energy is released overall','Curve 1 has an enzyme; energy is released overall','Curve 2 has an enzyme; energy is absorbed overall','Curve 1 has an enzyme; energy is absorbed overall'],'The lower peak (curve 2) means less activation energy. The products sit lower than the reactants, so the reaction is exergonic.',energy());
+M('4',0,'Why do most human enzymes stop working at very high temperatures?',['Heat unfolds them, so the active site loses its shape','Heat breaks them down into separate amino acids','Heat makes substrates too slow to reach the enzyme','Heat raises the number of inhibitors in the cell'],'This is denaturation. Extreme pH can do the same thing.');
+M('4',0,'How does a competitive inhibitor slow down an enzyme?',['It resembles the substrate and blocks the active site','It binds elsewhere and changes the active site’s shape','It breaks the peptide bonds that hold the enzyme','It uses up the product so that the reaction reverses'],'Competitive inhibitors compete for the active site. Noncompetitive inhibitors bind somewhere else and change the enzyme’s shape.');
+M('4',0,'When ATP is hydrolyzed, what are the products?',['ADP, a phosphate group and energy','ADP, a glucose molecule and water','AMP, an oxygen molecule and energy','NADH, a phosphate group and water'],'Cells pair (couple) this energy release with reactions that need energy.');
+M('4',1,'Which describes the structure of a cell membrane?',['Two phospholipid layers with the tails facing inward','Two phospholipid layers with the heads facing inward','One phospholipid layer with proteins on both sides','One protein layer with phospholipids on both sides'],'Hydrophilic heads face the water on both sides. Hydrophobic tails hide in the middle. Proteins are embedded in it.');
+M('4',1,'Which can pass straight through the phospholipid bilayer without a transport protein?',['Oxygen gas (O₂)','Sodium ion (Na⁺)','Glucose (C₆H₁₂O₆)','A large protein'],'Small nonpolar molecules such as O₂ and CO₂ slip through. Ions and large polar molecules need help.');
+M('4',1,'A red blood cell is placed in a solution that is HYPOTONIC to the cell. What happens?',['Water enters, and the cell swells or bursts','Water leaves, and the cell shrinks or shrivels','Water moves both ways, and the size is stable','Solutes enter, and the cell becomes more acidic'],'Hypotonic means the solution has less solute than the cell. Water moves toward the higher solute concentration, which is inside.');
+M('4',1,'Look at the beaker. What will happen to the cell?',['It will shrink as water leaves','It will swell as water enters','It will stay the same size','It will swell as solute enters'],'There is more solute outside, so the solution is hypertonic and water moves out by osmosis.',beaker(5,44,11));
+M('4',1,'A hospital IV fluid must be isotonic to blood cells. Why?',['Water then moves in and out at equal rates','Water then moves only into the blood cells','Water then cannot cross the cell membrane','Water then moves only out of the blood cells'],'With equal solute on both sides there is no NET movement, so cells keep their shape.');
+M('4',1,'What is the key difference between passive and active transport?',['Active transport needs energy; passive does not','Passive transport needs energy; active does not','Active transport moves water; passive moves ions','Passive transport needs proteins; active does not'],'Passive transport moves substances down their gradient. Active transport uses energy (often ATP) to move them against it.');
+M('4',0,'The sodium-potassium pump moves Na⁺ out and K⁺ in, both against their gradients. Which type of transport is this?',['Active transport','Osmosis','Simple diffusion','Facilitated diffusion'],'ATP gives the pump a phosphate, which changes its shape. It moves 3 Na⁺ out for every 2 K⁺ in.');
+M('4',0,'Glucose enters a cell through a carrier protein, moving from high to low concentration. What is this called?',['Facilitated diffusion','Simple diffusion','Active transport','Phagocytosis'],'It moves down its gradient (passive) but needs a protein. Simple diffusion needs no protein.');
+M('4',0,'A white blood cell wraps its membrane around a bacterium and takes it in. What is this called?',['Phagocytosis','Pinocytosis','Exocytosis','Osmosis'],'Phagocytosis is “cell eating,” a type of endocytosis. Pinocytosis is “cell drinking,” and exocytosis sends material out.');
+M('4',0,'A plant cell in fresh water swells but does not burst. Which structure prevents bursting?',['Cell wall','Chloroplast','Nucleus','Golgi apparatus'],'The rigid wall pushes back, creating turgor pressure. The central vacuole holds most of the water.');
+
+/* ---------- Ch 5 ---------- */
+M('5',1,'Which is the summary equation for photosynthesis?',['6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 O₂','C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ATP','6 O₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 CO₂','C₆H₁₂O₆ + 6 CO₂ → 6 O₂ + 6 H₂O + light'],'Carbon dioxide and water go in with light energy. Sugar and oxygen come out.');
+M('5',1,'What are the two main stages of photosynthesis, in order?',['Light reactions, then the Calvin cycle','Calvin cycle, then the light reactions','Glycolysis, then the Calvin cycle','Light reactions, then the Krebs cycle'],'The light reactions capture energy, and the Calvin (carbon) cycle uses it to build sugar.');
+M('5',1,'What are the INPUTS of the light reactions?',['Light, water, ADP and NADP⁺','Light, CO₂, ATP and NADPH','Water, CO₂, ATP and NADPH','Light, O₂, ADP and NADP⁺'],'Light energizes electrons, water replaces them, and ADP and NADP⁺ are recharged.');
+M('5',1,'What are the OUTPUTS of the light reactions?',['O₂, ATP and NADPH','CO₂, ATP and NADH','O₂, ADP and NADP⁺','Sugar, ATP and O₂'],'O₂ is released. ATP and NADPH go on to power the Calvin cycle.');
+M('5',1,'Which molecules does the Calvin cycle use to make sugar?',['CO₂, ATP and NADPH','O₂, ATP and NADPH','CO₂, ADP and NADP⁺','H₂O, ATP and NADH'],'Carbon comes from CO₂. Energy and electrons come from the ATP and NADPH made in the light reactions.');
+M('5',1,'In this diagram of photosynthesis, what does X represent?',['ATP and NADPH','O₂ and water','CO₂ and sugar','ADP and glucose'],'Stage 1 (light reactions) sends ATP and NADPH to stage 2 (Calvin cycle). Gas W is O₂, and gas Y is CO₂.',psmap());
+M('5',1,'Where does photosynthesis take place in a plant cell?',['Chloroplast','Mitochondrion','Cytoplasm','Central vacuole'],'Light reactions happen in the thylakoid membranes, and the Calvin cycle happens in the stroma.');
+M('5',1,'What is the role of chlorophyll?',['It absorbs light energy to excite electrons','It absorbs CO₂ and attaches it to a sugar','It stores the glucose made by the plant','It splits oxygen to release some water'],'Chlorophyll is the main pigment in the thylakoid membranes.');
+M('5',1,'Why do leaves look green?',['Chlorophyll reflects green light','Chlorophyll absorbs green light','Chlorophyll gives off green light','Chlorophyll turns red light green'],'It absorbs mostly blue and red light. The green that is reflected reaches your eyes.');
+M('5',0,'The O₂ released in photosynthesis comes from which molecule?',['Water','Glucose','Carbon dioxide','Chlorophyll'],'Splitting water replaces the electrons lost by photosystem II and leaves O₂ as a by-product.');
+M('5',0,'What happens during carbon fixation?',['CO₂ is attached to an organic molecule','CO₂ is split to release oxygen gas','Glucose is broken down to form CO₂','Water is split to release electrons'],'In the Calvin cycle, the enzyme rubisco joins CO₂ to RuBP.');
+M('5',0,'Which path do electrons take in the light reactions?',['Water, photosystem II, photosystem I, NADPH','Water, photosystem I, photosystem II, NADPH','NADPH, photosystem II, photosystem I, water','NADPH, photosystem I, photosystem II, water'],'The photosystems are numbered by order of discovery, so II comes first.');
+M('5',0,'Through which openings do CO₂ and O₂ move in and out of a leaf?',['Stomata','Thylakoids','Grana','Nuclear pores'],'Stomata are pores, mostly on the underside of leaves. They also let water vapor escape.');
+M('5',0,'Do plant cells perform cellular respiration?',['Yes, they use mitochondria to make ATP from sugar','Yes, but they use chloroplasts instead of mitochondria','No, they get all the ATP they need from sunlight','No, only animals and fungi can break down sugar'],'Photosynthesis makes sugar. Plants still need respiration to turn that sugar into ATP, day and night.');
+
+/* ---------- Ch 6 ---------- */
+M('6',1,'Which is the summary equation for cellular respiration?',['C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ATP','6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 O₂','C₆H₁₂O₆ + 6 CO₂ → 6 O₂ + 6 H₂O + ATP','6 O₂ + 6 H₂O + ATP → C₆H₁₂O₆ + 6 CO₂'],'Glucose and oxygen go in. Carbon dioxide, water and ATP come out.');
+M('6',1,'In cellular respiration, which molecule is oxidized and which is reduced?',['Glucose is oxidized; oxygen is reduced','Oxygen is oxidized; glucose is reduced','Glucose is oxidized; CO₂ is reduced','Water is oxidized; glucose is reduced'],'Glucose loses electrons and becomes CO₂. Oxygen gains electrons and becomes H₂O.');
+M('6',1,'In the reaction NAD⁺ + 2 e⁻ + H⁺ → NADH, what happens to NAD⁺?',['It is reduced, because it gains electrons','It is oxidized, because it gains electrons','It is reduced, because it loses electrons','It is oxidized, because it loses electrons'],'OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons).');
+M('6',1,'Which list gives the three stages of cellular respiration in order?',['Glycolysis, Krebs cycle, electron transport chain','Krebs cycle, glycolysis, electron transport chain','Glycolysis, electron transport chain, Krebs cycle','Glycolysis, Calvin cycle, electron transport chain'],'A short transition step links glycolysis to the Krebs (citric acid) cycle.');
+M('6',1,'Where does glycolysis take place?',['Cytoplasm of the cell','Matrix of mitochondria','Membrane of mitochondria','Nucleus of the cell'],'It needs no organelle and no oxygen, so nearly all cells can do it, including prokaryotes.');
+M('6',1,'In eukaryotic cells, where does the Krebs cycle take place?',['Mitochondrial matrix','Inner mitochondrial membrane','Cytoplasm of the cell','Thylakoid membrane'],'The matrix is the fluid-filled space inside the inner membrane.');
+M('6',1,'In eukaryotic cells, where is the electron transport chain located?',['Inner mitochondrial membrane','Outer mitochondrial membrane','Mitochondrial matrix fluid','Cytoplasm near the nucleus'],'The folds (cristae) of the inner membrane add surface area for many copies of the chain.');
+M('6',1,'What does glycolysis produce from one glucose molecule?',['2 pyruvate, 2 net ATP and 2 NADH','2 acetyl CoA, 2 net ATP and 2 CO₂','6 CO₂, 2 net ATP and 10 NADH','2 lactate, 4 net ATP and 2 NADPH'],'Glyco-lysis means “sugar splitting”: one 6-carbon glucose becomes two 3-carbon pyruvates. It spends 2 ATP and makes 4, for a net of 2.');
+M('6',1,'How does the electron transport chain lead to ATP production?',['It pumps H⁺ across a membrane, and H⁺ flows back through ATP synthase','It pumps O₂ across a membrane, and O₂ flows back through ATP synthase','It passes electrons directly to ADP, which changes the ADP into ATP','It splits glucose on the membrane, and the energy goes straight to ATP'],'Electron flow powers the H⁺ pumps. The H⁺ gradient is stored energy, like water behind a dam, and ATP synthase is the turbine.');
+M('6',1,'What is the final electron acceptor in aerobic respiration?',['Oxygen','Water','NAD⁺','Pyruvate'],'O₂ accepts the electrons and combines with H⁺ to form water. Without it, the chain backs up and stops.');
+M('6',0,'What is the job of NADH and FADH₂?',['Carry electrons to the electron transport chain','Carry oxygen to the electron transport chain','Carry carbon dioxide out of the mitochondrion','Carry phosphate groups to the ATP synthase'],'They pick up electrons during glycolysis, the transition step and the Krebs cycle.');
+M('6',1,'How do aerobic and anaerobic pathways differ?',['Aerobic pathways use O₂ and yield more ATP','Aerobic pathways use O₂ and yield less ATP','Anaerobic pathways use O₂ and yield more ATP','Anaerobic pathways use CO₂ and yield more ATP'],'With O₂ as the final acceptor, a cell gets roughly 30–36 ATP per glucose. Fermentation yields only 2.');
+M('6',0,'What is the main purpose of fermentation?',['Regenerating NAD⁺ so glycolysis can continue','Regenerating O₂ so glycolysis can continue','Making extra ATP by using the Krebs cycle','Making glucose from the stored pyruvate'],'Without O₂, NADH has nowhere to drop its electrons. Fermentation gives them to pyruvate (or a product of it) and frees up NAD⁺.');
+M('6',0,'What does alcoholic fermentation produce that lactic acid fermentation does not?',['Ethanol and CO₂','Lactate and O₂','Pyruvate and ATP','Ethanol and O₂'],'Yeast make ethanol and CO₂. Muscle cells and some bacteria make lactate.');
+M('6',0,'Which process makes the MOST ATP per glucose?',['Electron transport chain','Krebs (citric acid) cycle','Glycolysis in cytoplasm','Alcoholic fermentation'],'Glycolysis and the Krebs cycle each make about 2 ATP directly. The electron transport chain accounts for most of the rest.');
+
+/* ---------- Ch 7 ---------- */
+M('7',1,'What are the three parts of a DNA nucleotide?',['Phosphate, deoxyribose sugar, nitrogenous base','Phosphate, ribose sugar, nitrogenous base','Amino group, deoxyribose sugar, fatty acid','Glycerol, phosphate group, nitrogenous base'],'RNA nucleotides have ribose instead of deoxyribose.');
+M('7',1,'In this nucleotide, which numbered part carries the genetic “letter” (A, T, C or G)?',['Part 3, the nitrogenous base','Part 1, the nitrogenous base','Part 2, the phosphate group','Part 3, the phosphate group'],'1 = phosphate, 2 = sugar, 3 = base. The sugar and phosphate form the backbone and are the same in every DNA nucleotide.',ntNum());
+M('7',1,'What is found at the 5′ end of a DNA strand?',['A phosphate group','A hydroxyl (OH) group','A nitrogenous base','An amino acid'],'The 5′ end has a free phosphate on the 5′ carbon. The 3′ end has a free OH on the 3′ carbon.');
+M('7',0,'DNA strands are antiparallel. What does this mean?',['The strands run in opposite 5′ to 3′ directions','The strands run in the same 5′ to 3′ direction','The strands have exactly the same base order','The strands are joined by strong covalent bonds'],'One strand runs 5′→3′ beside the other running 3′→5′. Hydrogen bonds between bases hold them together.');
+T('7',1,'Write the complementary DNA strand, reading 3′ to 5′, for: 5′-ATGCCGTA-3′',[{seq:'TACGGCAT'}],'A pairs with T, and C pairs with G. The complement is 3′-TACGGCAT-5′.',null,'3′-TACGGCAT-5′');
+T('7',1,'Write the mRNA, 5′ to 3′, made from this DNA template strand: 3′-TACGGATTC-5′',[{seq:'AUGCCUAAG'}],'Pair T→A, A→U, C→G, G→C. RNA uses U where DNA would use T.',null,'5′-AUGCCUAAG-3′');
+T('7',1,'Which base is found in RNA but not in DNA?',['uracil','u'],'Uracil replaces thymine and pairs with adenine.',null,'Uracil (U)');
+M('7',1,'What is transcription?',['Copying a DNA sequence into RNA','Copying a DNA sequence into DNA','Building a protein from an mRNA','Building an mRNA from a protein'],'Central dogma: DNA → (transcription) → RNA → (translation) → protein.');
+M('7',1,'What is the role of a promoter?',['A DNA sequence that shows where transcription starts','An RNA sequence that shows where translation stops','An enzyme that unwinds the two strands of the DNA','A protein that carries amino acids to a ribosome'],'RNA polymerase binds at the promoter. A terminator sequence marks where transcription ends.');
+M('7',1,'What does RNA polymerase do?',['Builds mRNA by matching bases to a DNA template','Builds DNA by matching bases to an mRNA template','Joins amino acids in the order set by the mRNA','Cuts introns out and joins the exons of mRNA'],'It works in the 5′→3′ direction. Unlike DNA polymerase, it doesn’t need a primer.');
+M('7',1,'What is translation?',['Reading mRNA codons to build a polypeptide','Reading DNA codons to build an mRNA strand','Reading tRNA codons to build a DNA strand','Reading amino acids to build an mRNA strand'],'It happens at ribosomes in the cytoplasm or on the rough ER.');
+M('7',1,'What is a codon?',['Three mRNA bases that code for one amino acid','Three amino acids that are coded by one base','Three tRNA bases that code for one polypeptide','Three DNA strands that are coded by one gene'],'There are 64 codons and only 20 amino acids, so most amino acids have more than one codon.');
+M('7',1,'What is the role of tRNA?',['It brings the matching amino acid to the ribosome','It carries the genetic message out of the nucleus','It forms the main structure of the ribosome','It marks the place where transcription begins'],'The tRNA’s anticodon pairs with the mRNA codon. mRNA carries the message, and rRNA helps build ribosomes.');
+T('7',1,'What is the mRNA start codon?',[{seq:'AUG'}],'AUG also codes for methionine (Met), so new polypeptides begin with Met.',null,'AUG');
+T('7',1,'Start at the start codon and translate this mRNA into amino acids: 5′-GCAUGCCAGAAUAAGC-3′',[{seq:'METPROGLU'},{seq:'METPROGLUSTOP'},{seq:'MPE'},{seq:'METHIONINEPROLINEGLUTAMICACID'},{seq:'METHIONINEPROLINEGLUTAMATE'}],'Skip GC, then read AUG (Met), CCA (Pro), GAA (Glu), UAA (stop).',codons(),'Met-Pro-Glu');
+T('7',1,'Transcribe this DNA template, then translate it into amino acids: 3′-TACAAACCGATT-5′',[{seq:'METPHEGLY'},{seq:'METPHEGLYSTOP'},{seq:'MFG'},{seq:'METHIONINEPHENYLALANINEGLYCINE'}],'The mRNA is 5′-AUG UUU GGC UAA-3′, which reads Met, Phe, Gly, stop.',codons(),'Met-Phe-Gly');
+M('7',1,'What is the difference between a point mutation and a frameshift mutation?',['A point mutation swaps one base; a frameshift adds or removes bases','A point mutation adds one base; a frameshift swaps a pair of bases','A point mutation alters the RNA; a frameshift alters only the protein','A point mutation alters every codon; a frameshift alters only one'],'A substitution affects at most one codon. An insertion or deletion (not in multiples of 3) shifts every codon after it.');
+M('7',0,'A mutation changes a codon from UAC to UAA. Use the table to name this type of mutation.',['Nonsense mutation','Missense mutation','Silent mutation','Frameshift mutation'],'UAC is Tyr and UAA is a stop codon, so the protein ends early.',codons());
+M('7',0,'A mutation changes a codon from UUU to UUC. Use the table to name this type of mutation.',['Silent mutation','Missense mutation','Nonsense mutation','Frameshift mutation'],'Both codons mean Phe, so the protein doesn’t change.',codons());
+M('7',0,'In sickle cell anemia, one codon changes from GAG to GUG. Use the table to name this type of mutation.',['Missense mutation','Nonsense mutation','Silent mutation','Frameshift mutation'],'Glu is replaced by Val. One different amino acid changes how hemoglobin behaves.',codons());
+M('7',0,'Original DNA: ATG CCA GGT. Mutated DNA: ATG CAG GT. What happened?',['A base was deleted, causing a frameshift','A base was swapped, causing a point mutation','A base was inserted, causing a frameshift','A base was swapped, causing no real change'],'One C is missing from the second codon, so every later codon is read differently.');
+M('7',0,'How is eukaryotic mRNA changed before it leaves the nucleus?',['A cap and tail are added, and introns are removed','A cap and tail are removed, and introns are added','Its uracil bases are all replaced with thymine','Its codons are matched with the right amino acids'],'The 5′ cap and poly-A tail protect it and help it bind a ribosome. The exons are spliced together.');
+
+/* ---------- Ch 8 ---------- */
+M('8',1,'Which list shows the cell cycle in order?',['G₁, S, G₂, mitosis, cytokinesis','S, G₁, G₂, mitosis, cytokinesis','G₁, G₂, S, cytokinesis, mitosis','G₁, S, mitosis, G₂, cytokinesis'],'G₁, S and G₂ make up interphase. Mitosis and cytokinesis follow.');
+M('8',1,'What happens during S phase?',['The DNA is replicated','The chromosomes line up','The cytoplasm divides','The cell first grows'],'S = synthesis. Afterward each chromosome has two identical sister chromatids.');
+M('8',1,'What happens during G₂?',['The cell grows and prepares for mitosis','The cell copies all of its chromosomes','The cell splits its nucleus into two nuclei','The cell divides its cytoplasm into halves'],'G₂ falls between DNA replication (S) and mitosis. The cell makes the proteins it needs to divide.');
+M('8',1,'Which stage of mitosis is shown?',['Metaphase','Prophase','Anaphase','Telophase'],'Duplicated chromosomes sit single file at the middle: M for metaphase, M for middle.',cellFig('metaMit'));
+M('8',1,'Which stage of mitosis is shown?',['Anaphase','Metaphase','Telophase','Prophase'],'Sister chromatids have separated and are moving apart: A for anaphase, A for apart.',cellFig('anaMit'));
+M('8',1,'Which stage of mitosis is shown?',['Prophase','Anaphase','Metaphase','Telophase'],'Chromosomes have condensed but aren’t lined up, and the nuclear envelope is breaking down.',cellFig('proMit'));
+M('8',1,'Which stage of mitosis is shown?',['Telophase','Anaphase','Prophase','Metaphase'],'Two new nuclei are forming with a full set in each. Cytokinesis is splitting the cell at the same time.',cellFig('teloMit'));
+M('8',1,'In which stage of mitosis do new nuclear envelopes form around the chromosomes?',['Telophase','Prophase','Metaphase','Anaphase'],'Telophase is roughly prophase in reverse. The chromosomes also uncoil.');
+M('8',1,'A skin cell with 46 chromosomes divides by mitosis. What does it produce?',['Two identical cells with 46 chromosomes','Two identical cells with 23 chromosomes','Four different cells with 23 chromosomes','Four different cells with 46 chromosomes'],'Mitosis keeps the chromosome number and makes genetic copies, for growth and repair.');
+M('8',1,'Why is DNA replication called semiconservative?',['Each new molecule has one old strand and one new strand','Each new molecule has two new strands and no old strand','Each new molecule copies only half of the cell’s genome','Each new molecule is made from RNA and DNA in equal parts'],'Each original strand acts as the template for a new partner.');
+M('8',1,'What does helicase do during DNA replication?',['Unwinds and separates the two DNA strands','Joins the short DNA fragments into one strand','Adds new nucleotides to the growing strand','Lays down the short primers made from RNA'],'Helicase breaks the hydrogen bonds between base pairs and opens the replication fork.');
+M('8',1,'Why is a primer needed in DNA replication?',['DNA polymerase can only add to an existing strand','DNA polymerase cannot read the template strand','Helicase can only open DNA that has a primer','Ligase cannot join strands that lack uracil'],'Primase lays down a short RNA primer, which provides a 3′ end for DNA polymerase to extend.');
+M('8',1,'What does DNA polymerase do?',['Adds matching nucleotides to the new strand','Breaks the hydrogen bonds between strands','Seals the gaps between neighboring fragments','Relieves the twisting ahead of the open fork'],'It also proofreads. It can only add nucleotides to the 3′ end, so strands grow 5′→3′.');
+M('8',1,'What does DNA ligase do?',['Joins Okazaki fragments together','Separates the two DNA strands','Adds RNA primers to the template','Copies DNA nucleotides into mRNA'],'Think of ligase as glue that seals the sugar-phosphate backbone.');
+M('8',1,'In this replication fork, which new strand is the LAGGING strand?',['B, because it is built in short pieces away from the fork','A, because it is built in one long piece toward the fork','B, because it is built in one long piece toward the fork','A, because it is built in short pieces away from the fork'],'The leading strand (A) is built continuously toward the fork. The lagging strand (B) is made as Okazaki fragments.',fork());
+M('8',1,'Why can’t both new DNA strands be built continuously?',['Strands are antiparallel, and DNA is built only 5′ to 3′','Strands are antiparallel, and DNA is built only 3′ to 5′','Helicase opens one strand first and the other one later','Primase can attach its primers to only one of the strands'],'Only one template lets polymerase follow the fork. On the other it must work backward in fragments.');
+M('8',0,'What do single-strand binding proteins do?',['Keep the separated strands from rejoining','Keep the double helix from overtwisting','Replace RNA primers with DNA nucleotides','Check new DNA for mismatched base pairs'],'They coat the open strands. Topoisomerase is what relieves the twisting ahead of the fork.');
+M('8',0,'Which checkpoint confirms that chromosomes are attached to the spindle?',['M checkpoint','G₁ checkpoint','G₂ checkpoint','S checkpoint'],'It stops anaphase until every chromosome is attached. G₁ checks size and DNA damage, and G₂ checks that replication finished.');
+M('8',0,'How do oncogenes and faulty tumor suppressor genes lead to cancer?',['Oncogenes push division; faulty suppressors can’t stop it','Oncogenes stop division; faulty suppressors can’t start it','Oncogenes repair DNA; faulty suppressors damage more of it','Oncogenes destroy tumors; faulty suppressors rebuild them'],'An oncogene is like a stuck gas pedal, and a lost tumor suppressor is like failed brakes.');
+M('8',0,'What makes a tumor malignant rather than benign?',['Its cells invade nearby tissue and can spread','Its cells stay together in one enclosed mass','Its cells stop dividing at every checkpoint','Its cells divide only by the process of meiosis'],'Spreading to new sites through blood or lymph is metastasis. Benign tumors stay put.');
+M('8',0,'How does cytokinesis differ in plant and animal cells?',['Plants form a cell plate; animals form a cleavage furrow','Plants form a cleavage furrow; animals form a cell plate','Plants divide the nucleus; animals divide the cytoplasm','Plants divide the cytoplasm; animals divide the nucleus'],'A rigid cell wall can’t be pinched in, so plant cells build a new wall across the middle.');
+
+/* ---------- Ch 9 ---------- */
+M('9',1,'How do autosomes and sex chromosomes differ in humans?',['Pairs 1–22 are autosomes; pair 23 is the sex chromosomes','Pairs 1–23 are autosomes; pair 24 is the sex chromosomes','Pair 1 is the autosomes; pairs 2–23 are sex chromosomes','Pairs 1–22 are sex chromosomes; pair 23 is the autosomes'],'Both types are found in body cells AND in gametes.');
+M('9',1,'What are homologous chromosomes?',['A matching pair, one inherited from each parent','An identical pair, joined together at a centromere','A pair of X chromosomes found only in females','A pair of chromosomes that carry different genes'],'Homologs carry the same genes in the same order but may have different alleles. Identical copies joined at a centromere are sister chromatids.');
+M('9',1,'When are sister chromatids formed?',['During S phase, when DNA is replicated','During prophase I, when homologs pair up','During fertilization, when gametes fuse','During anaphase, when the spindle shortens'],'Sister chromatids are identical copies of one chromosome. Homologs come from two different parents.');
+T('9',1,'A fruit fly has 2N = 8. How many chromosomes are in one of its gametes?',[{n:4,tol:0},'four'],'Gametes are haploid: N = 8 ÷ 2 = 4.',null,'4');
+T('9',1,'A plant’s pollen sperm cell has N = 12. How many chromosomes are in one of its leaf cells?',[{n:24,tol:0},'twenty four','twenty-four'],'Leaf cells are diploid: 2N = 2 × 12 = 24.',null,'24');
+M('9',1,'A cell is described as 2N = 10. What does this tell you?',['It has 10 chromosomes in 5 homologous pairs','It has 20 chromosomes in 10 homologous pairs','It has 5 chromosomes and no homologous pairs','It has 10 chromosomes and no homologous pairs'],'2N gives the total in a diploid cell. Divide by two for the number of pairs, which is also N.');
+M('9',1,'Which human cell is haploid?',['An egg cell','A nerve cell','A zygote','A skin cell'],'Gametes have one set (N = 23). Body cells and the zygote have two sets (2N = 46).');
+M('9',1,'Which phase is shown?',['Prophase I','Prophase of mitosis','Prophase II','Metaphase I'],'Homologs are paired, and they have swapped segments (crossing over). That happens only in prophase I.',cellFig('proI'));
+M('9',1,'Which phase is shown?',['Metaphase I','Metaphase II','Metaphase of mitosis','Anaphase I'],'Homologous PAIRS sit side by side at the middle. In mitosis and metaphase II, chromosomes are single file.',cellFig('metaI'));
+M('9',1,'Which phase is shown?',['Anaphase I','Anaphase II','Anaphase of mitosis','Telophase II'],'Whole X-shaped chromosomes are moving apart, so homologs are separating while sister chromatids stay together.',cellFig('anaI'));
+M('9',1,'Which phase is shown?',['Metaphase II','Metaphase I','Metaphase of mitosis','Anaphase II'],'There are two cells, each with one chromosome from each pair, lined up single file.',cellFig('metaII'));
+M('9',1,'Which phase is shown?',['Anaphase II','Anaphase I','Anaphase of mitosis','Metaphase II'],'Sister chromatids are separating in two haploid cells at the same time.',cellFig('anaII'));
+M('9',1,'What separates in meiosis I, and what separates in meiosis II?',['Homologs in meiosis I; sister chromatids in meiosis II','Sister chromatids in meiosis I; homologs in meiosis II','Homologs in meiosis I; a second set of homologs in II','Sister chromatids in both meiosis I and in meiosis II'],'Cells become haploid at the end of meiosis I, when the homologs part.');
+M('9',1,'How do the products of meiosis and mitosis differ?',['Meiosis: 4 varied haploid cells. Mitosis: 2 identical diploid cells','Meiosis: 2 varied haploid cells. Mitosis: 4 identical diploid cells','Meiosis: 4 identical diploid cells. Mitosis: 2 varied haploid cells','Meiosis: 2 identical diploid cells. Mitosis: 4 varied haploid cells'],'Meiosis has two divisions after one round of DNA replication. Mitosis has one.');
+M('9',1,'Which event occurs in meiosis but not in mitosis?',['Crossing over between homologs','Separation of sister chromatids','Condensing of the chromosomes','Breakdown of the nuclear envelope'],'Homologs pair up and swap segments only in prophase I.');
+M('9',0,'What is independent assortment?',['Each homologous pair lines up randomly in metaphase I','Each homologous pair swaps segments in prophase I','Each sperm has an equal chance to fertilize an egg','Each sister chromatid lines up randomly in prophase II'],'For humans it gives about 2²³, or 8.4 million, combinations. The second choice is crossing over, and the third is random fertilization.');
+M('9',0,'Chromosomes fail to separate during meiosis. What is this called?',['Nondisjunction','Independent assortment','Crossing over','Random fertilization'],'It produces gametes with an extra or missing chromosome, which leads to aneuploidy.');
+M('9',0,'Which condition is caused by three copies of chromosome 21?',['Down syndrome','Turner syndrome','Klinefelter syndrome','Huntington’s disease'],'Turner is X with no second sex chromosome, Klinefelter is XXY, and Huntington’s is caused by a single dominant allele.');
+
+/* ---------- Ch 10 ---------- */
+M('10',1,'How are a gene and an allele different?',['A gene codes for a trait; an allele is one version of it','An allele codes for a trait; a gene is one version of it','A gene is found in gametes; an allele is in body cells','A gene is always dominant; an allele is always recessive'],'For example, a flower-color gene can have a purple allele (P) and a white allele (p).');
+M('10',1,'Which genotype is heterozygous?',['Tt','TT','tt','XᴮXᴮ'],'Heterozygous means two different alleles. Homozygous means two of the same.');
+M('10',1,'Which of these describes a phenotype?',['Having attached earlobes','Having two recessive alleles','Being homozygous dominant','Being heterozygous for a trait'],'Phenotype is what you can observe. Genotype is the pair of alleles.');
+M('10',1,'When is a recessive allele seen in the phenotype?',['When two copies are inherited','When one copy is inherited','When the mother is a carrier','When the allele is common'],'One dominant allele is enough to hide a recessive one. (An X-linked recessive allele in a male is the exception, because he has only one X.)');
+T('10',1,'Two heterozygous tall pea plants (Tt × Tt) are crossed. What is the expected PHENOTYPE ratio, tall to short?',['3:1','3 to 1','3 tall 1 short','3 tall:1 short'],'TT, Tt and Tt are tall, and tt is short. The genotype ratio is 1:2:1.',null,'3:1');
+T('10',1,'Cystic fibrosis is autosomal recessive. If both parents are carriers (Ff × Ff), what is the chance that a child is affected? (A fraction or percent is fine.)',[{n:.25,tol:.001}],'FF, Ff, Ff, ff: one in four is ff. Half of the children are expected to be carriers.',null,'1/4 (25%)');
+M('10',1,'Two healthy parents have a child with an autosomal recessive disorder. What must be true of the parents?',['Both of them are heterozygous carriers','Only the mother is a heterozygous carrier','Both of them are homozygous dominant','Only the father is homozygous recessive'],'The affected child (aa) received one a from each parent. Healthy parents carrying a must be Aa.');
+M('10',1,'In this pedigree of an autosomal trait, which inheritance pattern fits?',['Recessive, since unaffected parents have an affected child','Dominant, since unaffected parents have an affected child','Recessive, since every generation has an affected person','Dominant, since every generation has an affected person'],'If the allele were dominant, at least one parent would show the trait. Recessive traits can skip a generation.',pedR());
+M('10',1,'The mother is a carrier of red-green color blindness (XᴮXᵇ) and the father has normal vision (XᴮY). What is expected for their SONS?',['Half are expected to be color-blind','All are expected to be color-blind','None are expected to be color-blind','One quarter are expected to be carriers'],'Sons get Y from the father and either Xᴮ or Xᵇ from the mother. Males can’t be carriers of an X-linked trait.');
+M('10',1,'A man with hemophilia (XʰY) and a woman with no hemophilia allele (XᴴXᴴ) have children. What is expected?',['All daughters are carriers; no children are affected','All sons are affected; no daughters are carriers','Half the sons are affected; all daughters are carriers','Half the daughters are affected; no sons are affected'],'Every daughter gets her father’s Xʰ, and every son gets his Y. Sons get a normal X from their mother.');
+M('10',1,'Why are X-linked recessive traits more common in males?',['Males have one X, so one recessive allele is enough','Males have two X’s, so one recessive allele is enough','Males have a Y that carries the same recessive allele','Males inherit the recessive allele from their fathers'],'Females need two copies. A son’s X always comes from his mother.');
+M('10',1,'This pedigree follows an X-linked recessive trait. What is the genotype of person P?',['XᴬXᵃ, an unaffected carrier','XᴬXᴬ, an unaffected non-carrier','XᵃXᵃ, an affected female','XᵃY, an affected carrier'],'Her affected father gave her Xᵃ, and she passed it to her affected son. She is unaffected, so her other allele is Xᴬ.',pedX());
+M('10',1,'Red snapdragons crossed with white snapdragons produce all pink offspring. Which pattern is this?',['Incomplete dominance','Codominance','Complete dominance','X-linked inheritance'],'The heterozygote is a blend between the two. In codominance, both traits show fully, side by side.');
+M('10',1,'A person with one Iᴬ allele and one Iᴮ allele has type AB blood, with both antigens present. Which pattern is this?',['Codominance','Incomplete dominance','Complete dominance','Polygenic inheritance'],'Both alleles are fully expressed. ABO blood type also shows multiple alleles: Iᴬ, Iᴮ and i.');
+M('10',1,'Human height varies along a continuous range because many genes contribute. Which pattern is this?',['Polygenic inheritance','Incomplete dominance','Codominance','X-linked inheritance'],'Skin color is another example. Environment, such as nutrition, matters too.');
+T('10',1,'Two pink snapdragons (RW × RW) are crossed. What PERCENT of the offspring should be white?',[{n:.25,tol:.001}],'1 RR red : 2 RW pink : 1 WW white, so 25% are white.',null,'25%');
+M('10',1,'A parent with type AB blood and a parent with type O blood have children. Which blood types are possible?',['A or B','AB or O','A, B or AB','A, B, AB or O'],'IᴬIᴮ × ii gives Iᴬi (type A) or Iᴮi (type B).');
+T('10',0,'What phenotype ratio is expected from a dihybrid cross, AaBb × AaBb?',['9:3:3:1','9 to 3 to 3 to 1'],'9 show both dominant traits, 3 and 3 show one of each, and 1 shows both recessive traits.',null,'9:3:3:1');
+M('10',0,'A testcross is used to find an unknown genotype. What is the unknown individual crossed with?',['A homozygous recessive individual','A homozygous dominant individual','A heterozygous individual','An identical individual'],'The recessive parent adds only recessive alleles, so any recessive offspring show that the unknown parent is heterozygous.');
+M('10',0,'Huntington’s disease is autosomal dominant. One parent is Hh and the other is hh. What is the chance that a child is affected?',['1 in 2','1 in 4','3 in 4','1 in 1'],'Hh × hh gives half Hh and half hh. One dominant allele is enough to cause the disease.');
+M('10',0,'Which event in meiosis explains Mendel’s law of segregation?',['Homologs separate in anaphase I','Homologs pair up in prophase I','Chromosomes copy in S phase','Nuclei re-form in telophase II'],'The two alleles of a gene sit on homologous chromosomes, so each gamete gets only one.');
+
+Q.forEach((x,i)=>x.id=i);
+
+/* ====================== app ====================== */
+const SEC={'1':'Ch 1 · Scientific method','2a':'Ch 2 · Atoms, bonds & water','2b':'Ch 2 · Biomolecules','3':'Ch 3 · Cells','4':'Ch 4 · Energy & membranes','5':'Ch 5 · Photosynthesis','6':'Ch 6 · Respiration','7':'Ch 7 · Gene expression','8':'Ch 8 · Cell cycle & DNA','9':'Ch 9 · Meiosis','10':'Ch 10 · Inheritance'};
+const SECS=['1','2a','2b','3','4','5','6','7','8','9','10'];
+const ORDER=['all','top',...SECS];
+const CH={all:'All chapters',top:'★ Final outcomes','1':'1 · Method','2a':'2 · Chemistry','2b':'2 · Biomolecules','3':'3 · Cells','4':'4 · Energy & membranes','5':'5 · Photosynthesis','6':'6 · Respiration','7':'7 · Genes','8':'8 · Cell cycle & DNA','9':'9 · Meiosis','10':'10 · Inheritance'};
+const KEY='bio111final';
+let S={f:'all',view:'quiz',pos:0,order:null,ans:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffled=(a,seed)=>{const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const inF=x=>S.f==='all'||(S.f==='top'?x.t:x.c===S.f);
+function deck(){const ids=Q.filter(inF).map(x=>x.id);if(S.order){const o=S.order.filter(i=>ids.includes(i));if(o.length===ids.length)return o}return ids}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* typed grading: lenient on case, articles, punctuation; blood types/percents normalized */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[−–—]/g,'-').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/[“”"'.!?]/g,'').replace(/\s+/g,' ').trim().replace(/^(the|a|an) (?=\w{3})/,'').replace(/^type /,'').replace(/ (blood|blood type)$/,'');
+const tight=s=>norm(s).replace(/\s|\(|\)|,|\//g,'').replace(/positive$/,'+').replace(/negative$/,'-').replace(/pos$/,'+').replace(/neg$/,'-');
+function num(s){s=s.trim().replace(/\s/g,'');let m;
+ if(m=s.match(/^(-?\d*\.?\d+)%$/))return +m[1]/100;
+ if(m=s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/))return m[1]/m[2];
+ if(m=s.match(/^(?:about|~|≈)?(-?\d*\.?\d+)(bp|basepairs)?$/i))return +m[1];
+ return NaN}
+function gradeT(x,raw){if(!raw.trim())return null;
+ for(const a of x.acc){
+  if(a.seq){if(raw.toUpperCase().replace(/[^A-Z]/g,'')===a.seq)return true;continue}
+  if(typeof a==='object'&&'n' in a){let v=num(raw.replace(/^(about|approximately|~|≈)\s*/i,'').replace(/(\d),(?=\d{3})/g,'$1').replace(/\s*(protons?|neutrons?|(valence )?electrons?|chromosomes?|bonds?|times( more)?|x|percent)\.?$/i,''));if(!isNaN(v)&&a.n<1&&v>1&&raw.includes('%')===false&&v<=100&&a.tol<1&&a.n*100===Math.round(a.n*100))v=v/100;if(Math.abs(v-a.n)<=a.tol)return true;continue}
+  if(norm(raw)===norm(a)||tight(raw)===tight(a))return true}
+ return false}
+
+function side(){
+ const all=Q.filter(inF),done=all.filter(x=>S.ans[x.id]),right=done.filter(x=>S.ans[x.id].ok);
+ const pct=done.length?Math.round(100*right.length/done.length):0;
+ const meters=SECS.map(c=>{const g=Q.filter(x=>x.c===c),d=g.filter(x=>S.ans[x.id]),r=d.filter(x=>S.ans[x.id].ok).length;
+  return `<div class="meter"><div><b>${SEC[c]}</b><span>${r}/${g.length}</span></div><div class="track"><i class="g" style="width:${100*r/g.length}%"></i><i class="r" style="width:${100*(d.length-r)/g.length}%"></i></div></div>`}).join('');
+ $('side').innerHTML=`<h2>Score</h2><div class="small">${CH[S.f]}</div><div class="big">${done.length?pct+'%':'–'}</div><div class="small">${right.length} correct of ${done.length} answered · ${all.length} total</div>${meters}
+ <div class="row"><button class="btn" id="shuf">Shuffle</button><button class="btn" id="miss" ${done.length-right.length?'':'disabled'}>Retry missed</button><button class="btn" id="reset">Reset</button></div>
+ <p class="note">Typed answers ignore capitalization and small words; spelling still matters. For sequences, type just the letters. Progress is saved in this browser.</p>`}
+function quiz(){
+ const d=deck();if(!d.length){$('stage').innerHTML='<div class="card">No questions here.</div>';return}
+ S.pos=Math.min(Math.max(S.pos,0),d.length-1);const x=Q[d[S.pos]],a=S.ans[x.id];let body='';
+ if(x.typed){body=`<input class="ti ${a?(a.ok?'ok':'no'):''}" id="ti" autocomplete="off" spellcheck="false" aria-label="Your answer" value="${esc(a?a.val:'')}" ${a?'disabled':''} placeholder="Type your answer">`+
+  (a?'':`<div class="warnm" id="warnm"></div><div class="row" style="margin-top:8px"><button class="btn pri" id="check">Check</button><span class="small">or press Enter</span></div>`)+
+  (a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'Correct!':'Not quite. Answer: '+esc(x.show)}</strong>${a.ok&&x.show?'Answer: '+esc(x.show)+'. ':''}${esc(x.e)}</div>`:'')}
+ else{const order=x.fixed?x.o.map((_,i)=>i):shuffled(x.o.map((_,i)=>i),x.id*97+13);
+  body=`<div class="opts">${order.map((oi,k)=>{let c='';if(a){if(oi===0)c='ok';else if(oi===a.pick)c='no'}
+   return `<button class="opt ${c}" data-o="${oi}" ${a?'disabled':''}><b>${'ABCD'[k]}</b><span>${esc(x.o[oi])}</span></button>`}).join('')}</div>`+
+   (a?`<div class="exp ${a.ok?'good':'bad'}"><strong>${a.ok?'Correct!':'Not quite. Answer: '+esc(x.o[0])}</strong>${esc(x.e)}</div>`:'')}
+ $('stage').innerHTML=`<article class="card in"><div class="meta"><span class="tag">${SEC[x.c]}</span>${x.t?'<span class="star">★ Final outcome</span>':''}<span class="n">${S.pos+1} / ${d.length}</span></div>
+ ${x.fig?`<div class="fig">${x.fig}</div>`:''}<p class="q">${esc(x.q)}</p>${body}
+ <div class="nav"><button class="btn" id="prev" ${S.pos?'':'disabled'}>← Previous</button><button class="btn pri" id="next" ${S.pos<d.length-1?'':'disabled'}>Next →</button></div></article>`;
+ if(x.typed&&!a&&!matchMedia('(pointer:coarse)').matches)$('ti').focus()}
+function review(){$('stage').innerHTML=`<div class="card">${Q.filter(inF).map(x=>`<div class="rev"><div class="meta"><span class="tag">${SEC[x.c]}</span>${x.t?'<span class="star">★ Final outcome</span>':''}</div>${x.fig?`<div class="fig">${x.fig}</div>`:''}<p class="q">${esc(x.q)}</p><p class="ans">${esc(x.typed?x.show:x.o[0])}</p><p>${esc(x.e)}</p></div>`).join('')}</div>`}
+function render(){$('chips').innerHTML=ORDER.map(k=>`<button class="chip" data-f="${k}" aria-pressed="${S.f===k}">${CH[k]}</button>`).join('');
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));(S.view==='quiz'?quiz:review)();side();save()}
+function check(){const x=Q[deck()[S.pos]];if(!x.typed||S.ans[x.id])return;const v=$('ti').value,g=gradeT(x,v);
+ if(g===null){$('warnm').textContent='Type an answer first.';$('ti').focus();return}
+ S.ans[x.id]={val:v,ok:g};render()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.f){S.f=t.dataset.f;S.pos=0;S.order=null;render();return}
+ if(t.dataset.v){S.view=t.dataset.v;render();return}
+ if(t.dataset.o!=null){const x=Q[deck()[S.pos]];if(S.ans[x.id])return;const oi=+t.dataset.o;S.ans[x.id]={pick:oi,ok:oi===0};render();return}
+ if(t.id==='check'){check();return}
+ if(t.id==='prev'||t.id==='next'){S.pos+=t.id==='next'?1:-1;render();window.scrollTo({top:$('stage').offsetTop-20});return}
+ if(t.id==='shuf'){S.order=shuffled(Q.filter(inF).map(x=>x.id),Date.now()%1e9);S.pos=0;S.view='quiz';render()}
+ if(t.id==='miss'){const m=Q.filter(inF).filter(x=>S.ans[x.id]&&!S.ans[x.id].ok).map(x=>x.id);m.forEach(i=>delete S.ans[i]);
+  S.order=[...m,...Q.filter(inF).map(x=>x.id).filter(i=>!m.includes(i))];S.pos=0;S.view='quiz';render()}
+ if(t.id==='reset'){S.ans={};S.pos=0;S.order=null;render()}});
+document.addEventListener('keydown',e=>{if(S.view!=='quiz')return;
+ if(e.target.id==='ti'){if(e.key==='Enter'){e.preventDefault();check()}return}
+ if(e.target.matches('input,textarea'))return;
+ const x=Q[deck()[S.pos]];if(!x.typed){const i='ABCD1234'.indexOf(e.key.toUpperCase());if(i>=0){const b=[...document.querySelectorAll('.opt')][i%4];if(b&&!b.disabled)b.click()}}
+ if(e.key==='ArrowRight'){const b=$('next');if(b&&!b.disabled)b.click()}
+ if(e.key==='ArrowLeft'){const b=$('prev');if(b&&!b.disabled)b.click()}});
+render();
+window.__quizTest={Q,gradeT};
+}
+</script>
+</body>
+</html>
