@@ -15,6 +15,7 @@ bio111/
 chm151/
   index.html            CHM 151: list of exam quizzes
   exam-3/index.html     Exam 3 practice quiz (Ch 6–9)
+  final/index.html      Final exam practice (cumulative, Ch 1–9, with a practice exam mode)
 mat271/
   index.html            MAT 271: list of exam quizzes
   exam-4/index.html     Exam 4 practice quiz (Ch 4–6, typed math answers)
